@@ -428,7 +428,22 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 .guide svg,.guide img{width:100%; height:auto; display:block}
 .guide .gnum{position:absolute; left:50%; top:100%; transform:translate(-50%, 4px); font-family:var(--f-latin); font-size:30px; font-weight:600; color:var(--gold-soft); letter-spacing:.06em; text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .player:not(.go) .pcount{display:none}
-.pcount{position:absolute; z-index:4; pointer-events:none; color:var(--gold); font-variant-numeric:tabular-nums}
+.pcount.pop,.pcount.medal{pointer-events:auto; cursor:pointer}
+.pcount.launch{animation:medLaunch .8s cubic-bezier(.3,1.6,.4,1) both}
+@keyframes medLaunch{0%{transform:scale(1)} 30%{transform:scale(1.28) rotate(-8deg)} 55%{transform:scale(.9) rotate(4deg)} 100%{transform:scale(1)}}
+.pcount.launch .pc-prog circle{stroke:#fff8e1; filter:drop-shadow(0 0 8px #fff0c0)}
+.mwipe{position:absolute; z-index:5; pointer-events:none; border-radius:50%; transform:scale(0);
+  background:radial-gradient(circle, rgba(255,248,225,.95) 0, var(--gold-soft) 18%, color-mix(in srgb, var(--gold) 70%, transparent) 38%, color-mix(in srgb, var(--silk) 85%, transparent) 62%, var(--silk-deep) 100%);
+  animation:mwGrow .55s cubic-bezier(.55,0,.25,1) forwards}
+.mwipe.out{animation:mwFade .7s ease forwards}
+.mw-ring{position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,240,200,.85); transform:scale(.2); animation:mwRing .9s ease-out forwards}
+.mw-ring.r2{animation-delay:.15s; border-color:rgba(217,178,95,.7)}
+@keyframes mwGrow{to{transform:scale(1)}}
+@keyframes mwFade{from{transform:scale(1); opacity:1} to{transform:scale(1.08); opacity:0}}
+@keyframes mwRing{to{transform:scale(1); opacity:0}}
+.slides:has(.gate) .pcount, .slides:has(.ivid) .pcount{opacity:0}
+.pcount{transition:opacity .5s ease}
+.pcount{position:absolute; z-index:6; pointer-events:none; color:var(--gold); font-variant-numeric:tabular-nums}
 .pcount.medal{right:14px; bottom:14px; width:62px; height:62px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; border-radius:50%; background:radial-gradient(circle at 40% 35%, var(--glow), var(--silk-deep)); box-shadow:0 6px 16px -6px rgba(0,0,0,.7), 0 0 0 1px rgba(217,178,95,.5)}
 .pcount .pc-ring{position:absolute; inset:-5px; width:calc(100% + 10px); height:calc(100% + 10px); animation:spinSlow 24s linear infinite}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
@@ -619,6 +634,10 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 .chips button{font:13px var(--f-body); padding:6px 14px; border-radius:999px; border:1px solid rgba(217,178,95,.5); background:none; color:var(--ink-soft); cursor:pointer}
 .chips.sort span{font-size:13px; color:var(--ink-soft); align-self:center}
 .chips button.on{background:var(--gold); color:var(--on-gold); border-color:var(--gold)}
+.gmsg{display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--ink-soft); text-align:left}
+.gmsg input{font:15px var(--f-body); padding:9px 12px; border-radius:10px; border:1px solid rgba(126,200,184,.6); background:var(--silk-deep); color:var(--ivory)}
+.gmsg small{font-size:12px; opacity:.8}
+.gprev{font-size:12px; color:var(--gold-soft); background:rgba(var(--shade),.5); border-radius:8px; padding:6px 10px; overflow-wrap:anywhere}
 .glist{display:flex; flex-direction:column; gap:6px; text-align:left}
 .grow{display:grid; grid-template-columns:auto 1fr; grid-template-areas:"no name" "btns btns"; gap:4px 10px; align-items:center; padding:8px 10px; border-radius:10px; background:rgba(var(--shade),.45); border:1px solid rgba(217,178,95,.25)}
 .grow.sent{border-color:rgba(126,200,184,.5)}
@@ -648,6 +667,13 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 .pre-art i{font-style:normal; font-size:15px; color:var(--pt); line-height:1.5}
 .pre.on{border-color:var(--edit); background:rgba(126,200,184,.12)}
 .pre.on .pre-art::after{content:"✓"; position:absolute; top:4px; right:7px; color:var(--pt); font-size:14px}
+.ipv{position:relative; width:min(100%, 300px); aspect-ratio:9/16; margin:0 auto; border-radius:10px; overflow:hidden; border:1px solid var(--gold); background:var(--silk) center/cover no-repeat; display:flex; flex-direction:column; justify-content:space-between; text-align:center}
+.ipv-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--shade),.55), rgba(var(--shade),0) 30%, rgba(var(--shade),0) 52%, rgba(var(--shade),.85) 85%)}
+.ipv .corner{width:46px; height:46px}
+.ipv-top,.ipv-bot{position:relative; z-index:2; padding:16px 10px; display:flex; flex-direction:column; align-items:center; gap:6px}
+.ipv .st-title{font-size:26px; line-height:1.5; white-space:pre-line}
+.ipv .st-invite{font-size:15px}
+.ipv-banner{background:linear-gradient(#fffdf6, #f3e6c4); color:#5c0c1c; border:1px solid #d9b25f; border-radius:3px; padding:3px 16px; font-family:var(--f-display); font-size:13px}
 .order{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
 .order li{display:flex; align-items:center; gap:6px; padding:6px 8px; border:1px solid rgba(126,200,184,.45); border-radius:8px}
 .order li.off{opacity:.55}
@@ -944,6 +970,18 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
   function isHidden(k){ return !!(S.hidden && S.hidden[k]); }
   function pages(){
     var P = [], sec = Math.max(3, +S.sec || 6);
+    // the opening screen (before guests tap play): its background photo is set here
+    if (editing) {
+      var ip = S.introPhoto || S.cover;
+      P.push(page('<h2>ទំព័របើក (មុនភ្ញៀវចុចលេង)</h2>' +
+        '<div class="ipv"' + (ip ? ' style="background-image:url(\'' + src(ip) + '\')"' : "") + '><div class="ipv-shade"></div>' + CORNERS +
+          '<div class="ipv-top"><span class="st-title">' + esc(S.introTitle || "សិរីសួស្តី\nអាពាហ៍ពិពាហ៍") + '</span></div>' +
+          '<div class="ipv-bot"><span class="st-invite">សូមគោរពអញ្ជើញ</span><span class="ipv-banner">ឈ្មោះភ្ញៀវ</span></div></div>' +
+        '<div class="actions">' + (S.introPhoto
+          ? '<button class="btn solid" data-act="pick" data-target="introPhoto">' + I.img + ' ប្តូររូបផ្ទៃខាងក្រោយ</button><button class="btn" data-act="del-intro">ដករូបចេញ</button>'
+          : '<button class="btn solid" data-act="pick" data-target="introPhoto">' + I.img + " ដាក់រូបផ្ទៃខាងក្រោយ</button>") + "</div>" +
+        '<p class="lunar" style="margin:0">' + (S.introPhoto ? "ប្រើរូបនេះជាផ្ទៃខាងក្រោយទំព័របើក" : S.cover ? "ឥឡូវកំពុងប្រើរូបគម្រប — ដាក់រូបផ្សេងបាន" : "រូបបញ្ឈរ (ឈរ) មើលទៅស្អាតបំផុត") + "</p>", {tag: "intro"}));
+    }
     // 1 cover
     var cov = S.cover ? '<div class="cover-photo"><img class="kb" src="' + src(S.cover) + '" alt="រូបភាពកូនកំលោះ និងកូនក្រមុំ"></div>' + X("del-cover","ដករូបគម្របចេញ") : "";
     P.push(page((editing && !S.cover ? '<button class="tool" data-act="pick" data-target="cover">+ ដាក់រូបគម្រប</button>' : "") + (S.cover ? "" : LOTUS) + T("div","eyebrow","eyebrow") + '<div class="cart">' + EAR + '<div class="names">' + T("h1","groom") + '<span class="amp">&amp;</span>' + T("h1","bride") + "</div>" + EAR.replace('class="ear"', 'class="ear r"') + "</div>" + T("div","latin","latin") + DIV + T("div","dateShort","date-big") + (GUEST && !editing ? '<div class="guest"><span>សូមគោរពអញ្ជើញ</span><b>' + esc(GUEST) + "</b></div>" : ""), {cls: S.cover ? "has-cover" : "", pre: cov, dur: sec, tag: "cover"}));
@@ -1146,6 +1184,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
         '<label class="chk2" for="in-shim"><input id="in-shim" type="checkbox" data-act="shimmer"' + (S.shimmer === false ? "" : " checked") + '> ពន្លឺមាសរត់លើចំណងជើង</label>' +
         '<label for="in-cnt">លេខទំព័រ (សម្រាប់ភ្ញៀវរាប់)<select id="in-cnt" data-f="counter">' + [["pop","លេខវិនាទីធំ លោតរាល់វិនាទី"],["medal","មេដាយមាស (៣ / ១៥)"],["ribbon","ខ្សែបូ"],["dots","ចំណុចតូចៗ"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.counter || "pop") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label class="chk2" for="in-adm"><input id="in-adm" type="checkbox" data-act="admin-btn"' + (S.adminBtn === false ? "" : " checked") + '> បង្ហាញប៊ូតុងសោតូច 🔒 សម្រាប់ចូលកែ (ភ្ញៀវចុចក៏ចូលមិនបានដែរ)</label>' +
+        '<label class="chk2" for="in-cfx"><input id="in-cfx" type="checkbox" data-act="counter-fx"' + (S.counterFx === false ? "" : " checked") + '> ពេលអស់វិនាទី មេដាយលោត ហើយរង្វង់ពន្លឺមាសបើកទំព័របន្ទាប់ (ចុចមេដាយក៏ទៅទំព័របន្ទាប់)</label>' +
         '<label class="chk2" for="in-ptm"><input id="in-ptm" type="checkbox" data-act="page-timer"' + (S.pageTimer === false ? "" : " checked") + '> រាប់វិនាទីមុនប្តូរទំព័រ</label>' +
         '<label for="in-pfx">ចលនាពេលប្តូរទំព័រ<select id="in-pfx" data-f="pageFx">' + [["fade","រលាយចូលគ្នា"],["slide","រុញពីស្តាំទៅឆ្វេង"],["zoom","ពង្រីកចូល"],["flip","បើកដូចសៀវភៅ"],["rise","ឡើងពីក្រោម"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.pageFx || "fade") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<div class="themes-wrap"><span>រូបនាំផ្លូវ (ហោះកាត់អេក្រង់ពេលប្តូរពីទំព័រមួយទៅទំព័រមួយ)</span><div class="themes">' +
@@ -1196,10 +1235,10 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
       setTimeout(applyFonts, 0);
       if (editing) {
         // one page at a time, side by side: swipe left/right or use ‹ › and the page picker
-        var labels = P.map(function(p, i){ var h = (p.html.match(/<h2>([\s\S]*?)<\/h2>/) || [])[1]; h = h ? h.replace(/<[^>]+>/g, "").trim() : ""; return (i === 0 ? "ទំព័រគម្រប" : (p.sec ? secLabel(p.sec) : h) || h || ("ទំព័រ " + (i + 1))); });
+        var labels = P.map(function(p, i){ var h = (p.html.match(/<h2>([\s\S]*?)<\/h2>/) || [])[1]; h = h ? h.replace(/<[^>]+>/g, "").trim() : ""; return (p.sec === "intro" ? "ទំព័របើក" : p.sec === "cover" ? "ទំព័រគម្រប" : (p.sec ? secLabel(p.sec) : h) || h || ("ទំព័រ " + (i + 1))); });
         EDLABELS = labels;
         var SICON = {cover: "heart", parents: "star", story: "heart", date: "cal", countdown: "clock", schedule: "clock", photos: "img", video: "play", venue: "pin", gift: "gift", wishes: "chat", qr: "qr", closing: "star"};
-        var tile = function(i){ var p = P[i], ic = i === 0 ? "heart" : p.set ? "gear" : (SICON[p.sec] || (p.sec && p.sec.charAt(0) === "c" ? "star" : "img"));
+        var tile = function(i){ var p = P[i], ic = p.sec === "intro" ? "play" : p.sec === "cover" ? "heart" : p.set ? "gear" : (SICON[p.sec] || (p.sec && p.sec.charAt(0) === "c" ? "star" : "img"));
           return '<button class="tile' + (p.set ? " set" : "") + (p.sec && isHidden(p.sec) ? " off" : "") + '" data-edopen="' + i + '"><span class="tn">' + kn(i + 1) + "</span>" + I[ic] + "<b>" + esc(labels[i]) + "</b>" + (p.sec && isHidden(p.sec) ? "<small>លាក់ពីភ្ញៀវ</small>" : "") + "</button>"; };
         var content = [], sets = []; P.forEach(function(p, i){ (p.set ? sets : content).push(i); });
         app.innerHTML = EDMENU
@@ -1316,6 +1355,28 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     if (nEl) nEl.textContent = kn(cur + 1); if (tEl) tEl.textContent = "/ " + kn(P.length);
     box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump");
   }
+  // when the seconds run out (or the guest taps the medallion) it springs and a golden circle opens the next page from it
+  var launching = false;
+  function launch(manual){
+    if (launching || cur >= P.length - 1) return;
+    var box = document.getElementById("pcount"), host = document.getElementById("slides");
+    var reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+    if (!box || !host || S.counterFx === false || reduce || box.offsetParent === null) { show(cur + 1); return; }
+    launching = true;
+    var big = document.getElementById("pc-big"); if (big) { big.textContent = "›"; big.classList.remove("tick"); void big.offsetWidth; big.classList.add("tick"); }
+    box.classList.add("launch");
+    var hr = host.getBoundingClientRect(), br = box.getBoundingClientRect();
+    var cx = br.left + br.width / 2 - hr.left, cy = br.top + br.height / 2 - hr.top;
+    var R = Math.hypot(Math.max(cx, hr.width - cx), Math.max(cy, hr.height - cy)) + 20;
+    var w = document.createElement("div"); w.className = "mwipe";
+    w.style.cssText = "left:" + (cx - R) + "px; top:" + (cy - R) + "px; width:" + (2 * R) + "px; height:" + (2 * R) + "px";
+    w.innerHTML = '<i class="mw-ring"></i><i class="mw-ring r2"></i>';
+    setTimeout(function(){ host.appendChild(w); }, 280);
+    setTimeout(function(){ show(cur + 1); }, 760);
+    setTimeout(function(){ w.classList.add("out"); box.classList.remove("launch"); }, 820);
+    setTimeout(function(){ w.remove(); launching = false; }, 1500);
+  }
+  document.addEventListener("click", function(e){ var m = e.target.closest("#pcount"); if (m && mode === "play" && started) { e.stopPropagation(); if (!playing) setPlaying(true); launch(true); } }, true);
   function go(d){ if (cur + d >= P.length) { setPlaying(false); return; } show(cur + d); }
   function setPlaying(on){
     playing = on; app.classList.toggle("paused", !on);
@@ -1338,7 +1399,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     var bar = box.querySelector(".pc-bar b"); if (bar) bar.style.width = (f * 100).toFixed(1) + "%";
     var dot = box.querySelector("i.now"); if (dot) dot.style.setProperty("--f", f.toFixed(3));
     var big = document.getElementById("pc-big");
-    if (big) {
+    if (big && !launching) {
       var bt = holdForVideo ? "▶" : !playing ? "❚❚" : kn(left);
       if (bt !== big.textContent) {
         big.textContent = bt;
@@ -1425,7 +1486,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     if (mode === "play") drawSparks(dt);
     if (mode === "play" && playing && !holdForVideo && P[cur]) {
       elapsed += dt;
-      if (elapsed >= P[cur].dur * 1000) { if (cur < P.length - 1) show(cur + 1); else { elapsed = P[cur].dur * 1000; setPlaying(false); } }
+      if (elapsed >= P[cur].dur * 1000) { if (cur < P.length - 1) { if (!launching) launch(); } else { elapsed = P[cur].dur * 1000; setPlaying(false); } }
       paintProgress();
     }
     requestAnimationFrame(frame);
@@ -1577,7 +1638,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     clearTimeout(flashT); flashT = setTimeout(function(){ f.hidden = true; }, 700);
   }
   app.addEventListener("pointerdown", function(e){
-    if (mode !== "play" || !e.target.closest(".slides") || e.target.closest("a,button,video,input,label,textarea,form,.wishes,.qrbox")) return;
+    if (mode !== "play" || !e.target.closest(".slides") || e.target.closest("a,button,video,input,label,textarea,form,.wishes,.qrbox,#pcount")) return;
     down = {x:e.clientX, y:e.clientY, t:Date.now()};
     clearTimeout(holdT);
     if (started) holdT = setTimeout(function(){ if (down && playing) { holding = true; setPlaying(false); } }, 350);
@@ -1646,6 +1707,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     else if (act === "theme") S.theme = b.dataset.t;
     else if (act === "preset") { var pr = PRESETS.filter(function(x){ return x.id === b.dataset.p; })[0]; if (pr) { ["theme","ornament","fontDisplay","particles","guide"].forEach(function(k){ S[k] = pr[k]; }); S.preset = pr.id; toast("បានប្តូរទៅគំរូ «" + pr.n + "»"); } }
     else if (act === "admin-btn") { S.adminBtn = b.checked; }
+    else if (act === "counter-fx") { S.counterFx = b.checked; }
     else if (act === "page-timer") { S.pageTimer = b.checked; }
     else if (act === "map-show") { S.mapShow = b.checked; }
     else if (act === "parallax") { S.parallax = b.checked; markDirty(); return; }
@@ -1731,10 +1793,14 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 
   // ---- uploads: kept on this device until "Save" commits them to GitHub ----
   function pick(target){
-    var inp = document.createElement("input"); inp.type = "file";
-    inp.accept = (target === "video" || target === "introVideo") ? "video/*" : target === "music" ? "audio/*" : "image/*";
+    var old = document.getElementById("picker"); if (old) old.remove();
+    var inp = document.createElement("input"); inp.type = "file"; inp.id = "picker";
+    inp.accept = (target === "video" || target === "introVideo") ? "video/*" : target === "music" ? "audio/*,.mp3,.m4a" : "image/*";
     inp.multiple = target === "photos";
-    inp.onchange = function(){ Array.prototype.forEach.call(inp.files, function(f){ prepare(f, target); }); };
+    inp.style.cssText = "position:fixed; left:-9999px; top:0; width:1px; height:1px; opacity:0";
+    document.body.appendChild(inp);
+    var done = false, take = function(){ if (done || !inp.files || !inp.files.length) return; done = true; var fs = Array.prototype.slice.call(inp.files); fs.forEach(function(f){ prepare(f, target); }); setTimeout(function(){ inp.remove(); }, 1000); };
+    inp.addEventListener("change", take); inp.addEventListener("input", take);
     inp.click();
   }
   function shrink(file, png){
@@ -1749,10 +1815,12 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
       img.onerror = function(){ rej({}); }; img.src = u;
     });
   }
+  var autoT;
   function prepare(file, target){
     var isImg = /^image\/(jpeg|png|webp|heic|heif)/i.test(file.type) || (/^image\//.test(file.type) && !/gif|svg/.test(file.type));
     busy++; updateBar();
-    (isImg ? shrink(file, target === "qr" || target === "qrLogo" || target === "guideImg") : Promise.resolve(file)).then(function(blob){
+    toast("កំពុងរៀបចំ " + (file.name || "ឯកសារ") + "…");
+    (isImg ? shrink(file, target === "qr" || target === "qrLogo" || target === "guideImg").catch(function(){ return file; }) : Promise.resolve(file)).then(function(blob){
       if (blob.size > 25 * 1024 * 1024) throw {code: "big"};
       var ext = isImg ? ((target === "qr" || target === "qrLogo" || target === "guideImg") ? "png" : "jpg") : ((file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin");
       var path = "photos/" + target.toLowerCase().replace(/[^a-z0-9]/g, "") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + "." + ext;
@@ -1763,9 +1831,9 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
       else if (/^cimg\d+$/.test(target)) { var cp = S.custom[+target.slice(4)]; if (cp) cp.img = path; }
       else S[target] = path;
       if (target === "music" && audio) { audio.pause(); audio = null; }
-      markDirty(); render(); toast("បានដាក់ — ចុច «រក្សាទុក» ដើម្បីផ្ញើទៅ GitHub");
+      markDirty(); render();
     }).catch(function(err){ toast(err && err.code === "big" ? "ឯកសារធំជាង ២៥MB សូមប្រើលីង YouTube ជំនួស" : "មិនអាចអានឯកសារនេះបានទេ"); })
-      .then(function(){ busy--; updateBar(); });
+      .then(function(){ busy--; updateBar(); if (!busy && Object.keys(PENDING).length) { clearTimeout(autoT); autoT = setTimeout(function(){ if (!busy) { toast("កំពុងផ្ញើរូបទៅ GitHub…"); save(document.getElementById("b-save") || {}); } }, 600); } });
   }
 
   // ---- GitHub: only someone holding the token can save ----
@@ -1879,6 +1947,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
       '<div class="gtools"><label class="sr" for="g-q">ស្វែងរក</label><input id="g-q" type="search" placeholder="ស្វែងរកឈ្មោះ ឬលេខ…" value="' + esc(GQ) + '">' +
         '<div class="chips">' + [["all","ទាំងអស់"],["todo","មិនទាន់ផ្ញើ"],["sent","ផ្ញើរួច"]].map(function(c){ return '<button data-gf="' + c[0] + '"' + (GF === c[0] ? ' class="on"' : "") + ">" + c[1] + "</button>"; }).join("") + "</div>" +
         '<div class="chips sort"><span>តម្រៀប៖</span>' + [["abc","ក ខ គ (តាមឈ្មោះ)"],["num","#០១ #០២ (តាមលេខ)"]].map(function(c){ return '<button data-gsort="' + c[0] + '"' + (GSORT === c[0] ? ' class="on"' : "") + ">" + c[1] + "</button>"; }).join("") + "</div></div>" +
+      '<label class="gmsg" for="g-msg">សារដែលផ្ញើជាមួយលីង<input id="g-msg" value="' + esc(S.shareText || "") + '" placeholder="ទុកទទេ = ផ្ញើតែឈ្មោះភ្ញៀវ"><small>ទុកទទេ = ផ្ញើតែឈ្មោះភ្ញៀវ និងលីង · សរសេរ {ឈ្មោះ} ដើម្បីដាក់ឈ្មោះភ្ញៀវក្នុងសារ</small><span class="gprev" id="g-prev"></span></label>' +
       '<div class="glist" id="g-links"></div>' +
       '<div class="row"><button class="tool" data-gact="copyall">' + I.copy + ' ចម្លងលីងដែលកំពុងបង្ហាញ</button></div>' +
       '<p class="lunar" style="margin:0">លីងទូទៅ (គ្មានឈ្មោះ)៖ ' + esc(baseUrl()) + "</p></div></div>";
@@ -1887,14 +1956,16 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
   var TITLES = /^(?:ឯកឧត្តម|លោកជំទាវ|អ្នកឧកញ៉ា|ឧកញ៉ា|លោកឧកញ៉ា|លោកគ្រូ|អ្នកគ្រូ|វេជ្ជបណ្ឌិត|សាស្ត្រាចារ្យ|បណ្ឌិត|លោកស្រី|លោក|អ្នកនាង|អ្នកស្រី|អ្នក|កញ្ញា|នាង|បងប្អូន|ក្រុមគ្រួសារ|និង|ព្រមទាំង|ភរិយា|ស្វាមី|Mr\.?|Mrs\.?|Ms\.?|Miss|Dr\.?)\s*/i;
   var COLL = (function(){ try { return new Intl.Collator(["km", "en"], {sensitivity: "base", numeric: true}); } catch(e){ return null; } })();
   function nameKey(n){ var k = String(n || "").trim(), prev; do { prev = k; k = k.replace(TITLES, ""); } while (k !== prev && k); return k || String(n || ""); }
+  // the words sent with each link: just the guest's name unless the owner writes a message ({ឈ្មោះ} = the guest's name)
+  function shareText(nm){ var t = String(S.shareText || "").trim(); return t ? t.replace(/\{(ឈ្មោះ|name)\}/gi, nm) : nm; }
   function guestRows(){
     var byNum = function(a, b){ var na = /^\d+$/.test(a), nb = /^\d+$/.test(b); return na && nb ? a - b : na ? -1 : nb ? 1 : a < b ? -1 : 1; };
     var byName = function(a, b){ var x = nameKey(S.guests[a]), y = nameKey(S.guests[b]), kx = /^[\u1780-\u17FF]/.test(x), ky = /^[\u1780-\u17FF]/.test(y); if (kx !== ky) return kx ? -1 : 1; var c = COLL ? COLL.compare(x, y) : (x < y ? -1 : x > y ? 1 : 0); return c || byNum(a, b); };
     return Object.keys(S.guests).sort(GSORT === "num" ? byNum : byName)
-      .map(function(id){ var nm = S.guests[id]; return {id: id, name: nm, link: baseUrl() + "?g=" + id, text: "សូមគោរពអញ្ជើញ " + nm + " ចូលរួមពិធីអាពាហ៍ពិពាហ៍ " + S.groom + " និង " + S.bride}; });
+      .map(function(id){ var nm = S.guests[id]; return {id: id, name: nm, link: baseUrl() + "?g=" + id, text: shareText(nm)}; });
   }
   function guestList(){
-    var box = document.getElementById("g-links"); if (!box) return;
+    var box = document.getElementById("g-links"); if (!box) return; gPreview();
     var all = guestRows(), log = sentLog(), q = GQ.trim().toLowerCase();
     var sent = all.filter(function(g){ return log[g.name]; }).length;
     var st = document.getElementById("gstats"); if (st) st.innerHTML = '<span><b>' + kn(all.length) + "</b> ភ្ញៀវ</span><span><b>" + kn(sent) + "</b> ផ្ញើរួច</span><span><b>" + kn(all.length - sent) + "</b> នៅសល់</span>";
@@ -1946,7 +2017,9 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     }
   });
   app.addEventListener("keydown", function(e){ if (e.target.id === "g-ed") { if (e.key === "Enter") { e.preventDefault(); renameGuest(GEDIT); } else if (e.key === "Escape") { GEDIT = ""; guestList(); } } });
-  app.addEventListener("input", function(e){ if (mode === "guests" && e.target.id === "g-q") { GQ = e.target.value; guestList(); } if (mode === "guests" && e.target.id === "g-names") { try { localStorage.setItem("guests", e.target.value); } catch(err){} } });
+  app.addEventListener("input", function(e){ if (mode === "guests" && e.target.id === "g-q") { GQ = e.target.value; guestList(); } if (mode === "guests" && e.target.id === "g-names") { try { localStorage.setItem("guests", e.target.value); } catch(err){} } if (mode === "guests" && e.target.id === "g-msg") { S.shareText = e.target.value; gPreview(); guestList(); } });
+  app.addEventListener("change", function(e){ if (mode === "guests" && e.target.id === "g-msg") { markDirty(); save({}); toast("បានរក្សាទុកសារ"); } });
+  function gPreview(){ var el = document.getElementById("g-prev"), first = guestRows()[0]; if (el) el.textContent = "ឧទាហរណ៍៖ " + shareText(first ? first.name : "លោក សុខ ដារ៉ា") + "  " + (first ? first.link : baseUrl() + "?g=01"); }
   function makeLinks(){ guestList(); }
   var VIA = {telegram: "Telegram", messenger: "Messenger", instagram: "Instagram"};
   function sentLog(){ try { return JSON.parse(localStorage.getItem("sent") || "{}"); } catch(e){ return {}; } }
