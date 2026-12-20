@@ -424,6 +424,56 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 @keyframes fxFlip{from{transform:rotateY(-75deg); opacity:.2}}
 @keyframes fxFlipB{from{transform:rotateY(75deg); opacity:.2}}
 @keyframes fxRise{from{transform:translateY(18%); opacity:0}}
+/* richer page changes: the old page stays underneath (.out) while the new one is revealed over it */
+.slide.out{z-index:1}
+.slide.on{z-index:2}
+.player[data-fx=circle] .slide.out,.player[data-fx=doors] .slide.out,.player[data-fx=diag] .slide.out,.player[data-fx=heart] .slide.out,
+.player[data-fx=cube] .slide.out,.player[data-fx=lift] .slide.out,.player[data-fx=blur] .slide.out,.player[data-fx=glow] .slide.out,.player[data-fx=blinds] .slide.out{visibility:visible; opacity:1; transition:none}
+.player[data-fx=circle] .slide.on{animation:fxCircle 1s cubic-bezier(.6,0,.25,1) both}
+.player[data-fx=circle] .slide.out{animation:fxDim 1s ease both}
+@keyframes fxCircle{from{clip-path:circle(0% at var(--fx-x,50%) var(--fx-y,55%))} to{clip-path:circle(150% at var(--fx-x,50%) var(--fx-y,55%))}}
+@keyframes fxDim{to{filter:brightness(.45); transform:scale(.96)}}
+.player[data-fx=doors] .slide.on{animation:fxDoors 1.05s cubic-bezier(.65,0,.3,1) both}
+.player[data-fx=doors] .slide.out{animation:fxDim 1.05s ease both}
+@keyframes fxDoors{from{clip-path:inset(0 50% 0 50%); filter:brightness(1.6)} 60%{filter:brightness(1.15)} to{clip-path:inset(0 0 0 0); filter:none}}
+.player[data-fx=diag] .slide.on{animation:fxDiag .95s cubic-bezier(.6,0,.3,1) both}
+.player[data-fx=diag][data-dir=back] .slide.on{animation-name:fxDiagB}
+.player[data-fx=diag] .slide.out{animation:fxDim .95s ease both}
+@keyframes fxDiag{from{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)} 50%{clip-path:polygon(40% 0,100% 0,100% 60%,100% 60%)} to{clip-path:polygon(-100% 0,100% 0,100% 200%,-100% 200%)}}
+@keyframes fxDiagB{from{clip-path:polygon(0 100%,0 100%,0 100%,0 100%)} 50%{clip-path:polygon(0 40%,0 100%,60% 100%,60% 100%)} to{clip-path:polygon(0 -100%,0 100%,200% 100%,200% -100%)}}
+.player[data-fx=heart] .slide.on{animation:fxHeart 1.15s cubic-bezier(.6,0,.25,1) both}
+.player[data-fx=heart] .slide.out{animation:fxDim 1.15s ease both}
+@keyframes fxHeart{
+  from{clip-path:polygon(50% 58%,50% 58%,50% 58%,50% 58%,50% 58%,50% 58%,50% 58%,50% 58%,50% 58%,50% 58%)}
+  45%{clip-path:polygon(50% 42%,60% 33%,72% 33%,80% 42%,78% 55%,50% 80%,22% 55%,20% 42%,28% 33%,40% 33%)}
+  to{clip-path:polygon(50% -60%,90% -160%,190% -120%,240% 0%,220% 140%,50% 320%,-120% 140%,-140% 0%,-90% -120%,10% -160%)}}
+.player[data-fx=cube] .slides{perspective:1100px}
+.player[data-fx=cube] .slide.on{animation:fxCubeIn 1s cubic-bezier(.5,0,.25,1) both; transform-origin:left center}
+.player[data-fx=cube] .slide.out{animation:fxCubeOut 1s cubic-bezier(.5,0,.25,1) both; transform-origin:right center}
+.player[data-fx=cube][data-dir=back] .slide.on{transform-origin:right center; animation-name:fxCubeInB}
+.player[data-fx=cube][data-dir=back] .slide.out{transform-origin:left center; animation-name:fxCubeOutB}
+@keyframes fxCubeIn{from{transform:translateX(100%) rotateY(70deg); filter:brightness(.5)}}
+@keyframes fxCubeOut{to{transform:translateX(-100%) rotateY(-70deg); filter:brightness(.5)}}
+@keyframes fxCubeInB{from{transform:translateX(-100%) rotateY(-70deg); filter:brightness(.5)}}
+@keyframes fxCubeOutB{to{transform:translateX(100%) rotateY(70deg); filter:brightness(.5)}}
+.player[data-fx=lift] .slide.out{z-index:3; animation:fxLift 1s cubic-bezier(.55,0,.35,1) both; transform-origin:30% 100%}
+.player[data-fx=lift] .slide.on{animation:fxUnder 1s ease both}
+@keyframes fxLift{to{transform:translate(-8%,-115%) rotate(-9deg); box-shadow:0 30px 60px rgba(0,0,0,.6)}}
+@keyframes fxUnder{from{transform:scale(.92); filter:brightness(.6)}}
+.player[data-fx=blur] .slide.on{animation:fxBlurIn 1s ease both}
+.player[data-fx=blur] .slide.out{animation:fxBlurOut 1s ease both}
+@keyframes fxBlurIn{from{opacity:0; filter:blur(18px) brightness(1.4); transform:scale(1.12)}}
+@keyframes fxBlurOut{to{opacity:0; filter:blur(18px); transform:scale(.94)}}
+.player[data-fx=glow] .slide.on{animation:fxGlowIn 1.1s ease both}
+.player[data-fx=glow] .slide.out{animation:fxGlowOut .6s ease both}
+@keyframes fxGlowIn{0%{opacity:0; filter:brightness(3) saturate(.2) sepia(.6)} 45%{opacity:1; filter:brightness(1.8) sepia(.4)} 100%{filter:none}}
+@keyframes fxGlowOut{to{opacity:0; filter:brightness(3) sepia(.6)}}
+.player[data-fx=blinds] .slide.on{animation:fxBlinds 1s cubic-bezier(.6,0,.3,1) both}
+.player[data-fx=blinds] .slide.out{animation:fxDim 1s ease both}
+@keyframes fxBlinds{
+  from{clip-path:polygon(0 0,100% 0,100% 0,0 0, 0 25%,100% 25%,100% 25%,0 25%, 0 50%,100% 50%,100% 50%,0 50%, 0 75%,100% 75%,100% 75%,0 75%)}
+  to{clip-path:polygon(0 0,100% 0,100% 25%,0 25%, 0 25%,100% 25%,100% 50%,0 50%, 0 50%,100% 50%,100% 75%,0 75%, 0 75%,100% 75%,100% 100%,0 100%)}}
+@media (prefers-reduced-motion: reduce){.slide.on,.slide.out{animation:none !important}}
 .guide{position:absolute; top:50%; left:50%; z-index:5; width:min(40%, 170px); color:var(--gold-soft); pointer-events:none; opacity:0; transform:translate(-50%,-50%); filter:drop-shadow(0 4px 12px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(240,215,154,.45))}
 .guide svg,.guide img{width:100%; height:auto; display:block}
 .guide .gnum{position:absolute; left:50%; top:100%; transform:translate(-50%, 4px); font-family:var(--f-latin); font-size:30px; font-weight:600; color:var(--gold-soft); letter-spacing:.06em; text-shadow:0 2px 8px rgba(0,0,0,.6)}
@@ -690,6 +740,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 <main id="app"><div class="loading" aria-label="កំពុងផ្ទុក"><svg width="64" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 4c-6 8-6 20 0 30 6-10 6-22 0-30Z"/><path d="M32 34C24 30 16 22 14 12c8 2 14 10 18 22Z"/><path d="M32 34c8-4 16-12 18-22-8 2-14 10-18 22Z"/><path d="M12 38h40"/></svg></div></main>
 <script id="state" type="application/json">{"eyebrow": "សិរីមង្គលអាពាហ៍ពិពាហ៍", "groom": "មឿន តុលា", "bride": "ប៊ិន លីនដា", "latin": "TOLA & LINDA", "dateShort": "06 · 03 · 2027", "parents": {"g": ["លោក សុខ សំណាង", "លោកស្រី កែវ ស្រីមុំ"], "b": ["លោក ប៊ុន ឌុក", "លោកស្រី សួន សេងលី"]}, "invite": "មានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធិពរជ័យ សិរីសួស្តី ជ័យមង្គល ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស កូនស្រី របស់យើងខ្ញុំ", "dateKh": "ថ្ងៃ សៅរ៍ ទី៦ ខែមីនា ឆ្នាំ២០២៧", "lunar": "ត្រូវនឹងថ្ងៃ សៅរ៍ ១៣ រោច ខែមាឃ ឆ្នាំមមែ ព.ស. ២៥៧០", "timeKh": "វេលាម៉ោង ០៦:៣០ ព្រឹក", "start": "2027-03-06T06:30", "end": "2027-03-06T21:00", "schedule": [{"title": "ពេលព្រឹក", "items": [{"t": "06:30", "s": "ជួបជុំភ្ញៀវកិត្តិយស ដើម្បីរៀបចំក្បួនហែជំនូន"}, {"t": "07:00", "s": "ពិធីហែជំនូន (ហែកំណត់)"}, {"t": "08:00", "s": "ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត"}, {"t": "09:00", "s": "ពិធីកាត់សក់បង្កក់សិរី"}, {"t": "10:00", "s": "ពិធីសំពះផ្ទឹម បង្វិលពពិល និងចងដៃ"}]}, {"title": "ពេលល្ងាច", "items": [{"t": "17:00", "s": "ទទួលភ្ញៀវកិត្តិយស"}, {"t": "18:00", "s": "អញ្ជើញពិសាភោជនាហារ"}]}], "venueName": "ភោជនីយដ្ឋាន មង្គលទេព", "venueAddr": "មហាវិថីព្រះនរោត្តម រាជធានីភ្នំពេញ", "map": "https://www.google.com/maps/search/?api=1&query=11.730006149380863,105.36884299974918", "cover": "", "photos": [], "video": "", "videoLink": "", "giftText": "សម្រាប់ភ្ញៀវកិត្តិយសដែលមិនអាចអញ្ជើញមកដល់ អាចផ្ញើចំណងដៃតាម QR ខាងក្រោម", "qr": "", "closing1": "វត្តមានដ៏ឧត្តុង្គឧត្តមរបស់ ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា គឺជាកិត្តិយសដ៏ខ្ពង់ខ្ពស់សម្រាប់គ្រួសារយើងខ្ញុំ។", "closing2": "សូមមេត្តាទទួលនូវសេចក្តីគោរព និងដឹងគុណដ៏ជ្រាលជ្រៅអំពីយើងខ្ញុំ។", "thanks": "សូមអរគុណ", "music": "", "sec": 6, "fb": {"apiKey": "AIzaSyBQ674XMCwDloTjq8yJY-Ls9aMWgl1eUpM", "authDomain": "wedding-invitation-688b7.firebaseapp.com", "projectId": "wedding-invitation-688b7", "storageBucket": "wedding-invitation-688b7.firebasestorage.app", "messagingSenderId": "543176480789", "appId": "1:543176480789:web:749607d717d699aedb561c"}, "mapQuery": "11.730006149380863, 105.36884299974918"}</script>
 <script>
+var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
 (function(){
   var DEFAULTS = JSON.parse(document.getElementById("state").textContent), S = DEFAULTS;
   // guest name comes from a short code (?g=k7p2) looked up in the saved guest list; ?to=name still works for old links
@@ -1186,7 +1237,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
         '<label class="chk2" for="in-adm"><input id="in-adm" type="checkbox" data-act="admin-btn"' + (S.adminBtn === false ? "" : " checked") + '> បង្ហាញប៊ូតុងសោតូច 🔒 សម្រាប់ចូលកែ (ភ្ញៀវចុចក៏ចូលមិនបានដែរ)</label>' +
         '<label class="chk2" for="in-cfx"><input id="in-cfx" type="checkbox" data-act="counter-fx"' + (S.counterFx === false ? "" : " checked") + '> ពេលអស់វិនាទី មេដាយលោត ហើយរង្វង់ពន្លឺមាសបើកទំព័របន្ទាប់ (ចុចមេដាយក៏ទៅទំព័របន្ទាប់)</label>' +
         '<label class="chk2" for="in-ptm"><input id="in-ptm" type="checkbox" data-act="page-timer"' + (S.pageTimer === false ? "" : " checked") + '> រាប់វិនាទីមុនប្តូរទំព័រ</label>' +
-        '<label for="in-pfx">ចលនាពេលប្តូរទំព័រ<select id="in-pfx" data-f="pageFx">' + [["fade","រលាយចូលគ្នា"],["slide","រុញពីស្តាំទៅឆ្វេង"],["zoom","ពង្រីកចូល"],["flip","បើកដូចសៀវភៅ"],["rise","ឡើងពីក្រោម"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.pageFx || "fade") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+        '<label for="in-pfx">ចលនាពេលប្តូរទំព័រ<select id="in-pfx" data-f="pageFx">' + [["mix","ចម្រុះ — ទំព័រនីមួយៗចលនាផ្សេងគ្នា"],["circle","រង្វង់រីកចេញ"],["doors","ទ្វារបើកពីកណ្តាល"],["heart","បេះដូងរីកធំ"],["cube","បង្វិលដូចគូប"],["diag","វាយឆៀង"],["lift","លើកទំព័រចាស់ចេញ"],["blinds","របាំងខ្សែៗ"],["glow","ពន្លឺមាសភ្លឺ"],["blur","ព្រិលទៅច្បាស់"],["fade","រលាយចូលគ្នា"],["slide","រុញពីស្តាំទៅឆ្វេង"],["zoom","ពង្រីកចូល"],["flip","បើកដូចសៀវភៅ"],["rise","ឡើងពីក្រោម"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.pageFx || "mix") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<div class="themes-wrap"><span>រូបនាំផ្លូវ (ហោះកាត់អេក្រង់ពេលប្តូរពីទំព័រមួយទៅទំព័រមួយ)</span><div class="themes">' +
           [["none","គ្មាន"],["lotus","ផ្កាឈូក"],["rings","ចិញ្ចៀន"],["hearts","បេះដូង"],["dove","សត្វព្រាប"],["butterfly","មេអំបៅ"],["swans","ហង្សគូ"],["rose","កុលាប"],["spark","ផ្កាយ"],["own","រូបខ្ញុំ"]].map(function(o){
             var ic = o[0] === "none" ? "" : o[0] === "own" ? (S.guideImg ? '<img src="' + src(S.guideImg) + '" alt="">' : "+") : GUIDES[o[0]];
@@ -1259,7 +1310,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
         el.spellcheck = false;
       });
     } else {
-      app.className = "player" + (playing ? "" : " paused") + (started ? " go" : ""); app.dataset.fx = S.pageFx || "fade";
+      app.className = "player" + (playing ? "" : " paused") + (started ? " go" : ""); app.dataset.fx = (S.pageFx || "mix") === "mix" ? MIXFX[cur % MIXFX.length] : S.pageFx;
       var qn = navList().map(function(q){
         var i = PSTART[q.k]; if (i == null) return "";
         return '<button data-jump="' + i + '" aria-label="' + esc(q.l) + '">' + (I[q.i] || I.star) + "<span>" + esc(q.l) + "</span></button>";
@@ -1287,6 +1338,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     document.title = "ធៀបការ " + S.groom + " & " + S.bride;
   }
 
+  var outT;
   function show(i, keepTime){
     var slides = app.querySelectorAll(".slide");
     if (!slides.length) return;
@@ -1294,6 +1346,12 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
     var vids = app.querySelectorAll(".slide video");
     vids.forEach(function(v){ if (!v.paused) v.pause(); });
     if (i !== cur && started && !keepTime) { app.dataset.dir = i < cur ? "back" : "fwd"; NEXTIDX = i; guide(); }
+    if (i !== cur && started && !keepTime) {
+      // "mix": every page change gets a different effect, in a fixed order so it never repeats twice in a row
+      if ((S.pageFx || "mix") === "mix") app.dataset.fx = MIXFX[i % MIXFX.length];
+      var old = slides[cur];
+      if (old) { app.querySelectorAll(".slide.out").forEach(function(o){ o.classList.remove("out"); }); old.classList.add("out"); clearTimeout(outT); outT = setTimeout(function(){ old.classList.remove("out"); }, 1250); }
+    }
     if (i !== cur || !keepTime) { slides[cur] && slides[cur].classList.remove("on"); cur = i; elapsed = 0; }
     slides.forEach(function(s, k){ s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k !== cur); if (k === cur) { var pg = s.querySelector(".page"); if (pg && !keepTime) pg.scrollTop = 0; } });
     holdForVideo = P[cur].kind === "video";
