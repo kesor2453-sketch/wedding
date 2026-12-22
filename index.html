@@ -710,6 +710,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 .gb.del.armed{font-size:12px; background:#a33; color:#fff; border-color:#a33}
 .big-eyebrow{font-family:var(--f-display); font-size:calc(clamp(20px, 6.2vw, 26px) * var(--ts)); line-height:1.7; color:var(--gold-soft); text-wrap:balance}
 @supports (width:1cqw){.big-eyebrow{font-size:calc(clamp(20px, 6.6cqw, 34px) * var(--ts))}}
+.pre small{white-space:normal}
 .presets{display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:10px}
 .pre{display:flex; flex-direction:column; gap:6px; padding:6px; border-radius:12px; border:1px solid transparent; background:none; cursor:pointer; color:var(--ink-soft); font:12px var(--f-body)}
 .pre-art{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; height:92px; border-radius:10px; background:radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--pb) 70%, #fff 30%), var(--pb) 55%, var(--pd)); border:1px solid var(--pg); outline:1px solid color-mix(in srgb, var(--pg) 45%, transparent); outline-offset:-6px; color:var(--pg); overflow:hidden}
@@ -776,7 +777,14 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
     ivory: {n: "សភ្លឺ",         light: 1, silk: "#f7f3e6", deep: "#d5e1cf", glow: "#eef3e6", gold: "#a07a2c", soft: "#6f4f17", ivory: "#3e2b1d", inks: "#5f4a39"},
     blush: {n: "ផ្កាឈូកស្រាល", light: 1, silk: "#fbeef0", deep: "#ecd0d6", glow: "#fff7f8", gold: "#a8742f", soft: "#7a4a1e", ivory: "#4a2530", inks: "#6d4651"},
     sky:   {n: "ខៀវស្រាល",     light: 1, silk: "#eef3f8", deep: "#cfdceb", glow: "#f8fbff", gold: "#9c7a35", soft: "#6a4f1c", ivory: "#1f2f45", inks: "#4a5a70"},
-    sand:  {n: "ក្រែមមាស",     light: 1, silk: "#f4ead8", deep: "#e0cfae", glow: "#fbf5ea", gold: "#9a6f25", soft: "#6b4813", ivory: "#3d2a14", inks: "#65503a"}
+    sand:  {n: "ក្រែមមាស",     light: 1, silk: "#f4ead8", deep: "#e0cfae", glow: "#fbf5ea", gold: "#9a6f25", soft: "#6b4813", ivory: "#3d2a14", inks: "#65503a"},
+    wine:  {n: "ក្រហមស្រាទំពាំងបាយជូរ", silk: "#4d0f22", deep: "#2a0611", glow: "#7c1d3a", gold: "#e8b4a0", soft: "#f6d6c8", ivory: "#fff1ea", inks: "#f1cdbf"},
+    emerald: {n: "បៃតងត្បូងមរកត", silk: "#0b3b2e", deep: "#04201a", glow: "#13604b", gold: "#e6c260", soft: "#f5dc8f"},
+    midnight: {n: "ខៀវរាត្រីផ្កាយ", silk: "#111a3a", deep: "#060a1c", glow: "#23336b", gold: "#d9c58f", soft: "#f2e6bd", ivory: "#f4f1ff", inks: "#c9cbe8"},
+    terra: {n: "ពណ៌ថ្ងៃលិច",     silk: "#6a2a1c", deep: "#3c140c", glow: "#a24a2c", gold: "#f0c27a", soft: "#ffdcaa", ivory: "#fff3e4", inks: "#f3d3b4"},
+    champagne: {n: "សំប៉ាញមាស", light: 1, silk: "#f8f0e2", deep: "#e6d2b0", glow: "#fffaf1", gold: "#b08636", soft: "#7a5719", ivory: "#3b2a16", inks: "#6a543a"},
+    sage:  {n: "បៃតងស្លឹកស្រាល", light: 1, silk: "#eef2e8", deep: "#c9d6bf", glow: "#f8fbf4", gold: "#8f7a3a", soft: "#5e4f1d", ivory: "#263a2c", inks: "#4c5f50"},
+    lilac: {n: "ស្វាយស្រាល",     light: 1, silk: "#f3eef8", deep: "#d9cde9", glow: "#fcfaff", gold: "#9a7a3c", soft: "#66501e", ivory: "#3a2a4d", inks: "#5f5072"}
   };
   function hexRgb(h){ h = String(h || "").replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var n = parseInt(h, 16); return isNaN(n) ? [92, 12, 28] : [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function mix(h, t, k){ var a = hexRgb(h), b = hexRgb(t); return "#" + a.map(function(v, i){ return ("0" + Math.round(v + (b[i] - v) * k).toString(16)).slice(-2); }).join(""); }
@@ -929,7 +937,15 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
     {id: "lotus", n: "ផ្កាឈូកខៀវបៃតង", theme: "teal", ornament: "lotus", fontDisplay: "Moulpali", particles: "petals", guide: "lotus"},
     {id: "plum", n: "ស្វាយរាជវង្ស", theme: "plum", ornament: "khmer", fontDisplay: "Taprom", particles: "hearts", guide: "hearts"},
     {id: "sky", n: "ខៀវស្រាលស្រស់", theme: "sky", ornament: "minimal", fontDisplay: "Kdam Thmor Pro", particles: "jasmine", guide: "dove"},
-    {id: "rose", n: "ផ្កាកុលាបចាស់", theme: "rose", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "hearts"}
+    {id: "rose", n: "ផ្កាកុលាបចាស់", theme: "rose", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "hearts"},
+    // full looks: colours + ornament + fonts + falling things + how pages open and change
+    {id: "starry", n: "★ រាត្រីផ្កាយមាស", hot: 1, theme: "midnight", ornament: "euro", fontDisplay: "Moulpali", particles: "stars", guide: "spark", openFx: "curtain", pageFx: "circle", textFx: "letters", counter: "pop"},
+    {id: "winegold", n: "★ ស្រាក្រហម មាសផ្កាឈូក", hot: 1, theme: "wine", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "rose", openFx: "envelope", pageFx: "heart", textFx: "letters", counter: "pop"},
+    {id: "emerald", n: "★ មរកតរាជវាំង", hot: 1, theme: "emerald", ornament: "khmer", fontDisplay: "Moul", particles: "goldleaf", guide: "lotus", openFx: "gate", pageFx: "doors", textFx: "rise", counter: "pop"},
+    {id: "sunset", n: "★ ថ្ងៃលិចមាស", hot: 1, theme: "terra", ornament: "euro", fontDisplay: "Bokor", particles: "goldleaf", guide: "dove", openFx: "bloom", pageFx: "lift", textFx: "blur", counter: "pop"},
+    {id: "champagne", n: "★ សំប៉ាញប្រណីត", hot: 1, theme: "champagne", ornament: "euro", fontDisplay: "Moul", particles: "goldleaf", guide: "rings", openFx: "envelope", pageFx: "glow", textFx: "letters", counter: "pop"},
+    {id: "garden", n: "★ សួនផ្កាបៃតង", hot: 1, theme: "sage", ornament: "lotus", fontDisplay: "Moulpali", particles: "jasmine", guide: "butterfly", openFx: "bloom", pageFx: "blur", textFx: "rise", counter: "pop"},
+    {id: "lavender", n: "★ សុបិនស្វាយស្រាល", hot: 1, theme: "lilac", ornament: "minimal", fontDisplay: "Kdam Thmor Pro", particles: "hearts", guide: "butterfly", openFx: "curtain", pageFx: "mix", textFx: "zoom", counter: "pop"}
   ];
   function applyOrnament(){ var o = ORN[S.ornament] || ORN.euro; CORNERS = o.CORNERS; CREST = o.CREST; RULE = o.RULE; DIV = '<div class="divider">' + RULE + "</div>"; LOTUS = CREST; }
   function svg(d, fill){ return '<svg viewBox="0 0 24 24" ' + (fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + ">" + d + "</svg>"; }
@@ -1198,7 +1214,7 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
       P.push(page("<h2>ការកំណត់ (មើលឃើញតែអ្នក)</h2>" +
         '<label for="in-start">ម៉ោងចាប់ផ្តើម (សម្រាប់រាប់ថយក្រោយ និងប្រតិទិន)<input id="in-start" type="datetime-local" data-f="start" value="' + esc(S.start) + '"></label>' +
         '<label for="in-end">ម៉ោងបញ្ចប់<input id="in-end" type="datetime-local" data-f="end" value="' + esc(S.end) + '"></label>' +
-        '<div class="themes-wrap"><span>គំរូធៀបរួចស្រេច (ចុចម្តង ប្តូរពណ៌ ក្បាច់ ពុម្ពអក្សរ និងផ្កាធ្លាក់ព្រមគ្នា)</span><div class="presets">' + PRESETS.map(function(pr){ var t = themeOf(pr.theme), on = S.preset === pr.id;
+        '<div class="themes-wrap"><span>គំរូធៀបរួចស្រេច (ចុចម្តង ប្តូរពណ៌ ក្បាច់ ពុម្ពអក្សរ និងផ្កាធ្លាក់ព្រមគ្នា)</span><div class="presets">' + PRESETS.filter(function(x){ return x.hot; }).concat(PRESETS.filter(function(x){ return !x.hot; })).map(function(pr){ var t = themeOf(pr.theme), on = S.preset === pr.id;
           return '<button type="button" class="pre' + (on ? " on" : "") + '" data-act="preset" data-p="' + pr.id + '" style="--pb:' + t.silk + ';--pd:' + t.deep + ';--pg:' + t.gold + ';--pt:' + t.ivory + '"><span class="pre-art">' + (ORN[pr.ornament] || ORN.euro).CREST.replace('class="lotus crest"', 'class="pc"') + '<i style="font-family:\'' + pr.fontDisplay + '\', Moul, serif">' + esc(S.groom.split(" ").pop() || "") + " &amp; " + esc(S.bride.split(" ").pop() || "") + "</i></span><small>" + pr.n + "</small></button>"; }).join("") + "</div></div>" +
         '<div class="themes-wrap"><span>ពណ៌ធៀប</span><div class="themes" role="radiogroup" aria-label="ពណ៌ធៀប">' + Object.keys(THEMES).map(function(k){ var t = themeOf(k);
           return '<button type="button" class="sw' + (S.theme === k ? " on" : "") + '" data-act="theme" data-t="' + k + '" role="radio" aria-checked="' + (S.theme === k) + '"><i style="background:linear-gradient(135deg,' + t.glow + "," + t.silk + " 55%," + t.deep + ');box-shadow:inset 0 0 0 3px ' + t.gold + '"></i><small>' + THEMES[k].n + "</small></button>"; }).join("") +
@@ -1229,7 +1245,7 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
       loadPresetFonts();
       P.push(page("<h2>ចលនា និងរូបនាំផ្លូវ</h2>" +
         '<label for="in-tfx">ចលនាអក្សរពេលលេចឡើង<select id="in-tfx" data-f="textFx">' + [["letters","អក្សរផុសម្តងមួយៗ (ទាក់ទាញបំផុត)"],["rise","រះឡើងទន់ៗ"],["blur","ព្រិលទៅច្បាស់"],["bounce","ធ្លាក់ពីលើ លោតបន្តិច"],["zoom","ពង្រីកចេញពីកណ្តាល"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.textFx || "letters") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
-        '<label for="in-ptc">អ្វីធ្លាក់/អណ្តែតនៅផ្ទៃខាងក្រោយ<select id="in-ptc" data-f="particles">' + [["petals","ផ្កាកុលាប/ផ្កាឈូក ធ្លាក់"],["jasmine","ផ្កាម្លិះស ធ្លាក់"],["hearts","បេះដូងធ្លាក់"],["sparks","ពន្លឺមាសអណ្តែត"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.particles || "petals") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+        '<label for="in-ptc">អ្វីធ្លាក់/អណ្តែតនៅផ្ទៃខាងក្រោយ<select id="in-ptc" data-f="particles">' + [["petals","ផ្កាកុលាប/ផ្កាឈូក ធ្លាក់"],["jasmine","ផ្កាម្លិះស ធ្លាក់"],["hearts","បេះដូងធ្លាក់"],["sparks","ពន្លឺមាសអណ្តែត"],["stars","ផ្កាយភ្លឹបភ្លែត"],["goldleaf","ស្លឹកមាសធ្លាក់"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.particles || "petals") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label for="in-orn">ក្បាច់លម្អ<select id="in-orn" data-f="ornament">' + [["euro","ក្បាច់វល្លិ៍មាស (វីនធីជ)"],["khmer","ក្បាច់ភ្ញី (បែបខ្មែរ)"],["lotus","ផ្កាឈូក"],["minimal","ខ្សែស្តើងទំនើប"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.ornament || "euro") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label class="chk2" for="in-plx"><input id="in-plx" type="checkbox" data-act="parallax"' + (S.parallax === false ? "" : " checked") + '> រូបរំកិលតាមការផ្អៀងទូរស័ព្ទ (3D)</label>' +
         '<label class="chk2" for="in-shim"><input id="in-shim" type="checkbox" data-act="shimmer"' + (S.shimmer === false ? "" : " checked") + '> ពន្លឺមាសរត់លើចំណងជើង</label>' +
@@ -1483,7 +1499,8 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
     sctx = scv.getContext("2d"); sctx.setTransform(d, 0, 0, d, 0, 0);
     sparks = [];
     var kind = S.particles || "petals"; if (kind === "none") { sctx = null; return; }
-    var n = kind === "sparks" ? 26 : 16;
+    var n = kind === "sparks" ? 26 : kind === "stars" ? 34 : 16;
+    if (kind === "stars") { for (var j = 0; j < n; j++) sparks.push({x: Math.random() * r.width, y: Math.random() * r.height, r: Math.random() * 3 + 1.5, p: Math.random() * 6.28, sp: Math.random() * 1.5 + .8, shoot: 0}); sparks.kind = kind; sparks.next = 3; return; }
     for (var i = 0; i < n; i++) sparks.push(kind === "sparks"
       ? {x: Math.random() * r.width, y: Math.random() * r.height, r: Math.random() * 1.6 + .6, vy: -(Math.random() * 12 + 6), vx: (Math.random() - .5) * 8, p: Math.random() * 6.28}
       : {x: Math.random() * r.width, y: Math.random() * r.height, r: Math.random() * 5 + 6, vy: Math.random() * 22 + 18, vx: (Math.random() - .5) * 10, p: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 1.6, hue: Math.random()});
@@ -1493,6 +1510,7 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
     if (!sctx || !scv.isConnected) return;
     var w = scv._w, h = scv._h, s = Math.min(dt, 100) / 1000;
     sctx.clearRect(0, 0, w, h);
+    if (sparks.kind === "stars") { drawStars(sctx, w, h, s); return; }
     if (sparks.kind && sparks.kind !== "sparks") { drawFlowers(sctx, w, h, s); return; }
     sctx.shadowColor = "rgba(240,215,154,.9)"; sctx.shadowBlur = 8;
     sparks.forEach(function(p){
@@ -1501,6 +1519,25 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
       sctx.beginPath(); sctx.fillStyle = "rgba(240,215,154," + (.3 + .35 * Math.sin(p.p)).toFixed(2) + ")";
       sctx.arc(p.x, p.y, p.r, 0, 6.283); sctx.fill();
     });
+  }
+  // twinkling four-point stars, with a shooting star now and then
+  function drawStars(c, w, h, s){
+    c.shadowColor = "rgba(255,240,200,.9)"; c.shadowBlur = 6;
+    sparks.forEach(function(p){
+      p.p += s * p.sp; var a = .25 + .75 * Math.pow(Math.abs(Math.sin(p.p)), 3), r = p.r * (.6 + .4 * a);
+      c.save(); c.translate(p.x, p.y); c.globalAlpha = a; c.fillStyle = "#fff4d6";
+      c.beginPath(); c.moveTo(0, -r * 2); c.quadraticCurveTo(0, 0, r * 2, 0); c.quadraticCurveTo(0, 0, 0, r * 2); c.quadraticCurveTo(0, 0, -r * 2, 0); c.quadraticCurveTo(0, 0, 0, -r * 2); c.fill();
+      c.restore();
+    });
+    sparks.next -= s;
+    if (sparks.next <= 0 && !sparks.shot) { sparks.shot = {x: Math.random() * w * .6 + w * .3, y: Math.random() * h * .3, t: 0}; sparks.next = 4 + Math.random() * 4; }
+    var sh = sparks.shot;
+    if (sh) {
+      sh.t += s; var k = sh.t / .9, x = sh.x - k * w * .45, y = sh.y + k * w * .25;
+      var g = c.createLinearGradient(x, y, x + 70, y - 40); g.addColorStop(0, "rgba(255,244,214," + (1 - k).toFixed(2) + ")"); g.addColorStop(1, "rgba(255,244,214,0)");
+      c.globalAlpha = 1; c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 70, y - 40); c.stroke();
+      if (k >= 1) sparks.shot = null;
+    }
   }
   function drawFlowers(c, w, h, s){
     c.shadowBlur = 0;
@@ -1519,6 +1556,12 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
         c.fillStyle = "#fffdf4";
         for (var i = 0; i < 5; i++) { c.rotate(1.2566); c.beginPath(); c.ellipse(0, -r * .55, r * .32, r * .55, 0, 0, 6.283); c.fill(); }
         c.fillStyle = "#e9c46a"; c.beginPath(); c.arc(0, 0, r * .18, 0, 6.283); c.fill();
+      } else if (k === "goldleaf") {
+        // a thin gold leaf that catches the light as it turns
+        c.scale(1, .35 + .65 * Math.abs(Math.cos(p.p)));
+        var gl = c.createLinearGradient(-r, -r, r, r); gl.addColorStop(0, "#fff0b8"); gl.addColorStop(.5, "#e2b54f"); gl.addColorStop(1, "#a87a22");
+        c.fillStyle = gl; c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * .8, 0, 0, r); c.quadraticCurveTo(-r * .8, 0, 0, -r); c.fill();
+        c.strokeStyle = "rgba(120,80,20,.5)"; c.lineWidth = .7; c.beginPath(); c.moveTo(0, -r * .9); c.lineTo(0, r * .9); c.stroke();
       } else if (k === "hearts") {
         c.fillStyle = p.hue > .5 ? "#f6a6b8" : "#f0d79a"; var q = r * .9;
         c.beginPath(); c.moveTo(0, q * .35); c.bezierCurveTo(q, -q * .35, q * .45, -q, 0, -q * .45); c.bezierCurveTo(-q * .45, -q, -q, -q * .35, 0, q * .35); c.fill();
@@ -1763,7 +1806,7 @@ var MIXFX = ["circle","doors","cube","heart","diag","lift","blinds","glow"];
     else if (act === "del-music") S.music = "";
     else if (act === "del-cdphoto") S.cdPhoto = "";
     else if (act === "theme") S.theme = b.dataset.t;
-    else if (act === "preset") { var pr = PRESETS.filter(function(x){ return x.id === b.dataset.p; })[0]; if (pr) { ["theme","ornament","fontDisplay","particles","guide"].forEach(function(k){ S[k] = pr[k]; }); S.preset = pr.id; toast("បានប្តូរទៅគំរូ «" + pr.n + "»"); } }
+    else if (act === "preset") { var pr = PRESETS.filter(function(x){ return x.id === b.dataset.p; })[0]; if (pr) { ["theme","ornament","fontDisplay","particles","guide","openFx","pageFx","textFx","counter"].forEach(function(k){ if (pr[k]) S[k] = pr[k]; }); S.preset = pr.id; toast("បានប្តូរទៅគំរូ «" + pr.n + "»"); } }
     else if (act === "admin-btn") { S.adminBtn = b.checked; }
     else if (act === "counter-fx") { S.counterFx = b.checked; }
     else if (act === "page-timer") { S.pageTimer = b.checked; }
