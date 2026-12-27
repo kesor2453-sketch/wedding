@@ -124,6 +124,54 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .photo .frame img{width:100%; height:100%; object-fit:contain; display:block; transform-origin:center}
 .photo .frame .bg{position:absolute; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); object-fit:cover; filter:blur(18px) brightness(.5)}
 .photo .frame img.fg{position:relative}
+/* animated couple picture */
+.cplpage .inner{justify-content:center; gap:6px}
+.cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
+.cpl{width:100%; height:auto; display:block; overflow:visible}
+.cpl .d{stroke-dasharray:1; stroke-dashoffset:1}
+.cpl .f{fill:color-mix(in srgb, var(--silk-deep) 55%, var(--gold) 45%); fill-opacity:0}
+.cpl .f2{fill:color-mix(in srgb, var(--gold-soft) 70%, #fff); fill-opacity:0}
+.cp-groom .f:nth-of-type(1),.cp-bride .f:nth-of-type(1){fill:url(#cpG)}
+.slide.on .cpl .d{animation:cpDraw 1.6s cubic-bezier(.5,0,.3,1) forwards}
+.slide.on .cp-arch .d{animation-duration:2s}
+.slide.on .cp-arch .d:nth-child(2){animation-delay:.25s} .slide.on .cp-arch .d:nth-child(3){animation-delay:.5s} .slide.on .cp-arch .d:nth-child(4){animation-delay:.2s} .slide.on .cp-arch .d:nth-child(5){animation-delay:.6s}
+.slide.on .cp-groom .d{animation-delay:.7s} .slide.on .cp-bride .d{animation-delay:.9s}
+.slide.on .cp-groom .d:nth-child(n+4),.slide.on .cp-bride .d:nth-child(n+4){animation-delay:1.2s}
+.slide.on .cpl .f,.slide.on .cpl .f2{animation:cpDraw 1.6s .7s cubic-bezier(.5,0,.3,1) forwards, cpFill 1s 2s ease forwards}
+@keyframes cpDraw{to{stroke-dashoffset:0}}
+@keyframes cpFill{to{fill-opacity:.92}}
+.cp-halo{opacity:0; transform-origin:150px 215px}
+.slide.on .cp-halo{animation:cpHalo 1.4s 1.8s ease forwards, cpBreath 4s 3.2s ease-in-out infinite}
+@keyframes cpHalo{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:scale(1)}}
+@keyframes cpBreath{50%{opacity:.6; transform:scale(1.05)}}
+.cp-hand{opacity:0; transform-origin:150px 215px}
+.slide.on .cp-hand{animation:cpPop .5s 2.4s cubic-bezier(.3,1.8,.5,1) forwards}
+.cp-rings{opacity:0; transform-origin:150px 92px}
+.slide.on .cp-rings{animation:cpRings 1s 2.6s cubic-bezier(.3,1.6,.5,1) forwards, cpSway 3s 3.6s ease-in-out infinite}
+@keyframes cpRings{from{opacity:0; transform:translateY(-40px) scale(.4) rotate(-30deg)} to{opacity:1; transform:none}}
+@keyframes cpSway{50%{transform:rotate(6deg) translateY(-2px)}}
+.cp-heart{opacity:0; transform-origin:150px 140px}
+.slide.on .cp-heart{animation:cpPop .6s 3s cubic-bezier(.3,1.8,.5,1) forwards, cpBeat 1.2s 3.6s ease-in-out infinite}
+@keyframes cpPop{from{opacity:0; transform:scale(0)} to{opacity:1; transform:scale(1)}}
+@keyframes cpBeat{0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)}}
+.cp-pair{transform-origin:150px 330px}
+.slide.on .cp-pair{animation:cpLean 5s 3.4s ease-in-out infinite}
+@keyframes cpLean{50%{transform:translateY(-2px) rotate(.6deg)}}
+.cp-tw path{opacity:0; transform-box:fill-box; transform-origin:center}
+.slide.on .cp-tw path{animation:cpTw 2.2s ease-in-out infinite}
+.slide.on .cp-tw path:nth-child(1){animation-delay:2.2s} .slide.on .cp-tw path:nth-child(2){animation-delay:2.9s} .slide.on .cp-tw path:nth-child(3){animation-delay:3.4s} .slide.on .cp-tw path:nth-child(4){animation-delay:2.6s}
+@keyframes cpTw{0%,100%{opacity:0; transform:scale(.3) rotate(0)} 50%{opacity:1; transform:scale(1.2) rotate(45deg)}}
+.cplnames{display:flex; align-items:center; justify-content:center; gap:10px; color:var(--gold-soft); font-size:clamp(16px, 5.2cqw, 24px); opacity:0}
+.cplnames i svg{width:18px; height:18px; color:var(--gold)}
+.slide.on .cplnames{animation:cpUp .9s 3.1s ease forwards}
+.cpldate{color:var(--ink-soft, var(--gold-soft)); letter-spacing:4px; font-size:13px; opacity:0}
+.slide.on .cpldate{animation:cpUp .9s 3.5s ease forwards}
+@keyframes cpUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.list .cpl .d{stroke-dashoffset:0} .list .cpl .f,.list .cpl .f2{fill-opacity:.92} .list .cp-rings,.list .cp-heart,.list .cp-hand,.list .cp-halo,.list .cplnames,.list .cpldate{opacity:1}
+.cplpage .inner>*{animation:none !important}
+.slide.on .cplpage .inner>.cplnames{animation:cpUp .9s 3.1s ease forwards !important}
+.slide.on .cplpage .inner>.cpldate{animation:cpUp .9s 3.5s ease forwards !important}
+
 .photo .cap{position:absolute; left:0; right:0; bottom:0; z-index:1; padding:40px 16px 18px; background:linear-gradient(transparent, rgba(28,3,8,.85)); font-family:var(--f-latin); font-size:20px; letter-spacing:.14em; color:var(--gold-soft); text-transform:uppercase}
 
 /* player */
@@ -1123,10 +1171,10 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     if (!q) q = [S.venueName, S.venueAddr].filter(Boolean).join(", ");
     return q ? "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=16&hl=km&output=embed" : "";
   }
-  var SECTIONS = [["parents","មាតាបិតា និងពាក្យអញ្ជើញ"],["story","រឿងស្នេហារបស់យើង"],["date","ថ្ងៃខែ និងទីតាំងពិធី"],["countdown","រាប់ថយក្រោយ"],["schedule","កម្មវិធីសិរីមង្គល"],["photos","រូបភាពអនុស្សាវរីយ៍"],["video","វីដេអូ"],["venue","ទីកន្លែង និងផែនទី"],["gift","ចំណងដៃ"],["wishes","ពាក្យជូនពរ"],["qr","QR ធៀប"],["closing","ពាក្យអរគុណ"]];
+  var SECTIONS = [["couple","គូស្នេហ៍ (រូប animation)"],["parents","មាតាបិតា និងពាក្យអញ្ជើញ"],["story","រឿងស្នេហារបស់យើង"],["date","ថ្ងៃខែ និងទីតាំងពិធី"],["countdown","រាប់ថយក្រោយ"],["schedule","កម្មវិធីសិរីមង្គល"],["photos","រូបភាពអនុស្សាវរីយ៍"],["video","វីដេអូ"],["venue","ទីកន្លែង និងផែនទី"],["gift","ចំណងដៃ"],["wishes","ពាក្យជូនពរ"],["qr","QR ធៀប"],["closing","ពាក្យអរគុណ"]];
   function sectionOrder(){
     var known = SECTIONS.map(function(x){ return x[0]; }).concat(S.custom.map(function(c){ return "c" + c.id; })), o = (Array.isArray(S.order) ? S.order : []).filter(function(k, i, a){ return known.indexOf(k) >= 0 && a.indexOf(k) === i; });
-    known.forEach(function(k){ if (o.indexOf(k) < 0) o.push(k); });
+    known.forEach(function(k){ if (o.indexOf(k) < 0) { if (k === "couple") o.unshift(k); else o.push(k); } });
     return o;
   }
   function secLabel(k){
@@ -1210,6 +1258,11 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       P.push(page("<h2>កម្មវិធីសិរីមង្គល</h2>" + body, {dur: sec + 2 + (style === "line" ? sess.items.length * 1.2 : sess.items.length), tag: firstTag ? "schedule" : ""}));
       firstTag = false;
     });
+    };
+    // animated wedding picture: a bride and groom in Khmer dress under a temple arch, drawn line by line, then coloured in
+    B.couple = function(){
+      var COUPLE = "<svg class=\"cpl\" viewBox=\"0 0 300 370\" aria-hidden=\"true\"><defs><linearGradient id=\"cpG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--gold-soft)\"/><stop offset=\"1\" stop-color=\"var(--gold)\"/></linearGradient><radialGradient id=\"cpH\" cx=\".5\" cy=\".45\" r=\".6\"><stop offset=\"0\" stop-color=\"var(--gold-soft)\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"var(--gold-soft)\" stop-opacity=\"0\"/></radialGradient></defs><ellipse class=\"cp-halo\" cx=\"150\" cy=\"215\" rx=\"125\" ry=\"150\" fill=\"url(#cpH)\"/><g class=\"cp-arch\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"d\" pathLength=\"1\" stroke-width=\"2.2\" d=\"M34 352V178Q34 96 150 42Q266 96 266 178V352\"/><path class=\"d\" pathLength=\"1\" stroke-width=\"1\" d=\"M46 352V182Q46 108 150 58Q254 108 254 182V352\"/><path class=\"d\" pathLength=\"1\" stroke-width=\"1.4\" d=\"M150 42V22M150 22l-5 8h10z M138 34q12-8 24 0\"/><path class=\"d\" pathLength=\"1\" stroke-width=\"1\" d=\"M34 352h232M24 362h252\"/><path class=\"d\" pathLength=\"1\" stroke-width=\"1\" d=\"M34 230q-14 6-14 20t14 20M266 230q14 6 14 20t-14 20\"/></g><g class=\"cp-rings\" fill=\"none\" stroke=\"url(#cpG)\" stroke-width=\"3\"><circle cx=\"141\" cy=\"92\" r=\"11\"/><circle cx=\"159\" cy=\"92\" r=\"11\"/><path d=\"M155 79l4-5 4 5\" stroke-width=\"2\"/></g><g class=\"cp-pair\"><g class=\"cp-groom\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"d f\" pathLength=\"1\" d=\"M101 140q14-12 28 0v6q-14-6-28 0z\"/><circle class=\"d f2\" pathLength=\"1\" cx=\"115\" cy=\"152\" r=\"13\"/><path class=\"d f\" pathLength=\"1\" d=\"M93 175q22-12 44 0l4 62H89z\"/><path class=\"d\" pathLength=\"1\" fill=\"none\" d=\"M115 168v68M108 182h14M108 196h14M108 210h14\"/><path class=\"d f\" pathLength=\"1\" d=\"M89 237h52l-4 52h-13l-9-26-9 26H93z\"/><path class=\"d\" pathLength=\"1\" fill=\"none\" d=\"M99 289v34M131 289v34M93 326h12M125 326h12\"/><path class=\"d\" pathLength=\"1\" fill=\"none\" d=\"M93 178q-10 30-4 52M137 178q10 18 13 37\"/></g><g class=\"cp-bride\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"d f\" pathLength=\"1\" d=\"M171 143l4-16 5 10 5-18 5 18 5-10 4 16q-14-5-28 0z\"/><circle class=\"d f2\" pathLength=\"1\" cx=\"185\" cy=\"155\" r=\"12\"/><path class=\"d\" pathLength=\"1\" fill=\"none\" d=\"M173 160q-6 18 2 30M197 160q6 18-2 30\"/><path class=\"d f\" pathLength=\"1\" d=\"M173 176q12-8 24 0l-2 42h-20z\"/><path class=\"d f\" pathLength=\"1\" d=\"M173 176l29 40 6-7-26-36z\"/><path class=\"d f\" pathLength=\"1\" d=\"M175 218h20l13 108h-46z\"/><path class=\"d\" pathLength=\"1\" fill=\"none\" d=\"M170 300h31M168 314h35\"/><path class=\"d\" pathLength=\"1\" fill=\"none\" d=\"M173 180q-12 18-23 35M197 180q8 22 6 40\"/></g><circle class=\"cp-hand\" cx=\"150\" cy=\"215\" r=\"3.2\" fill=\"var(--gold-soft)\"/></g><path class=\"cp-heart\" d=\"M150 128c-6-9-20-6-18 5 1 7 10 12 18 19 8-7 17-12 18-19 2-11-12-14-18-5z\" fill=\"url(#cpG)\"/><g class=\"cp-tw\" fill=\"var(--gold-soft)\"><path d=\"M62 120l2 6 6 2-6 2-2 6-2-6-6-2 6-2z\"/><path d=\"M238 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/><path d=\"M70 260l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z\"/><path d=\"M232 280l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z\"/></g></svg>";
+      P.push(page('<div class="cplbox">' + COUPLE + "</div>" + '<div class="cplnames"><span class="moul">' + esc(S.groom) + '</span><i>' + I.heart + '</i><span class="moul">' + esc(S.bride) + "</span></div>" + '<div class="cpldate">' + esc(S.dateShort) + "</div>", {dur: sec + 2, tag: "couple", cls: "cplpage"}));
     };
     B.photos = function(){
     // 5 photos: a collage, then one scene per photo in the film; a gallery in the list view
