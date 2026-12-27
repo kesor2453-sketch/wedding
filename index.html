@@ -124,6 +124,78 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .photo .frame img{width:100%; height:100%; object-fit:contain; display:block; transform-origin:center}
 .photo .frame .bg{position:absolute; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); object-fit:cover; filter:blur(18px) brightness(.5)}
 .photo .frame img.fg{position:relative}
+
+/* ===== modern features ===== */
+/* 3D tilt: the whole card leans with the phone */
+.player.go .slide.on .page{transform:perspective(1000px) rotateY(calc(var(--px, 0) * .38deg)) rotateX(calc(var(--py, 0) * -.38deg)); box-shadow:calc(var(--px, 0) * -1.2px) calc(var(--py, 0) * -1.2px + 14px) 36px rgba(0,0,0,.45)}
+.player.go .slide.on .page::after{content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; z-index:3;
+  background:radial-gradient(circle at calc(50% + var(--px, 0) * 3%) calc(30% + var(--py, 0) * 3%), rgba(255,245,220,.16), transparent 55%)}
+/* beat pulse */
+.player.beat .slide.on .page{animation:beatGlow .45s ease-out}
+.player.beat .pcount{animation:beatMed .45s ease-out}
+.player.beat .slide.on .cp-heart,.player.beat .slide.on h2{animation:beatPop .45s ease-out}
+@keyframes beatGlow{0%{box-shadow:inset 0 0 calc(var(--beat, .6) * 60px) rgba(240,215,154,.45), 0 0 calc(var(--beat, .6) * 40px) rgba(240,215,154,.35)} 100%{box-shadow:inset 0 0 0 rgba(240,215,154,0)}}
+@keyframes beatMed{0%{transform:scale(calc(1 + var(--beat, .6) * .14))} 100%{transform:scale(1)}}
+@keyframes beatPop{0%{transform:scale(calc(1 + var(--beat, .6) * .06))} 100%{transform:scale(1)}}
+/* scratch card */
+.scratch{position:relative; width:100%; border-radius:14px}
+.scratch .scr{position:absolute; inset:-6px; width:calc(100% + 12px); height:calc(100% + 12px); z-index:3; touch-action:none; cursor:grab; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.35); transition:opacity .7s ease, transform .7s ease}
+.scratch.revealed .scr{opacity:0; transform:scale(1.08); pointer-events:none}
+.scr-hint{position:absolute; left:50%; bottom:-30px; transform:translateX(-50%); white-space:nowrap; font-size:12px; color:var(--gold-soft); display:inline-flex; gap:6px; align-items:center; animation:hintBob 1.6s ease-in-out infinite}
+.scr-hint svg{width:14px; height:14px}
+.scratch.rubbing .scr-hint,.scratch.revealed .scr-hint,.scratch.rubbing .scr-lbl,.scratch.revealed .scr-lbl{opacity:0; transition:opacity .3s}
+.scr-lbl{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4; pointer-events:none; color:rgba(90,50,10,.7); font-size:clamp(15px, 5cqw, 22px); white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.5)}
+@keyframes hintBob{50%{transform:translate(-50%, -4px)}}
+.confetti{position:absolute; left:50%; top:50%; width:0; height:0; z-index:4; pointer-events:none}
+.confetti i{position:absolute; width:7px; height:11px; border-radius:2px; animation:conf 1.8s var(--d) cubic-bezier(.2,.7,.3,1) forwards; opacity:0}
+@keyframes conf{0%{opacity:1; transform:translate(0,0) rotate(0)} 70%{opacity:1} 100%{opacity:0; transform:translate(var(--x), calc(var(--y) + 220px)) rotate(var(--r))}}
+/* wish helper */
+.wish-ai{border-style:dashed}
+.wish-ai.busy{animation:aiPulse 1s ease-in-out infinite}
+@keyframes aiPulse{50%{box-shadow:0 0 18px rgba(240,215,154,.6)}}
+/* RSVP */
+.rsvp{display:flex; flex-direction:column; gap:10px; width:100%; max-width:360px; position:relative}
+.rs-q{margin:0; color:var(--ivory)}
+.rs-go{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.rs-b{padding:11px 6px; border-radius:12px; border:1px solid var(--gold); background:transparent; color:var(--gold-soft); font:inherit; display:inline-flex; gap:6px; justify-content:center; align-items:center; cursor:pointer}
+.rs-b svg{width:16px; height:16px}
+.rs-b.on{background:linear-gradient(135deg, var(--gold-soft), var(--gold)); color:var(--silk-deep); box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.rs-n{display:flex; align-items:center; justify-content:center; gap:10px; color:var(--gold-soft)}
+.rs-n button{width:34px; height:34px; border-radius:50%; border:1px solid var(--gold); background:transparent; color:var(--gold-soft); font-size:20px; line-height:1; cursor:pointer}
+.rs-n b{min-width:28px; font-size:20px; color:var(--ivory)}
+.rs-qr{display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--gold-soft)}
+.rs-qr canvas{width:min(46vw, 26vh, 190px); height:auto; border-radius:12px; padding:6px; background:linear-gradient(135deg, var(--gold-soft), var(--gold))}
+/* door / scanner */
+.door-row.in{border-color:#7fd99a} .door-row.in b{color:#9fe8b4} .door-row.no{opacity:.55}
+.scanner{position:fixed; inset:0; z-index:9999; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; font-family:var(--f-body)}
+.scanner video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.85}
+.sc-frame{position:relative; width:min(70vw, 300px); aspect-ratio:1; border:3px solid #f0d79a; border-radius:20px; box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.sc-msg{position:relative; padding:10px 16px; border-radius:12px; background:rgba(0,0,0,.6); font-size:17px; text-align:center; max-width:86vw}
+.scanner.ok .sc-frame{border-color:#5fe08a} .scanner.ok .sc-msg{background:#1d7a3e}
+.scanner.warn .sc-frame{border-color:#ffc24d} .scanner.warn .sc-msg{background:#8a5a00}
+.scanner.bad .sc-frame{border-color:#ff6b6b} .scanner.bad .sc-msg{background:#8a1d1d}
+.scanner .btn{position:relative}
+/* photo wall (in the invitation) */
+.pw-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; width:100%; max-width:330px}
+.pw-grid:empty{display:none}
+.pw-grid img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; border:1px solid rgba(217,178,95,.5); animation:pwIn .6s ease both}
+@keyframes pwIn{from{opacity:0; transform:scale(.7) rotate(-6deg)}}
+/* photo wall big screen */
+.wall{position:fixed; inset:0; background:radial-gradient(circle at 50% 40%, var(--silk), var(--silk-deep)); color:var(--gold-soft); font-family:var(--f-body); overflow:hidden; display:grid; grid-template-rows:auto 1fr auto}
+.wall-h{display:flex; justify-content:space-between; align-items:center; padding:2vh 3vw; font-size:3.4vh}
+.wall-q{display:flex; align-items:center; gap:12px; font-size:1.8vh}
+.wall-q canvas{width:13vh; height:13vh; border-radius:10px; padding:5px; background:linear-gradient(135deg, var(--gold-soft), var(--gold))}
+.wall-stage{position:relative}
+.wall-pic{position:absolute; left:50%; top:50%; margin:0; padding:1.4vh 1.4vh 5vh; background:#fffaf0; box-shadow:0 30px 80px rgba(0,0,0,.55); transform:translate(-50%,-50%) rotate(var(--r)); animation:wallIn 1s cubic-bezier(.2,.8,.2,1) both; transition:opacity .9s, transform .9s}
+.wall-pic img{display:block; max-height:62vh; max-width:70vw}
+.wall-pic figcaption{position:absolute; left:0; right:0; bottom:1.2vh; text-align:center; color:#5a3a1a; font-size:2.4vh}
+.wall-pic.fresh{animation:wallNew 1.2s cubic-bezier(.2,1.4,.3,1) both}
+.wall-pic.gone{opacity:0; transform:translate(-50%,-60%) rotate(calc(var(--r) * -2)) scale(.9)}
+@keyframes wallIn{from{opacity:0; transform:translate(-50%,-40%) rotate(var(--r)) scale(.9)}}
+@keyframes wallNew{from{opacity:0; transform:translate(-50%,-50%) rotate(-20deg) scale(.3)}}
+.wall-strip{display:flex; gap:1vh; padding:1.5vh 3vw; overflow:hidden; height:12vh}
+.wall-strip img{height:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; border:2px solid var(--gold); animation:pwIn .6s ease both}
+@media (prefers-reduced-motion: reduce){.player.go .slide.on .page{transform:none}.player.beat .slide.on .page,.player.beat .pcount{animation:none}}
 /* animated couple picture */
 .cplpage .inner{justify-content:center; gap:6px}
 .cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
@@ -335,9 +407,10 @@ body[data-shimmer="1"] .st-title:not([data-split]){background:linear-gradient(11
 .guest span{font-size:13px; color:var(--ink-soft)}
 .guest b{font-family:var(--f-display); font-weight:400; font-size:calc(17px * var(--ts)); color:var(--gold-soft)}
 .wish-form{display:flex; flex-direction:column; gap:10px; text-align:left}
-.wish-form input,.wish-form textarea{font:15px var(--f-body); padding:10px 12px; border-radius:8px; border:1px solid rgba(217,178,95,.55); background:rgba(var(--shade),.5); color:var(--ivory); width:100%; resize:vertical}
+.wish-form input,.wish-form textarea,.rsvp input{font:15px var(--f-body); padding:10px 12px; border-radius:8px; border:1px solid rgba(217,178,95,.55); background:rgba(var(--shade),.5); color:var(--ivory); width:100%; resize:vertical}
 .wish-form input::placeholder,.wish-form textarea::placeholder{color:var(--ink-soft); opacity:.7}
-.wish-form .btn{align-self:center}
+.wish-form .btn,.rsvp .btn{align-self:center}
+.rsvp p{margin:0; text-align:center}
 .wish-form p{margin:0; text-align:center}
 .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
@@ -1171,7 +1244,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     if (!q) q = [S.venueName, S.venueAddr].filter(Boolean).join(", ");
     return q ? "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=16&hl=km&output=embed" : "";
   }
-  var SECTIONS = [["couple","គូស្នេហ៍ (រូប animation)"],["parents","មាតាបិតា និងពាក្យអញ្ជើញ"],["story","រឿងស្នេហារបស់យើង"],["date","ថ្ងៃខែ និងទីតាំងពិធី"],["countdown","រាប់ថយក្រោយ"],["schedule","កម្មវិធីសិរីមង្គល"],["photos","រូបភាពអនុស្សាវរីយ៍"],["video","វីដេអូ"],["venue","ទីកន្លែង និងផែនទី"],["gift","ចំណងដៃ"],["wishes","ពាក្យជូនពរ"],["qr","QR ធៀប"],["closing","ពាក្យអរគុណ"]];
+  var SECTIONS = [["couple","គូស្នេហ៍ (រូប animation)"],["parents","មាតាបិតា និងពាក្យអញ្ជើញ"],["story","រឿងស្នេហារបស់យើង"],["date","ថ្ងៃខែ និងទីតាំងពិធី"],["countdown","រាប់ថយក្រោយ"],["schedule","កម្មវិធីសិរីមង្គល"],["photos","រូបភាពអនុស្សាវរីយ៍"],["video","វីដេអូ"],["venue","ទីកន្លែង និងផែនទី"],["gift","ចំណងដៃ"],["rsvp","បញ្ជាក់ការចូលរួម (RSVP)"],["wishes","ពាក្យជូនពរ"],["photowall","ជញ្ជាំងរូបថតភ្ញៀវ"],["qr","QR ធៀប"],["closing","ពាក្យអរគុណ"]];
   function sectionOrder(){
     var known = SECTIONS.map(function(x){ return x[0]; }).concat(S.custom.map(function(c){ return "c" + c.id; })), o = (Array.isArray(S.order) ? S.order : []).filter(function(k, i, a){ return known.indexOf(k) >= 0 && a.indexOf(k) === i; });
     known.forEach(function(k){ if (o.indexOf(k) < 0) { if (k === "couple") o.unshift(k); else o.push(k); } });
@@ -1213,7 +1286,10 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     B.date = function(){
     // 3 couple + date; the countdown gets its own photo scene when a photo exists
     P.push(page(T("div", "eyebrow", "big-eyebrow") + DIV + '<div class="couple"><div><div class="role">កូនប្រុសនាម</div>' + T("span","groom","moul") + '</div><div><div class="role">កូនស្រីនាម</div>' + T("span","bride","moul") + "</div></div>" +
-      '<div class="when"><span>ដែលនឹងប្រព្រឹត្តទៅនៅ</span>' + T("span","dateKh","moul") + T("span","lunar","lunar") + T("span","timeKh") + "</div>" + (cdInline ? CD : ""), {dur: sec + 2, tag: "date"}));
+      (S.scratch !== false && mode === "play" && !editing ? '<div class="scratch">' : "") +
+      '<div class="when"><span>ដែលនឹងប្រព្រឹត្តទៅនៅ</span>' + T("span","dateKh","moul") + T("span","lunar","lunar") + T("span","timeKh") + "</div>" +
+      (S.scratch !== false && mode === "play" && !editing ? '<canvas class="scr" data-scratch aria-label="កោសដើម្បីមើលថ្ងៃការ"></canvas><span class="scr-lbl moul">✦ កោសទីនេះ ✦</span><span class="scr-hint">' + I.star + " យកម្រាមដៃកោស ដើម្បីមើលថ្ងៃការ</span></div>" : "") +
+      (cdInline ? CD : ""), {dur: sec + (S.scratch !== false && mode === "play" ? 6 : 2), tag: "date"}));
     };
     B.countdown = function(){
     if (cdBg) P.push(page('<div class="eyebrow">ចំនួនថ្ងៃរាប់ថយក្រោយ</div><div class="script">Wedding Day</div>' + CD + T("div","dateShort","date-big"),
@@ -1320,9 +1396,32 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     // wishes from guests: sent privately to the couple (only the owner can read them)
     if (fbOk() || editing) {
       P.push(page('<div class="script">Wishes</div><h2>ពាក្យជូនពរ</h2>' + (fbOk() ?
-        '<form class="wish-form" data-wish novalidate><label class="sr" for="w-name">ឈ្មោះ</label><input id="w-name" name="name" maxlength="60" placeholder="ឈ្មោះរបស់អ្នក" value="' + esc(GUEST) + '"><label class="sr" for="w-msg">ពាក្យជូនពរ</label><textarea id="w-msg" name="msg" maxlength="500" rows="4" placeholder="សរសេរពាក្យជូនពរដល់កូនកំលោះ កូនក្រមុំ…"></textarea><input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn solid" type="submit">' + I.send + ' ផ្ញើពាក្យជូនពរ</button><p class="lunar" data-wish-msg role="status">ពាក្យជូនពររបស់អ្នកនឹងផ្ញើទៅកូនកំលោះ កូនក្រមុំផ្ទាល់</p></form>'
+        '<form class="wish-form" data-wish novalidate><label class="sr" for="w-name">ឈ្មោះ</label><input id="w-name" name="name" maxlength="60" placeholder="ឈ្មោះរបស់អ្នក" value="' + esc(GUEST) + '"><label class="sr" for="w-msg">ពាក្យជូនពរ</label><textarea id="w-msg" name="msg" maxlength="500" rows="4" placeholder="សរសេរពាក្យជូនពរដល់កូនកំលោះ កូនក្រមុំ…"></textarea><input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn wish-ai" type="button" data-ui="wish-ai">✨ ជួយសរសេរពាក្យជូនពរ</button><button class="btn solid" type="submit">' + I.send + ' ផ្ញើពាក្យជូនពរ</button><p class="lunar" data-wish-msg role="status">ពាក្យជូនពររបស់អ្នកនឹងផ្ញើទៅកូនកំលោះ កូនក្រមុំផ្ទាល់</p></form>'
         : '<p class="lunar">ដាក់ Firebase config ក្នុងការកំណត់ខាងក្រោម ដើម្បីបើកមុខងារនេះ (មើល README)</p>'), {dur: sec + 4, tag: "wishes"}));
     }
+    };
+    // RSVP: the guest says if they are coming and how many; a guest who is coming gets an entrance QR to show at the door
+    B.rsvp = function(){
+      if (!fbOk() && !editing) return;
+      var mine = rsvpMine();
+      P.push(page('<div class="script">RSVP</div><h2>បញ្ជាក់ការចូលរួម</h2>' + (fbOk() ?
+        '<form class="rsvp" data-rsvp novalidate>' +
+          '<p class="rs-q">តើលោកអ្នកអាចអញ្ជើញមកចូលរួមបានទេ?</p>' +
+          '<label class="sr" for="r-name">ឈ្មោះ</label><input id="r-name" name="name" maxlength="60" placeholder="ឈ្មោះរបស់អ្នក" value="' + esc((mine && mine.name) || GUEST) + '">' +
+          '<div class="rs-go"><button type="button" class="rs-b' + (mine && mine.going ? " on" : "") + '" data-rs="1">' + I.heart + ' នឹងអញ្ជើញមក</button><button type="button" class="rs-b' + (mine && !mine.going ? " on" : "") + '" data-rs="0">មិនអាចមកបាន</button></div>' +
+          '<div class="rs-n"><span>ចំនួនអ្នកមក</span><button type="button" data-rsn="-1" aria-label="បន្ថយ">−</button><b data-rsn-v>' + kn((mine && mine.n) || 1) + '</b><button type="button" data-rsn="1" aria-label="បន្ថែម">+</button><span>នាក់</span></div>' +
+          '<button class="btn solid" type="submit">' + I.send + ' បញ្ជាក់</button><p class="lunar" data-rs-msg role="status"></p>' +
+          '<div class="rs-qr"' + (mine && mine.going ? "" : " hidden") + '><canvas data-entryqr width="360" height="360" role="img" aria-label="QR ចូលកម្មវិធី"></canvas><small>សូមបង្ហាញ QR នេះនៅច្រកចូលកម្មវិធី</small></div>' +
+        "</form>" : '<p class="lunar">ដាក់ Firebase config ដើម្បីបើកមុខងារនេះ</p>'), {dur: sec + 4, tag: "rsvp"}));
+    };
+    // guests share their photos of the day; they appear live here and on the big-screen wall (?wall)
+    B.photowall = function(){
+      if (!fbOk() && !editing) return;
+      P.push(page('<div class="script">Photo Wall</div><h2>ចែករំលែករូបថតថ្ងៃការ</h2>' +
+        '<p class="lunar">ថតរូបនៅកម្មវិធី ហើយផ្ញើមកទីនេះ រូបនឹងលោតលើអេក្រង់ធំនៅកម្មវិធីភ្លាមៗ</p>' +
+        '<div class="pw-grid" data-pwgrid></div>' +
+        '<button class="btn solid" type="button" data-ui="pw-add">' + I.img + ' ផ្ញើរូបថត</button><p class="lunar" data-pw-msg role="status"></p>' +
+        (editing ? '<p class="lunar">អេក្រង់ធំនៅកម្មវិធី៖ <a href="' + esc(baseUrl()) + '?wall" target="_blank" rel="noopener">' + esc(baseUrl()) + "?wall</a></p>" : ""), {dur: sec + 3, tag: "photowall"}));
     };
     B.qr = function(){
     // QR of the invitation with the couple's photo, so guests can scan or pass it on
@@ -1405,7 +1504,9 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         '<label for="in-tfx">ចលនាអក្សរពេលលេចឡើង<select id="in-tfx" data-f="textFx">' + [["letters","អក្សរផុសម្តងមួយៗ (ទាក់ទាញបំផុត)"],["rise","រះឡើងទន់ៗ"],["blur","ព្រិលទៅច្បាស់"],["bounce","ធ្លាក់ពីលើ លោតបន្តិច"],["zoom","ពង្រីកចេញពីកណ្តាល"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.textFx || "letters") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label for="in-ptc">អ្វីធ្លាក់/អណ្តែតនៅផ្ទៃខាងក្រោយ<select id="in-ptc" data-f="particles">' + [["petals","ផ្កាកុលាប/ផ្កាឈូក ធ្លាក់"],["jasmine","ផ្កាម្លិះស ធ្លាក់"],["hearts","បេះដូងធ្លាក់"],["sparks","ពន្លឺមាសអណ្តែត"],["stars","ផ្កាយភ្លឹបភ្លែត"],["goldleaf","ស្លឹកមាសធ្លាក់"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.particles || "petals") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label for="in-orn">ក្បាច់លម្អ<select id="in-orn" data-f="ornament">' + [["euro","ក្បាច់វល្លិ៍មាស (វីនធីជ)"],["khmer","ក្បាច់ភ្ញី (បែបខ្មែរ)"],["lotus","ផ្កាឈូក"],["minimal","ខ្សែស្តើងទំនើប"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.ornament || "euro") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
-        '<label class="chk2" for="in-plx"><input id="in-plx" type="checkbox" data-act="parallax"' + (S.parallax === false ? "" : " checked") + '> រូបរំកិលតាមការផ្អៀងទូរស័ព្ទ (3D)</label>' +
+        '<label class="chk2" for="in-plx"><input id="in-plx" type="checkbox" data-act="parallax"' + (S.parallax === false ? "" : " checked") + '> ធៀប 3D ផ្អៀងតាមទូរស័ព្ទ</label>' +
+        '<label class="chk2" for="in-scr"><input id="in-scr" type="checkbox" data-act="scratch"' + (S.scratch === false ? "" : " checked") + '> កោសបង្ហាញថ្ងៃការ (ទំព័រថ្ងៃខែ)</label>' +
+        '<label class="chk2" for="in-bt"><input id="in-bt" type="checkbox" data-act="beat"' + (S.beat === false ? "" : " checked") + '> ចលនាលោតតាមចង្វាក់ភ្លេង</label>' +
         '<label class="chk2" for="in-shim"><input id="in-shim" type="checkbox" data-act="shimmer"' + (S.shimmer === false ? "" : " checked") + '> ពន្លឺមាសរត់លើចំណងជើង</label>' +
         '<label for="in-cnt">លេខទំព័រ (សម្រាប់ភ្ញៀវរាប់)<select id="in-cnt" data-f="counter">' + [["pop","លេខវិនាទីធំ លោតរាល់វិនាទី"],["medal","មេដាយមាស (៣ / ១៥)"],["ribbon","ខ្សែបូ"],["dots","ចំណុចតូចៗ"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.counter || "pop") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label class="chk2" for="in-adm"><input id="in-adm" type="checkbox" data-act="admin-btn"' + (S.adminBtn === false ? "" : " checked") + '> បង្ហាញប៊ូតុងសោតូច 🔒 សម្រាប់ចូលកែ (ភ្ញៀវចុចក៏ចូលមិនបានដែរ)</label>' +
@@ -1452,6 +1553,13 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         '<div class="page settings"><div class="inner"><h2>ពាក្យជូនពរ (មើលឃើញតែបង)</h2><div id="inbox-st" class="row"></div><div class="row" id="inbox-tools" hidden><span id="inbox-count"></span><button class="tool" data-ui="copy-wishes">' + I.copy + ' ចម្លងទាំងអស់</button></div><div class="inbox" id="inbox"></div></div></div>';
       initInbox(); return;
     }
+    if (mode === "door") {
+      app.className = "list";
+      app.innerHTML = '<div class="backbar"><button class="btn" data-ui="toplay">← ត្រលប់ទៅធៀប</button></div>' +
+        '<div class="page settings"><div class="inner"><h2>RSVP និងស្កេនភ្ញៀវ (មើលឃើញតែបង)</h2><div id="door-st" class="row"></div>' +
+        '<div class="row" id="door-tools" hidden><button class="btn solid" data-ui="scan">' + I.qr + ' ស្កេនភ្ញៀវចូល</button><span id="door-sum"></span></div><div class="inbox" id="door"></div></div></div>';
+      initDoor(); return;
+    }
     P = pages();
     if (cur >= P.length) cur = P.length - 1;
     if (mode === "guests") { app.className = "list guests"; app.innerHTML = guestsView(); guestList(); setTimeout(applyFonts, 0); return; }
@@ -1470,6 +1578,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
           ? '<div class="edmenu"><h2 class="edh">ជ្រើសផ្នែកដែលចង់កែ</h2>' +
               '<div class="tiles special"><button class="tile big" data-edgo="guests">' + I.send + "<b>លីងភ្ញៀវ</b><small>" + kn(Object.keys(S.guests).length) + " ភ្ញៀវ</small></button>" +
               (fbOk() ? '<button class="tile big" data-edgo="inbox">' + I.chat + "<b>ពាក្យជូនពរ</b><small>មើលឃើញតែបង</small></button>" : "") +
+              (fbOk() ? '<button class="tile big" data-edgo="door">' + I.qr + "<b>RSVP និងស្កេនភ្ញៀវ</b><small>បញ្ជីអ្នកមក · ស្កេននៅច្រកចូល</small></button>" : "") +
               '<button class="tile big" data-edgo="preview">' + I.play + "<b>មើលជាភ្ញៀវ</b><small>ចាក់ធៀប</small></button></div>" +
               '<h3 class="edsub">ទំព័រធៀប</h3><div class="tiles">' + content.map(tile).join("") + "</div>" +
               '<h3 class="edsub">ការកំណត់</h3><div class="tiles">' + sets.map(tile).join("") + "</div></div>"
@@ -1508,7 +1617,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         "</div>";
       applyZoom(); show(cur, true); sparksInit(); splitLetters(app);
     }
-    countdown(); drawQRs(); drawMapQRs();
+    countdown(); drawQRs(); drawMapQRs(); initScratch(); drawEntryQR(); wallFeed();
     document.title = "ធៀបការ " + S.groom + " & " + S.bride;
   }
 
@@ -1788,11 +1897,13 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     if (S.parallax === false || PX.tilt || e.pointerType === "touch") return;
     PX.tx = (e.clientX / innerWidth - .5) * 22; PX.ty = (e.clientY / innerHeight - .5) * 22;
   });
+  document.addEventListener("click", function(e){ if (e.target.closest('[data-ui="scan-close"]')) stopScan(); });
   function askTilt(){ try { if (S.parallax !== false && window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(function(){}); } catch(e){} }
   function frame(ts){
     var dt = last ? ts - last : 0; last = ts;
     if (mode === "play" && S.parallax !== false) { PX.x += (PX.tx - PX.x) * .08; PX.y += (PX.ty - PX.y) * .08; app.style.setProperty("--px", PX.x.toFixed(2)); app.style.setProperty("--py", PX.y.toFixed(2)); }
-    if (mode === "play") drawSparks(dt);
+    if (mode === "play") { drawSparks(dt); beatTick(ts); }
+    if (SCR && !SCR.done && mode === "play" && playing && P[cur] && SCR.slide === app.querySelectorAll(".slide")[cur] && elapsed >= P[cur].dur * 1000 - 1500) revealScratch();
     if (mode === "play" && playing && !holdForVideo && P[cur]) {
       elapsed += dt;
       if (!ovPending && elapsed >= P[cur].dur * 1000) { if (cur < P.length - 1) { if (!launching) launch(); } else { elapsed = P[cur].dur * 1000; setPlaying(false); } }
@@ -1833,6 +1944,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     started = true; app.classList.add("go");
     var st = app.querySelector(".start"); if (st) { st.classList.add("out"); setTimeout(function(){ st.remove(); }, 800); }
     if (S.music && !audio) { audio = new Audio(src(S.music)); audio.loop = true; }
+    beatInit();
     show(0);
     var go = function(){ setPlaying(true); };
     var reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
@@ -1947,7 +2059,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     clearTimeout(flashT); flashT = setTimeout(function(){ f.hidden = true; }, 700);
   }
   app.addEventListener("pointerdown", function(e){
-    if (mode !== "play" || !e.target.closest(".slides") || e.target.closest("a,button,video,input,label,textarea,form,.wishes,.qrbox,#pcount")) return;
+    if (mode !== "play" || !e.target.closest(".slides") || e.target.closest("a,button,video,input,label,textarea,form,.wishes,.qrbox,#pcount,.scr,.pw-grid")) return;
     down = {x:e.clientX, y:e.clientY, t:Date.now()};
     clearTimeout(holdT);
     if (started) holdT = setTimeout(function(){ if (down && playing) { holding = true; setPlaying(false); } }, 350);
@@ -1989,10 +2101,13 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       else if (a === "zout") stepZoom(-1);
       else if (a === "mute") { muted = !muted; if (audio) { if (muted) audio.pause(); else if (playing) audio.play().catch(function(){}); } ui.innerHTML = muted ? I.off : I.on; }
       else if (a === "tolist") { setPlaying(false); mode = "list"; render(); window.scrollTo(0, 0); }
-      else if (a === "toplay") { stopInbox(); if (editing) { mode = "list"; EDMENU = true; } else mode = "play"; render(); updateBar(); window.scrollTo(0, 0); }
+      else if (a === "toplay") { stopInbox(); stopDoor(); if (editing) { mode = "list"; EDMENU = true; } else mode = "play"; render(); updateBar(); window.scrollTo(0, 0); }
       else if (a === "signin") signIn();
       else if (a === "signout") { fb().then(function(f){ return f.auth().signOut(); }); }
       else if (a === "del-wish") delWish(ui);
+      else if (a === "wish-ai") { if (playing) setPlaying(false); wishWrite(ui); }
+      else if (a === "pw-add") wallAdd(ui);
+      else if (a === "scan") startScan();
       else if (a === "copy-wishes") copyText((INBOX || []).map(function(w){ return w.name + (w.to && w.to !== w.name ? " (" + w.to + ")" : "") + "៖\n" + w.msg; }).join("\n\n"), ui);
       return;
     }
@@ -2019,6 +2134,8 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     else if (act === "counter-fx") { S.counterFx = b.checked; }
     else if (act === "page-timer") { S.pageTimer = b.checked; }
     else if (act === "map-show") { S.mapShow = b.checked; }
+    else if (act === "scratch") { S.scratch = b.checked; }
+    else if (act === "beat") { S.beat = b.checked; }
     else if (act === "parallax") { S.parallax = b.checked; markDirty(); return; }
     else if (act === "shimmer") { S.shimmer = b.checked; applyTextFx(); markDirty(); return; }
     else if (act === "reset-colors") { delete S.customAccent; delete S.customText; }
@@ -2226,6 +2343,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       var w = g.dataset.edgo;
       if (w === "guests") { mode = "guests"; render(); window.scrollTo(0, 0); }
       else if (w === "inbox") { mode = "inbox"; render(); window.scrollTo(0, 0); }
+      else if (w === "door") { mode = "door"; render(); window.scrollTo(0, 0); }
       else if (w === "preview") { if (dirty) { toast("សូមរក្សាទុកជាមុនសិន ទើបមើលជាភ្ញៀវ"); return; } editing = false; mode = "play"; render(); updateBar(); }
     }
   });
@@ -2521,6 +2639,251 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       .catch(function(){ out.textContent = "ផ្ញើមិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត"; })
       .then(function(){ btn.disabled = false; });
   });
+
+  // ================= modern features =================
+  // --- wish helper: puts together a warm Khmer blessing; the guest can edit it before sending ---
+  var WISH = {
+    open: ["សូមចូលរួមអបអរសាទរ {c} ក្នុងថ្ងៃមង្គលការដ៏ពិសេសនេះ។", "ក្នុងឱកាសដ៏មហាមង្គលនេះ ខ្ញុំសូមជូនពរ {c}", "សូមអបអរសាទរដល់ {c} ដែលបានរៀបអាពាហ៍ពិពាហ៍ជាគូស្រករ។", "ពីចិត្តស្មោះ សូមជូនពរដល់ {c}"],
+    wish: ["សូមឲ្យស្រឡាញ់គ្នាជារៀងរហូត", "សូមឲ្យមានសុភមង្គលពេញមួយជីវិត", "សូមឲ្យជួបតែសេចក្តីសុខ និងសេចក្តីចម្រើន", "សូមឲ្យឆាប់មានបុត្រាបុត្រីគួរឲ្យស្រឡាញ់", "សូមឲ្យរកស៊ីមានបាន ការងាររីកចម្រើន", "សូមឲ្យយល់ចិត្ត និងអធ្យាស្រ័យគ្នា រហូតដល់ចាស់ជរា", "សូមឲ្យមានសុខភាពល្អ កម្លាំងមាំមួន", "សូមឲ្យស្នេហាផ្អែមល្ហែមដូចថ្ងៃនេះជានិច្ច", "សូមឲ្យគ្រួសារថ្មីពោរពេញដោយភាពកក់ក្តៅ", "សូមឲ្យរស់នៅជាមួយគ្នារហូតដល់សក់ស្កូវ"],
+    close: ["សូមជូនពរពុទ្ធពរទាំង ៤ ប្រការ គឺ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។", "សូមអបអរសាទរម្តងទៀត!", "ជាមួយក្តីស្រឡាញ់ និងការគោរព។", "សូមឲ្យថ្ងៃនេះជាការចាប់ផ្តើមនៃរឿងស្នេហាដ៏ស្រស់ស្អាតបំផុត។"]
+  };
+  var wishTyping = null;
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function wishWrite(btn){
+    var f = btn.closest("form"), ta = f && f.elements.msg; if (!ta) return;
+    var c = "កូនកំលោះ " + S.groom + " និងកូនក្រមុំ " + S.bride, w = WISH.wish.slice().sort(function(){ return Math.random() - .5; });
+    var txt = pick(WISH.open).replace("{c}", c) + " " + w[0] + " " + w[1] + " និង" + w[2].replace(/^សូមឲ្យ/, "") + "។ " + pick(WISH.close);
+    clearInterval(wishTyping); ta.value = ""; var parts = txt.match(/[\u1780-\u17FF][\u17B6-\u17D3\u17DD]*|./g) || [txt], k = 0;
+    btn.classList.add("busy");
+    wishTyping = setInterval(function(){ ta.value += parts.slice(k, k + 3).join(""); k += 3; ta.scrollTop = ta.scrollHeight; if (k >= parts.length) { clearInterval(wishTyping); btn.classList.remove("busy"); btn.textContent = "✨ សរសេរម្តងទៀត"; } }, 28);
+  }
+
+  // --- scratch card over the wedding date ---
+  var SCR = null;
+  function initScratch(){
+    var cv = app.querySelector(".slide canvas[data-scratch]"); SCR = null; if (!cv) return;
+    var box = cv.parentNode, r = box.getBoundingClientRect(); if (!r.width) { requestAnimationFrame(initScratch); return; }
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width), H = Math.round(r.height);
+    cv.width = W * dpr; cv.height = H * dpr; var c = cv.getContext("2d"); c.scale(dpr, dpr);
+    var cs = getComputedStyle(document.body), g1 = cs.getPropertyValue("--gold-soft").trim() || "#f0d79a", g2 = cs.getPropertyValue("--gold").trim() || "#d9b25f";
+    var gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, g2); gr.addColorStop(.45, g1); gr.addColorStop(.55, "#fff6dc"); gr.addColorStop(1, g2);
+    c.fillStyle = gr; c.beginPath(); c.roundRect ? c.roundRect(0, 0, W, H, 14) : c.rect(0, 0, W, H); c.fill();
+    c.fillStyle = "rgba(255,255,255,.35)"; for (var i = 0; i < 40; i++) { c.beginPath(); c.arc(Math.random() * W, Math.random() * H, Math.random() * 1.6 + .4, 0, 6.3); c.fill(); }
+    c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 1; c.beginPath(); c.roundRect ? c.roundRect(8, 8, W - 16, H - 16, 10) : c.rect(8, 8, W - 16, H - 16); c.stroke();
+    SCR = {cv: cv, c: c, W: W, H: H, dpr: dpr, done: false, n: 0, slide: cv.closest(".slide")};
+    var last = null;
+    function pt(e){ var b = cv.getBoundingClientRect(); return {x: e.clientX - b.left, y: e.clientY - b.top}; }
+    function rub(e){
+      if (!SCR || SCR.done || SCR.cv !== cv) return; e.preventDefault(); e.stopPropagation();
+      var p = pt(e); c.globalCompositeOperation = "destination-out"; c.lineCap = "round"; c.lineWidth = 44;
+      c.beginPath(); c.moveTo((last || p).x, (last || p).y); c.lineTo(p.x, p.y); c.stroke(); last = p;
+      if (++SCR.n % 8 === 0) { var d = c.getImageData(0, 0, cv.width, cv.height).data, clear = 0, tot = 0; for (var k = 3; k < d.length; k += 64) { tot++; if (d[k] < 40) clear++; } if (clear / tot > .5) revealScratch(); }
+    }
+    cv.addEventListener("pointerdown", function(e){ last = null; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); rub(e); box.classList.add("rubbing"); });
+    cv.addEventListener("pointermove", function(e){ if (e.buttons || e.pointerType === "touch") rub(e); });
+    cv.addEventListener("pointerup", function(e){ last = null; e.stopPropagation(); });
+    ["touchstart", "touchmove", "click"].forEach(function(t){ cv.addEventListener(t, function(e){ e.stopPropagation(); if (t === "touchmove") e.preventDefault(); }, {passive: false}); });
+  }
+  function revealScratch(){
+    if (!SCR || SCR.done) return; SCR.done = true;
+    var box = SCR.cv.parentNode; box.classList.add("revealed");
+    elapsed = Math.max(0, elapsed - 3500);
+    confetti(box);
+  }
+  function confetti(box){
+    var cols = ["#f0d79a", "#d9b25f", "#f6b3c4", "#fff"], h = "";
+    for (var i = 0; i < 36; i++) h += '<i style="--x:' + (Math.random() * 240 - 120).toFixed(0) + "px;--y:" + (-Math.random() * 160 - 40).toFixed(0) + "px;--r:" + (Math.random() * 720 - 360).toFixed(0) + "deg;--d:" + (Math.random() * .25).toFixed(2) + "s;background:" + cols[i % 4] + '"></i>';
+    var f = document.createElement("div"); f.className = "confetti"; f.innerHTML = h; box.appendChild(f); setTimeout(function(){ f.remove(); }, 2200);
+  }
+
+  // --- music-synced motion: the page pulses on the beat of the song ---
+  var BEAT = {ctx: null, an: null, buf: null, avg: 0, last: 0, fixed: false};
+  function beatInit(){
+    if (!audio || BEAT.ctx || BEAT.fixed || S.beat === false) return;
+    var same = false; try { var u = new URL(audio.src, location.href); same = u.origin === location.origin || /^(data|blob):/.test(audio.src); } catch(e){}
+    if (!same) { BEAT.fixed = true; return; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; BEAT.ctx = new AC();
+      var n = BEAT.ctx.createMediaElementSource(audio); BEAT.an = BEAT.ctx.createAnalyser(); BEAT.an.fftSize = 512; BEAT.an.smoothingTimeConstant = .5;
+      n.connect(BEAT.an); BEAT.an.connect(BEAT.ctx.destination); BEAT.buf = new Uint8Array(BEAT.an.frequencyBinCount);
+      if (BEAT.ctx.state === "suspended") BEAT.ctx.resume();
+    } catch(e){ BEAT.ctx = null; BEAT.fixed = true; }
+  }
+  function beatTick(ts){
+    if (S.beat === false || !audio || audio.paused || muted || !playing) return;
+    if (BEAT.an) {
+      BEAT.an.getByteFrequencyData(BEAT.buf); var e = 0; for (var i = 1; i < 9; i++) e += BEAT.buf[i]; e /= 8;
+      BEAT.avg = BEAT.avg ? BEAT.avg * .93 + e * .07 : e;
+      if (e > BEAT.avg * 1.18 && e > 70 && ts - BEAT.last > 300) { BEAT.last = ts; beatHit(Math.min(1, (e - BEAT.avg) / 40)); }
+    } else if (BEAT.fixed && ts - BEAT.last > 60000 / (+S.bpm || 76)) { BEAT.last = ts; beatHit(.6); }
+  }
+  function beatHit(k){
+    app.style.setProperty("--beat", k.toFixed(2));
+    app.classList.remove("beat"); void app.offsetWidth; app.classList.add("beat");
+    if (sparks && sparks.length && sparks.kind !== "stars") sparks.forEach(function(p){ if (p.vy) p.y -= 4 * k; });
+  }
+
+  // --- RSVP ---
+  function rsvpKey(){ return "rsvp:" + (GCODE || "x"); }
+  function rsvpMine(){ try { return JSON.parse(localStorage.getItem(rsvpKey()) || "null"); } catch(e){ return null; } }
+  function rsvpId(){
+    if (GCODE) return "g" + GCODE.replace(/[^\w-]/g, "");
+    var m = rsvpMine(); if (m && m.id) return m.id;
+    return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function drawEntryQR(){
+    var cv = app.querySelector("canvas[data-entryqr]"), m = rsvpMine(); if (!cv || !m || !m.going) return;
+    qrLib().then(function(Q){ var ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); paintQR(ctx, Q, null, 0, 0, cv.width, "WED:" + m.id + ":" + (m.name || "")); }).catch(function(){});
+  }
+  app.addEventListener("click", function(e){
+    var b = e.target.closest("[data-rs]"), n = e.target.closest("[data-rsn]");
+    if (b) { b.parentNode.querySelectorAll(".rs-b").forEach(function(x){ x.classList.toggle("on", x === b); }); var f = b.closest("form"); f.dataset.going = b.dataset.rs; f.querySelector(".rs-n").hidden = b.dataset.rs === "0"; if (playing) setPlaying(false); }
+    if (n) { var v = n.parentNode.querySelector("[data-rsn-v]"), cur0 = +(v.dataset.v || (rsvpMine() || {}).n || 1); cur0 = Math.max(1, Math.min(20, cur0 + (+n.dataset.rsn))); v.dataset.v = cur0; v.textContent = kn(cur0); if (playing) setPlaying(false); }
+  });
+  app.addEventListener("submit", function(e){
+    var f = e.target.closest("[data-rsvp]"); if (!f) return; e.preventDefault();
+    var out = f.querySelector("[data-rs-msg]"), name = f.elements.name.value.trim().slice(0, 60), m = rsvpMine() || {};
+    var go = f.dataset.going != null ? f.dataset.going === "1" : (m.going != null ? m.going : null);
+    var nv = f.querySelector("[data-rsn-v]"), n = +(nv.dataset.v || m.n || 1);
+    if (!name) { out.textContent = "សូមដាក់ឈ្មោះរបស់អ្នក"; return; }
+    if (go == null) { out.textContent = "សូមជ្រើស «នឹងអញ្ជើញមក» ឬ «មិនអាចមកបាន»"; return; }
+    var id = rsvpId(), btn = f.querySelector("button[type=submit]"); btn.disabled = true; out.textContent = "កំពុងផ្ញើ…";
+    fb().then(function(F){ return F.firestore().collection("rsvp").doc(id).set({name: name, code: GCODE.slice(0, 12), going: go, n: go ? n : 0, at: F.firestore.FieldValue.serverTimestamp()}); })
+      .then(function(){
+        try { localStorage.setItem(rsvpKey(), JSON.stringify({id: id, name: name, going: go, n: n})); } catch(err){}
+        out.textContent = go ? "សូមអរគុណ! យើងរង់ចាំជួបលោកអ្នក 🙏" : "សូមអរគុណដែលបានប្រាប់ យើងនឹកលោកអ្នក";
+        var q = f.querySelector(".rs-qr"); q.hidden = !go; drawEntryQR(); if (go) confetti(f);
+      })
+      .catch(function(){ out.textContent = "ផ្ញើមិនបាន សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត"; })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  // --- owner: RSVP list + door scanner ---
+  var DOOR = {rs: [], ci: {}, u1: null, u2: null, ua: null};
+  function stopDoor(){ [DOOR.u1, DOOR.u2, DOOR.ua].forEach(function(u){ if (u) u(); }); DOOR.u1 = DOOR.u2 = DOOR.ua = null; stopScan(); }
+  function initDoor(){
+    stopDoor();
+    var st = document.getElementById("door-st");
+    fb().then(function(F){
+      DOOR.ua = F.auth().onAuthStateChanged(function(u){
+        if (!st.isConnected) return;
+        if (!u) { st.innerHTML = '<button class="btn solid" data-ui="signin">ចូលដោយគណនី Google របស់បង</button>'; return; }
+        st.innerHTML = '<span>ចូលជា ' + esc(u.email || "") + '</span><button class="tool" data-ui="signout">ចាកចេញ</button>';
+        document.getElementById("door-tools").hidden = false;
+        var fail = function(err){ document.getElementById("door").innerHTML = '<p class="lunar">' + (err && err.code === "permission-denied" ? "សូមដាក់ Firestore rules ថ្មី (មាន rsvp និង checkin) ជាមុនសិន" : "មិនអាចផ្ទុកបានទេ") + "</p>"; };
+        DOOR.u1 = F.firestore().collection("rsvp").orderBy("at", "desc").limit(2000).onSnapshot(function(sn){ DOOR.rs = sn.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }); fillDoor(); }, fail);
+        DOOR.u2 = F.firestore().collection("checkin").limit(3000).onSnapshot(function(sn){ DOOR.ci = {}; sn.docs.forEach(function(d){ DOOR.ci[d.id] = d.data(); }); fillDoor(); }, fail);
+      });
+    }).catch(function(){ st.textContent = "មិនអាចភ្ជាប់ Firebase បានទេ"; });
+  }
+  function fillDoor(){
+    var box = document.getElementById("door"); if (!box) return;
+    var going = DOOR.rs.filter(function(r){ return r.going; }), ppl = going.reduce(function(a, r){ return a + (+r.n || 1); }, 0), inn = Object.keys(DOOR.ci).length;
+    document.getElementById("door-sum").textContent = "នឹងមក " + kn(going.length) + " គ្រួសារ (" + kn(ppl) + " នាក់) · មិនមក " + kn(DOOR.rs.length - going.length) + " · បានចូលហើយ " + kn(inn);
+    box.textContent = "";
+    if (!DOOR.rs.length && !inn) { box.innerHTML = '<p class="lunar">មិនទាន់មាន RSVP នៅឡើយទេ</p>'; return; }
+    DOOR.rs.concat(Object.keys(DOOR.ci).filter(function(k){ return !DOOR.rs.some(function(r){ return r.id === k; }); }).map(function(k){ return {id: k, name: DOOR.ci[k].name || k, going: true, n: 1, walkin: 1}; })).forEach(function(r){
+      var d = document.createElement("div"); d.className = "wish door-row" + (DOOR.ci[r.id] ? " in" : "") + (r.going ? "" : " no");
+      var b = document.createElement("b"); b.textContent = r.name || "—"; d.appendChild(b);
+      var sm = document.createElement("small"); sm.textContent = (r.going ? " · " + kn(+r.n || 1) + " នាក់" : " · មិនមក") + (r.code ? " · លេខ " + r.code : "") + (DOOR.ci[r.id] ? " · ✓ បានចូល" : ""); d.appendChild(sm);
+      box.appendChild(d);
+    });
+  }
+  var SCAN = null;
+  function stopScan(){ if (!SCAN) return; try { SCAN.stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} cancelAnimationFrame(SCAN.raf); SCAN.el.remove(); SCAN = null; }
+  function startScan(){
+    if (SCAN) return;
+    var el = document.createElement("div"); el.className = "scanner";
+    el.innerHTML = '<video playsinline muted></video><div class="sc-frame"></div><p class="sc-msg">ដាក់ QR របស់ភ្ញៀវក្នុងប្រអប់</p><button class="btn" data-ui="scan-close">បិទ</button>';
+    document.body.appendChild(el);
+    var v = el.querySelector("video"), msg = el.querySelector(".sc-msg"), c = document.createElement("canvas"), cx = c.getContext("2d", {willReadFrequently: true}), lastCode = "", lastT = 0;
+    Promise.all([navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}}), window.jsQR ? 0 : loadScript("https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js")]).then(function(r){
+      SCAN = {stream: r[0], el: el, raf: 0}; v.srcObject = r[0]; v.play();
+      (function loop(){
+        if (!SCAN) return;
+        if (v.readyState >= 2) {
+          var w = 480, h = Math.round(w * v.videoHeight / v.videoWidth) || 360; c.width = w; c.height = h; cx.drawImage(v, 0, 0, w, h);
+          var q = window.jsQR(cx.getImageData(0, 0, w, h).data, w, h, {inversionAttempts: "dontInvert"});
+          if (q && q.data && (q.data !== lastCode || Date.now() - lastT > 4000)) { lastCode = q.data; lastT = Date.now(); checkIn(q.data, msg, el); }
+        }
+        SCAN.raf = requestAnimationFrame(loop);
+      })();
+    }).catch(function(){ msg.textContent = "មិនអាចបើកកាមេរ៉ាបានទេ — សូមអនុញ្ញាតកាមេរ៉ា"; SCAN = {stream: {getTracks: function(){ return []; }}, el: el, raf: 0}; });
+  }
+  function checkIn(data, msg, el){
+    var m = /^WED:([\w-]{1,40}):?(.*)$/.exec(data);
+    if (!m) { msg.textContent = "QR នេះមិនមែនជា QR ចូលកម្មវិធីទេ"; el.className = "scanner bad"; return; }
+    var id = m[1], r = DOOR.rs.filter(function(x){ return x.id === id; })[0], name = (r && r.name) || m[2] || id;
+    if (DOOR.ci[id]) { msg.textContent = "⚠️ " + name + " បានចូលរួចហើយ"; el.className = "scanner warn"; return; }
+    fb().then(function(F){ return F.firestore().collection("checkin").doc(id).set({name: String(name).slice(0, 60), at: F.firestore.FieldValue.serverTimestamp()}); })
+      .then(function(){ msg.textContent = "✓ សូមស្វាគមន៍ " + name + (r && r.n > 1 ? " (" + kn(r.n) + " នាក់)" : ""); el.className = "scanner ok"; try { navigator.vibrate && navigator.vibrate(80); } catch(e){} })
+      .catch(function(){ msg.textContent = "រក្សាទុកមិនបាន"; el.className = "scanner bad"; });
+  }
+
+  // --- guest photo wall ---
+  var WALLU = null;
+  function wallFeed(){
+    var grid = app.querySelector("[data-pwgrid]"); if (WALLU) { WALLU(); WALLU = null; } if (!grid || !fbOk()) return;
+    fb().then(function(F){
+      WALLU = F.firestore().collection("wall").orderBy("at", "desc").limit(9).onSnapshot(function(sn){
+        var g = app.querySelector("[data-pwgrid]"); if (!g) return;
+        g.innerHTML = sn.docs.map(function(d){ var x = d.data(); return '<img src="' + esc(x.img || "") + '" alt="' + esc(x.name || "") + '" data-zoom loading="lazy">'; }).join("");
+      }, function(){});
+    }).catch(function(){});
+  }
+  function wallShrink(file){
+    return new Promise(function(res, rej){
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function(){
+        var k = Math.min(1, 1100 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        var q = .8, d = c.toDataURL("image/jpeg", q); while (d.length > 700000 && q > .35) { q -= .1; d = c.toDataURL("image/jpeg", q); }
+        res(d);
+      };
+      img.onerror = rej; img.src = u;
+    });
+  }
+  function wallAdd(btn){
+    var out = app.querySelector("[data-pw-msg]");
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(inp);
+    var done = false;
+    var go = function(){
+      if (done || !inp.files || !inp.files[0]) return; done = true;
+      var file = inp.files[0]; inp.remove(); if (playing) setPlaying(false);
+      out.textContent = "កំពុងផ្ញើរូប…"; btn.disabled = true;
+      var sent = 0; try { sent = +localStorage.getItem("wallsent") || 0; } catch(e){}
+      if (sent >= 30) { out.textContent = "អ្នកបានផ្ញើរូបច្រើនហើយ សូមអរគុណ!"; btn.disabled = false; return; }
+      wallShrink(file).then(function(d){ return fb().then(function(F){ return F.firestore().collection("wall").add({img: d, name: (GUEST || "ភ្ញៀវ").slice(0, 60), at: F.firestore.FieldValue.serverTimestamp()}); }); })
+        .then(function(){ out.textContent = "✓ រូបរបស់អ្នកបានលោតលើជញ្ជាំងហើយ សូមអរគុណ!"; try { localStorage.setItem("wallsent", sent + 1); } catch(e){} })
+        .catch(function(){ out.textContent = "ផ្ញើមិនបាន សូមព្យាយាមម្តងទៀត"; })
+        .then(function(){ btn.disabled = false; });
+    };
+    inp.addEventListener("change", go); inp.addEventListener("input", go); inp.click();
+  }
+  // big screen at the venue: ?wall shows every photo as it arrives, with a QR so guests can join in
+  function wallScreen(){
+    document.body.innerHTML = '<div class="wall"><div class="wall-h"><span class="moul">' + esc(S.groom) + " ♡ " + esc(S.bride) + '</span><div class="wall-q"><canvas width="300" height="300"></canvas><small>ស្កេន ហើយផ្ញើរូបថតរបស់អ្នក</small></div></div><div class="wall-stage"></div><div class="wall-strip"></div></div>';
+    applyTheme(); applyFonts();
+    qrLib().then(function(Q){ var cv = document.querySelector(".wall-q canvas"); paintQR(cv.getContext("2d"), Q, null, 0, 0, 300, baseUrl() + "?up=1"); }).catch(function(){});
+    var shown = [], idx = 0, stage = document.querySelector(".wall-stage"), strip = document.querySelector(".wall-strip");
+    function showOne(x, fresh){
+      var f = document.createElement("figure"); f.className = "wall-pic" + (fresh ? " fresh" : "");
+      f.style.setProperty("--r", (Math.random() * 8 - 4).toFixed(1) + "deg");
+      f.innerHTML = '<img src="' + esc(x.img) + '" alt=""><figcaption>' + esc(x.name || "") + "</figcaption>";
+      stage.appendChild(f); var old = stage.querySelectorAll(".wall-pic"); if (old.length > 1) { old[0].classList.add("gone"); setTimeout(function(){ old[0].remove(); }, 900); }
+    }
+    fb().then(function(F){
+      F.firestore().collection("wall").orderBy("at", "asc").limitToLast(300).onSnapshot(function(sn){
+        sn.docChanges().forEach(function(ch){
+          if (ch.type !== "added") return; var x = ch.doc.data(); shown.push(x);
+          var t = document.createElement("img"); t.src = x.img; strip.prepend(t); while (strip.children.length > 14) strip.lastChild.remove();
+          if (shown.length > 1 && sn.docChanges().length < 4) { showOne(x, true); idx = shown.length - 1; }
+        });
+        if (!stage.children.length && shown.length) showOne(shown[shown.length - 1]);
+      });
+    });
+    setInterval(function(){ if (shown.length > 1) { idx = (idx + 1) % shown.length; showOne(shown[idx]); } }, 6000);
+  }
   function stopInbox(){ if (unsubSnap) { unsubSnap(); unsubSnap = null; } if (unsubAuth) { unsubAuth(); unsubAuth = null; } }
   function initInbox(){
     stopInbox();
@@ -2599,7 +2962,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     if (editing && dirty) { toast("សូមរក្សាទុក ឬបោះបង់ការកែជាមុនសិន"); return; }
     var bar = document.getElementById("bar"); if (bar) bar.remove();
     document.body.classList.remove("has-bar");
-    if (editing || mode === "inbox") { stopInbox(); editing = false; mode = "play"; render(); }
+    if (editing || mode === "inbox" || mode === "door") { stopInbox(); stopDoor(); editing = false; mode = "play"; render(); }
   }
   function verify(cfg){
     return fetch("https://api.github.com/repos/" + cfg.repo, {cache: "no-store", headers: {"Authorization": "Bearer " + cfg.token, "Accept": "application/vnd.github+json"}})
@@ -2652,7 +3015,11 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
   fetch("data.json?v=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(data){
     if (data) { if (!data.fb) delete data.fb; S = Object.assign({}, DEFAULTS, data); normalize(); }
     if (GCODE && S.guests[GCODE]) GUEST = String(S.guests[GCODE]).slice(0, 80);
+    var qs0 = null; try { qs0 = new URLSearchParams(location.search); } catch(e){}
+    if (qs0 && qs0.has("wall") && fbOk()) { wallScreen(); return; }
     render();
+    // ?up=1 (from the QR on the big screen): open straight on the photo-sharing page
+    if (qs0 && qs0.has("up")) setTimeout(function(){ var k = P.findIndex(function(x){ return x.sec === "photowall" || x.tag === "photowall"; }); if (k >= 0) { S.openFx = "none"; startFilm(); show(k); } }, 300);
     var G = gh(), remembered = false; try { remembered = localStorage.getItem("owner") === "1"; } catch(e){}
     if (remembered && G.repo && G.token) {
       // re-check quietly so a revoked token stops working

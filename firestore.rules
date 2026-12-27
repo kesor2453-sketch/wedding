@@ -1,0 +1,52 @@
+rules_version = '2';
+// ធៀបការ — Firestore rules
+// ពាក្យជូនពរ / RSVP៖ ភ្ញៀវផ្ញើបាន តែមានតែម្ចាស់ទេដែលមើលបាន
+// ស្កេនចូល៖ មានតែម្ចាស់ទេដែលកត់ និងមើលបាន
+// ជញ្ជាំងរូបថត៖ ភ្ញៀវផ្ញើរូបបាន ហើយអ្នកណាក៏មើលបាន (សម្រាប់អេក្រង់ធំនៅកម្មវិធី) ម្ចាស់លុបបាន
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email.lower() == 'kesor2453@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    match /wishes/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'msg', 'to', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.msg is string
+        && request.resource.data.msg.size() > 0 && request.resource.data.msg.size() <= 500
+        && request.resource.data.to is string && request.resource.data.to.size() <= 80
+        && request.resource.data.at == request.time;
+      allow read, delete: if isOwner();
+      allow update: if false;
+    }
+    match /rsvp/{id} {
+      allow create, update: if id.matches('^[gr][A-Za-z0-9_-]{1,40}$')
+        && request.resource.data.keys().hasOnly(['name', 'code', 'going', 'n', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.code is string && request.resource.data.code.size() <= 12
+        && request.resource.data.going is bool
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 20
+        && request.resource.data.at == request.time;
+      allow read, delete: if isOwner();
+    }
+    match /checkin/{id} {
+      allow read, write: if isOwner();
+    }
+    match /wall/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['img', 'name', 'at'])
+        && request.resource.data.img is string
+        && request.resource.data.img.size() > 100 && request.resource.data.img.size() < 900000
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.at == request.time;
+      allow read: if true;
+      allow delete: if isOwner();
+      allow update: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
