@@ -306,6 +306,68 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .scene .shrink{transform-box:fill-box; transform-origin:center; opacity:0}
 .slide.on .scene .shrink{animation:shrinkG 1.6s .2s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes shrinkG{0%{opacity:1; transform:translate(0,0) scale(1.6)} 70%{opacity:1; transform:translate(14px,-22px) scale(.3)} 100%{opacity:0; transform:translate(14px,-24px) scale(.2)}}
+
+/* opening: walk into the wedding tent */
+.gate.wlk{position:absolute; inset:0; z-index:7; pointer-events:auto; background:radial-gradient(ellipse at 50% 35%, var(--silk), var(--silk-deep) 75%); display:block; transition:opacity .6s}
+.gate.wlk.out{opacity:0}
+.wlk svg{position:absolute; inset:0; width:100%; height:100%}
+.wlk .w-st{fill:#fff6dc; animation:cpTw 3s var(--d) ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+.wlk .w-str{fill:none; stroke:color-mix(in srgb, var(--gold) 50%, transparent); stroke-width:.8}
+.wlk .w-lt{fill:#ffe9a8; filter:drop-shadow(0 0 3px #ffd36b); animation:wLt 1.6s var(--d) ease-in-out infinite}
+@keyframes wLt{50%{opacity:.35}}
+.wlk .w-in{fill:#2a0f18}
+.wlk .w-glow{opacity:.55; transition:opacity 1s}
+.wlk.s3 .w-glow{opacity:1}
+.wlk .w-roof{fill:url(#wkRoof); stroke:var(--gold); stroke-width:2; stroke-linejoin:round}
+.wlk .w-roof2{fill:url(#wkRoof); stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round}
+.wlk .w-fin{fill:none; stroke:var(--gold-soft); stroke-width:1.6; stroke-linecap:round}
+.wlk .w-val{fill:var(--gold); opacity:.9}
+.wlk .w-sign{fill:var(--silk-deep); stroke:var(--gold); stroke-width:1}
+.wlk .w-signt{font:600 8.5px var(--f-display); fill:var(--gold-soft)}
+.wlk .w-pil{stroke:var(--gold); stroke-width:3.4; stroke-linecap:round}
+.wlk .w-cur{fill:color-mix(in srgb, var(--gold-soft) 55%, #fff); opacity:.9}
+.wlk .w-fl circle{fill:#f39ab4; stroke:#fff; stroke-width:.8}
+.wlk .w-floor{stroke:color-mix(in srgb, var(--gold) 50%, transparent); stroke-width:1}
+.wlk .w-carpet{fill:url(#wkCarpet)}
+.wlk .w-cb{fill:none; stroke:var(--gold); stroke-width:1.6}
+.wlk .w-pots path{fill:var(--gold)} .wlk .w-pots circle{fill:#5f8f52; stroke:#7fae6e}
+.wlk .w-skin{fill:#f1d3b3} .wlk .w-hair{fill:#2b1a12}
+.wlk .w-sh{fill:#fff8ea} .wlk .w-jk{fill:var(--gold)} .wlk .w-sp{fill:color-mix(in srgb, var(--silk-deep) 40%, var(--gold) 60%)}
+.wlk .w-leg{stroke:#f1d3b3; stroke-width:2.2} .wlk .w-shoe{stroke:#2b1a12; stroke-width:2.4; stroke-linecap:round}
+.wlk .w-sk{fill:var(--gold)} .wlk .w-bd{fill:color-mix(in srgb, var(--gold-soft) 70%, #fff)} .wlk .w-sb{fill:#f2a7bd}
+.wlk .w-crown{fill:var(--gold-soft); stroke:var(--gold); stroke-width:.5}
+.wlk .w-arm{fill:none; stroke:#f1d3b3; stroke-width:2.6; stroke-linecap:round}
+.wlk .a2{opacity:0} .wlk.s2 .a2{opacity:1} .wlk.s2 .a1{opacity:0}
+.wlk .w-hit{fill:transparent; cursor:pointer}
+.wlk .w-gm{cursor:pointer; transition:transform 1.6s cubic-bezier(.45,.05,.55,.95)}
+.wlk.s1 .w-gm{transform:translate(117px, 0)}
+.wlk .bob{animation:none}
+.wlk.s1:not(.s2) .w-gm .bob{animation:wBob .4s ease-in-out infinite}
+.wlk.s3 .bob{animation:wBob .44s ease-in-out infinite}
+.wlk.s3 .b2{animation-delay:.22s}
+@keyframes wBob{50%{transform:translateY(-2.2px) rotate(1.2deg)}}
+.wlk .pair{transform-origin:207px 470px; transition:transform 2.1s cubic-bezier(.45,.05,.55,.95), opacity .5s 1.7s}
+.wlk.s3 .pair{transform:translate(-57px, -150px) scale(.33); opacity:0}
+.wlk .w-hand{fill:#ffe7a6; opacity:0; transition:opacity .3s; filter:drop-shadow(0 0 4px #ffd36b)}
+.wlk.s2 .w-hand{opacity:1}
+.wlk .w-heart{fill:var(--gold-soft); opacity:0; transform-box:fill-box; transform-origin:center}
+.wlk.s2 .w-heart{animation:wHeart 1.6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes wHeart{0%{opacity:0; transform:scale(0)} 30%{opacity:1; transform:scale(1.3)} 50%{transform:scale(1)} 100%{opacity:0; transform:translateY(-60px) scale(.8)}}
+.wlk .w-ring{fill:none; stroke:var(--gold-soft); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:wRing 1.8s ease-out infinite}
+.wlk .w-ring.r2{animation-delay:.9s}
+@keyframes wRing{0%{opacity:.9; transform:scale(.7)} 100%{opacity:0; transform:scale(1.25)}}
+.wlk .w-hint{transition:opacity .4s; pointer-events:none}
+.wlk.s1 .w-hint{opacity:0}
+.wlk.nudge .w-gm{animation:wNudge .5s ease}
+@keyframes wNudge{25%{transform:translateY(-8px)} 50%{transform:translateY(0)} 75%{transform:translateY(-4px)}}
+.wlk .w-flash{fill:#fff3cf; opacity:0; transform-box:fill-box; transform-origin:center; transition:transform 1s cubic-bezier(.6,0,.4,1), opacity .4s}
+.wlk.s4 .w-flash{opacity:1; transform:scale(80)}
+.w-names{position:absolute; left:0; right:0; top:5%; display:flex; justify-content:center; align-items:center; gap:10px; color:var(--gold-soft); font-size:clamp(17px, 5.4cqw, 26px); animation:cpUp 1s .3s ease both; pointer-events:none}
+.w-names i{font-family:var(--f-script, serif); color:var(--gold)}
+.w-tip{position:absolute; left:50%; bottom:5.5%; transform:translateX(-50%); white-space:nowrap; padding:8px 16px; border-radius:20px; background:rgba(0,0,0,.35); border:1px solid color-mix(in srgb, var(--gold) 60%, transparent); color:var(--gold-soft); font-size:13px; animation:hintBob 1.6s ease-in-out infinite; transition:opacity .4s; pointer-events:none}
+.wlk.s1 .w-tip{opacity:0}
+.gate.wlk .skip{position:absolute; left:14px; right:auto; top:14px; bottom:auto; z-index:3}
+.gate.wlk .burst,.gate.wlk .w-names,.gate.wlk .w-tip{pointer-events:none}
 /* animated couple picture */
 .cplpage .inner{justify-content:center; gap:6px}
 .cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
@@ -1673,7 +1735,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         '<label for="in-ititle">ចំណងជើងទំព័របើក (ចុះបន្ទាត់បាន)<textarea id="in-ititle" rows="2" data-f="introTitle">' + esc(S.introTitle || "សិរីសួស្តី\nអាពាហ៍ពិពាហ៍") + "</textarea></label>" +
         '<label for="in-gdef">ឈ្មោះលើស្លាក (ពេលបើកលីងគ្មានឈ្មោះ)<input id="in-gdef" data-f="guestDefault" value="' + esc(S.guestDefault || "ភ្ញៀវកិត្តិយស") + '"></label>' +
         '<div class="row">រូបទំព័របើក (បញ្ឈរ)៖ ' + (S.introPhoto ? '<span>មានហើយ</span><button class="tool" data-act="del-intro">ដកចេញ</button>' : '<button class="tool" data-act="pick" data-target="introPhoto">+ ដាក់រូប</button><span class="lunar">(បើមិនដាក់ ប្រើរូបគម្រប)</span>') + "</div>" +
-        '<label for="in-ofx">ចលនាពេលចុចបើកធៀប<select id="in-ofx" data-f="openFx">' + [["gate","ទ្វារមាសបើក + ពន្លឺផ្កាភ្លើង"],["envelope","ស្រោមសំបុត្របើក ធៀបរះចេញ"],["curtain","វាំងននក្រណាត់ទាញបើក"],["bloom","ផ្កាឈូករីក ហើយពន្លឺបើកធៀប"],["none","គ្មាន (ចូលភ្លាម)"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.openFx || "gate") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+        '<label for="in-ofx">ចលនាពេលចុចបើកធៀប<select id="in-ofx" data-f="openFx">' + [["walk","ចុចកូនកំលោះ ដើរទៅដឹកដៃកូនក្រមុំចូលរោងការ"],["gate","ទ្វារមាសបើក + ពន្លឺផ្កាភ្លើង"],["envelope","ស្រោមសំបុត្របើក ធៀបរះចេញ"],["curtain","វាំងននក្រណាត់ទាញបើក"],["bloom","ផ្កាឈូករីក ហើយពន្លឺបើកធៀប"],["none","គ្មាន (ចូលភ្លាម)"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.openFx || "gate") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<div class="row">វីដេអូនាំចូលធៀប (បើដាក់ វាចាក់ជំនួសទ្វារ)៖ ' + (S.introVideo ? '<span>មានហើយ</span><button class="tool" data-act="del-introvideo">ដកចេញ</button>' : '<button class="tool" data-act="pick" data-target="introVideo">+ ដាក់វីដេអូ (បញ្ឈរ, ≤២៥MB)</button>') + "</div>" +
         '<label for="in-fd">ពុម្ពអក្សរចំណងជើង<select id="in-fd" data-f="fontDisplay">' + DISPLAY_FONTS.map(function(f){ return '<option value="' + f[0] + '"' + (S.fontDisplay === f[0] ? " selected" : "") + ">" + f[1] + " (" + f[0] + ")</option>"; }).join("") + '</select><span class="fprev" style="font-family:var(--f-display)">' + esc(S.groom) + " &amp; " + esc(S.bride) + "</span></label>" +
         '<label for="in-fb2">ពុម្ពអក្សរអត្ថបទ<select id="in-fb2" data-f="fontBody">' + BODY_FONTS.map(function(f){ return '<option value="' + f[0] + '"' + (S.fontBody === f[0] ? " selected" : "") + ">" + f[1] + " (" + f[0] + ")</option>"; }).join("") + '</select><span class="fprev" style="font-family:var(--f-body); font-size:15px">មានកិត្តិយសសូមគោរពអញ្ជើញ ចូលរួមពិធីអាពាហ៍ពិពាហ៍</span></label>' +
@@ -2161,6 +2223,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     if (fx === "envelope") return envelope(done);
     if (fx === "curtain") return curtain(done);
     if (fx === "bloom") return bloom(done);
+    if (fx === "walk") return walkIn(done);
     return gate(done);
   }
   var NAMES = function(){ return '<div class="seal-n">' + esc(S.groom) + '<span class="amp">&amp;</span>' + esc(S.bride) + "</div>"; };
@@ -2176,6 +2239,70 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     setTimeout(function(){ g.classList.add("s2"); }, 1500);         // card rises out
     setTimeout(function(){ g.classList.add("s3"); burst(g.querySelector(".burst")); }, 2900); // card fills the screen
     setTimeout(function(){ g.remove(); done(); }, 3900);
+  }
+
+  // opening: the guest taps the groom; he walks over, takes the bride's hand, and the two of them walk up the carpet into the wedding tent
+  function walkIn(done){
+    var slides = document.getElementById("slides"); if (!slides) return done();
+    var gm = '<g class="bob">' +
+      '<path class="w-arm a1" d="M-11 -44q-6 12-3 24"/><path class="w-arm a1" d="M11 -44q6 12 3 24"/><path class="w-arm a2" d="M11 -44q10 8 17 18"/>' +
+      '<path class="w-sh" d="M-11 -47q11-6 22 0l2 28h-26z"/><path class="w-jk" d="M-11 -47q5-3 8-3l1 30h-10zM11 -47q-5-3-8-3l-1 30h10z"/>' +
+      '<path class="w-sp" d="M-12 -19h24l-2 15h-7l-3-8-3 8h-7z"/><path class="w-leg" d="M-6 -4v4M6 -4v4"/><path class="w-shoe" d="M-9 0h6M3 0h6"/>' +
+      '<circle class="w-skin" cx="0" cy="-58" r="8.5"/><path class="w-hair" d="M-9 -61q9-10 18 0v3q-9-5-18 0z"/></g>';
+    var br = '<g class="bob b2">' +
+      '<path class="w-arm" d="M8 -45q6 10 4 20"/><path class="w-arm a1" d="M-8 -45q-6 10-4 20"/><path class="w-arm a2" d="M-8 -45q-8 8-14 18"/>' +
+      '<path class="w-sk" d="M-7 -32h14l8 32h-30z"/><path class="w-bd" d="M-8 -48q8-5 16 0l-1 16h-14z"/><path class="w-sb" d="M-8 -48l15 19 3-3-13-17z"/>' +
+      '<path class="w-hair" d="M-10 -58q10-15 20 0v15q-2 4-4 0v-9h-12v9q-2 4-4 0z"/><circle class="w-skin" cx="0" cy="-58" r="8"/>' +
+      '<path class="w-crown" d="M-8 -64l2-8 3 4 3-8 3 8 3-4 2 8z"/></g>';
+    var lights = ""; for (var i = 0; i <= 10; i++) { var t = i / 10; lights += '<circle class="w-lt" style="--d:' + (i * .17).toFixed(2) + 's" cx="' + (20 + 130 * t).toFixed(1) + '" cy="' + (90 + 60 * t - 40 * Math.sin(Math.PI * t)).toFixed(1) + '" r="2.2"/><circle class="w-lt" style="--d:' + (i * .17 + .08).toFixed(2) + 's" cx="' + (280 - 130 * t).toFixed(1) + '" cy="' + (90 + 60 * t - 40 * Math.sin(Math.PI * t)).toFixed(1) + '" r="2.2"/>'; }
+    var stars = ""; for (var j = 0; j < 22; j++) stars += '<circle class="w-st" style="--d:' + (Math.random() * 3).toFixed(2) + 's" cx="' + (Math.random() * 300).toFixed(0) + '" cy="' + (Math.random() * 120).toFixed(0) + '" r="' + (Math.random() * 1.1 + .4).toFixed(1) + '"/>';
+    var scal = ""; for (var k = 0; k < 9; k++) scal += "q10 14 20 0";
+    var g = document.createElement("div"); g.className = "gate wlk";
+    g.innerHTML = '<svg viewBox="0 0 300 520" preserveAspectRatio="xMidYMid meet" aria-label="ចុចលើកូនកំលោះ ដើម្បីចូលរោងការ">' +
+      '<defs><linearGradient id="wkRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--silk)"/><stop offset="1" stop-color="var(--silk-deep)"/></linearGradient>' +
+      '<radialGradient id="wkGlow" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="var(--gold-soft)"/><stop offset="1" stop-color="var(--gold)" stop-opacity=".6"/></radialGradient>' +
+      '<linearGradient id="wkCarpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d1424"/><stop offset="1" stop-color="#a3243a"/></linearGradient></defs>' +
+      stars + '<path class="w-str" d="M20 90Q85 70 150 150M280 90Q215 70 150 150"/>' + lights +
+      // the wedding tent
+      '<rect class="w-in" x="96" y="250" width="108" height="92"/><rect class="w-glow" x="112" y="256" width="76" height="86" fill="url(#wkGlow)"/>' +
+      '<path class="w-roof" d="M52 252L150 150L248 252Z"/><path class="w-roof2" d="M112 196L150 132L188 196"/><path class="w-fin" d="M150 132V112M144 120h12"/>' +
+      '<path class="w-val" d="M52 252' + scal + 'v8H52z"/>' +
+      '<rect class="w-sign" x="100" y="214" width="100" height="20" rx="3"/><text class="w-signt" x="150" y="228" text-anchor="middle">សិរីមង្គលអាពាហ៍ពិពាហ៍</text>' +
+      '<path class="w-pil" d="M66 260v84M234 260v84M96 260v84M204 260v84"/>' +
+      '<path class="w-cur" d="M96 260q22 40 10 84h-10zM204 260q-22 40-10 84h10z"/>' +
+      '<g class="w-fl"><circle cx="66" cy="262" r="5"/><circle cx="96" cy="262" r="5"/><circle cx="204" cy="262" r="5"/><circle cx="234" cy="262" r="5"/><circle cx="150" cy="262" r="4"/><circle cx="123" cy="262" r="3.5"/><circle cx="177" cy="262" r="3.5"/></g>' +
+      '<path class="w-floor" d="M20 344H280"/>' +
+      '<path class="w-carpet" d="M132 344h36l62 176H70z"/><path class="w-cb" d="M132 344L70 520M168 344l62 176"/>' +
+      '<g class="w-pots"><path d="M40 344l6-16h12l6 16z"/><circle cx="52" cy="318" r="12"/><path d="M236 344l6-16h12l6 16z"/><circle cx="248" cy="318" r="12"/></g>' +
+      // the couple
+      '<g class="pair"><g class="w-br" transform="translate(225 470) scale(1.75)">' + br + '</g>' +
+      '<g class="w-gm"><g transform="translate(75 470) scale(1.75)">' + gm + '</g><rect class="w-hit" x="40" y="340" width="70" height="140" rx="20"/></g>' +
+      '<circle class="w-hand" cx="207" cy="433" r="3.2"/></g>' +
+      '<path class="w-heart" d="M207 412c-5-7-16-5-14 4 1 5 8 9 14 14 6-5 13-9 14-14 2-9-9-11-14-4z"/>' +
+      '<g class="w-hint"><circle class="w-ring" cx="75" cy="420" r="50"/><circle class="w-ring r2" cx="75" cy="420" r="50"/></g>' +
+      '<circle class="w-flash" cx="150" cy="300" r="8"/>' +
+      "</svg>" +
+      '<div class="w-names"><span class="moul">' + esc(S.groom) + '</span><i>&amp;</i><span class="moul">' + esc(S.bride) + "</span></div>" +
+      '<div class="w-tip">👆 ចុចលើកូនកំលោះ ដើម្បីចូលរោងការ</div>' +
+      '<button class="skip" type="button">រំលង ›</button><canvas class="burst" aria-hidden="true"></canvas>';
+    slides.appendChild(g);
+    var go = false, fin = false, timers = [];
+    var end = function(){ if (fin) return; fin = true; timers.forEach(clearTimeout); g.classList.add("out"); setTimeout(function(){ g.remove(); }, 600); done(); };
+    var play = function(){
+      if (go) return; go = true; g.classList.add("s1");
+      timers.push(setTimeout(function(){ g.classList.add("s2"); try { navigator.vibrate && navigator.vibrate(30); } catch(e){} }, 1700));
+      timers.push(setTimeout(function(){ g.classList.add("s3"); }, 2600));
+      timers.push(setTimeout(function(){ g.classList.add("s4"); burst(g.querySelector(".burst")); }, 4700));
+      timers.push(setTimeout(end, 5700));
+    };
+    ["pointerdown", "pointerup", "touchstart"].forEach(function(t){ g.addEventListener(t, function(e){ e.stopPropagation(); }); });
+    g.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (e.target.closest(".skip")) return end();
+      if (e.target.closest(".w-gm")) return play();
+      if (!go) { g.classList.remove("nudge"); void g.offsetWidth; g.classList.add("nudge"); }
+    });
+    timers.push(setTimeout(play, 12000));   // a guest who doesn't tap still gets the walk
   }
   function curtain(done){
     var slides = document.getElementById("slides"); if (!slides) return done();
