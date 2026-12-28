@@ -63,8 +63,19 @@
   "venueName": "នៅគេហដ្ថានខាងស្រី",
   "venueAddr": "ភូមិ ព្រៃទឹង ឃុំ ព្រៃទឹង ស្រុក សុីធរកណ្តាល ខេត្ត ព្រៃវែង",
   "map": "11.730006149380863, 105.36884299974918",
-  "cover": "",
-  "photos": [],
+  "cover": "photos/p3855.jpg",
+  "photos": [
+    "photos/p3719.jpg",
+    "photos/p3860.jpg",
+    "photos/p3704.jpg",
+    "photos/p3835.jpg",
+    "photos/p3854.jpg",
+    "photos/p3879.jpg",
+    "photos/p3859.jpg",
+    "photos/p3744.jpg",
+    "photos/p3885.jpg",
+    "photos/p3886.jpg"
+  ],
   "video": "",
   "videoLink": "",
   "giftText": "សម្រាប់ភ្ញៀវកិត្តិយសដែលមិនអាចអញ្ជើញមកដល់ អាចផ្ញើចំណងដៃតាម QR ខាងក្រោម",
@@ -83,8 +94,8 @@
     "appId": "1:543176480789:web:749607d717d699aedb561c"
   },
   "mapQuery": "11.730006149380863, 105.36884299974918",
-  "cdPhoto": "",
-  "introPhoto": "",
+  "cdPhoto": "photos/p3860.jpg",
+  "introPhoto": "photos/p3719.jpg",
   "introVideo": "",
   "qrLogo": "",
   "guideImg": "",
@@ -101,7 +112,7 @@
       "date": "",
       "title": "មិត្តម៉ាក់ដ៏ជិតស្និទ្ធ",
       "text": "ពីថ្ងៃនោះមក យើងក្លាយជាមិត្តម៉ាក់នឹងគ្នា។ រឿងស្នេហារបស់តុលា ម្តងណាៗ ប៉ុន្មានដង លីនដាដឹងទាំងអស់ — តែរឿងរបស់លីនដាវិញ គ្មាននរណាដឹងសោះ 🤫",
-      "img": "",
+      "img": "photos/p3741.jpg",
       "scene": "friends"
     },
     {
@@ -115,21 +126,22 @@
       "date": "",
       "title": "ខាងប្រុសសារភាពមុន",
       "text": "រហូតដល់ថ្ងៃមួយ តុលាក្លាហានសារភាពមុន ថាមិត្តម៉ាក់ម្នាក់នេះ គឺជាមនុស្សដែលគាត់ចង់នៅក្បែរអស់មួយជីវិត ❤",
-      "img": "",
+      "img": "photos/p3682.jpg",
       "scene": "confess"
     },
     {
       "date": "០៦ · ០៣ · ២០២៧",
       "title": "ពីមិត្តភក្តិ ទៅជាគូជីវិត",
       "text": "ហើយឥឡូវនេះ ក្រោយរាប់អានគ្នាជាង ១៣ ឆ្នាំ មិត្តម៉ាក់ទាំងពីរនឹងក្លាយជាគូជីវិត សូមគោរពអញ្ជើញលោកអ្នកមកចូលរួមជាសាក្សីនៃក្តីស្រឡាញ់របស់យើង។",
-      "img": "",
+      "img": "photos/p3855.jpg",
       "scene": "wed"
     }
   ],
   "custom": [],
   "hidden": {
     "qr": true,
-    "video": true
+    "video": true,
+    "couple": true
   },
   "openFx": "walk",
   "fontDisplay": "Taprom",
@@ -189,5 +201,9 @@
   "schedStyle": "line",
   "particles": "hearts",
   "shimmer": false,
-  "preset": "plum"
+  "preset": "plum",
+  "cutGroom": "photos/cut-groom.webp",
+  "cutBride": "photos/cut-bride.webp",
+  "cutCouple": "photos/cut-couple2.webp",
+  "walkBg": "photos/bg-temple.jpg"
 }

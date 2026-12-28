@@ -380,6 +380,53 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .wlk.s1 .w-tip{opacity:0}
 .gate.wlk .skip{position:absolute; left:14px; right:auto; top:14px; bottom:auto; z-index:3}
 .gate.wlk .burst,.gate.wlk .w-names,.gate.wlk .w-tip{pointer-events:none}
+
+/* opening with their real photos */
+.gate.rwk{position:absolute; inset:0; z-index:7; pointer-events:auto; overflow:hidden; background:#140a08; transition:opacity .6s}
+.gate.rwk.out{opacity:0}
+.rw-bg{position:absolute; inset:-4%; background-size:cover; background-position:center; animation:rwZoom 14s ease-in-out infinite alternate; transform:translate(calc(var(--px, 0) * -.4px), calc(var(--py, 0) * -.4px))}
+@keyframes rwZoom{from{scale:1} to{scale:1.08}}
+.rw-shade{position:absolute; inset:0; background:radial-gradient(ellipse at 50% 30%, rgba(255,220,160,.12), transparent 55%), linear-gradient(180deg, rgba(10,4,2,.55) 0, rgba(10,4,2,.1) 35%, rgba(10,4,2,.15) 65%, rgba(10,4,2,.75) 100%)}
+.rw-rays{position:absolute; left:-30%; right:-30%; top:-20%; height:80%; background:repeating-conic-gradient(from 200deg at 70% 0, rgba(255,236,190,.12) 0 3deg, transparent 3deg 9deg); mask-image:linear-gradient(#000, transparent); -webkit-mask-image:linear-gradient(#000, transparent); animation:rwRays 9s ease-in-out infinite alternate; mix-blend-mode:screen}
+@keyframes rwRays{from{transform:rotate(-3deg); opacity:.6} to{transform:rotate(3deg); opacity:1}}
+.rw-pt i{position:absolute; top:-6%; left:var(--x); width:12px; height:12px; border-radius:0 100% 0 100%; background:linear-gradient(135deg, #fff, #f6a9bd); opacity:.85; transform:scale(var(--s)); animation:rwFall var(--t) var(--d) linear infinite}
+@keyframes rwFall{0%{transform:translate(0,0) rotate(0) scale(var(--s))} 100%{transform:translate(40px,115vh) rotate(540deg) scale(var(--s))}}
+.rw-g,.rw-b,.rw-c{position:absolute; bottom:0; filter:drop-shadow(0 12px 28px rgba(0,0,0,.55)); transform-origin:bottom center; user-select:none; -webkit-user-drag:none}
+.rw-g{left:3%; height:47%; cursor:pointer; z-index:2; transition:transform 1.8s cubic-bezier(.45,.05,.55,.95), opacity .9s; animation:rwBreath 4.5s ease-in-out infinite}
+.rw-b{right:3%; bottom:-5%; height:52%; z-index:1; transition:opacity .9s; animation:rwBreath 4.5s 1.2s ease-in-out infinite}
+@keyframes rwBreath{50%{scale:1.012}}
+.rwk.s1 .rw-g{transform:translateX(var(--dx, 120px))}
+.rwk.s1:not(.s2) .rw-g{animation:rwStep .55s ease-in-out infinite}
+@keyframes rwStep{50%{translate:0 -6px; rotate:.6deg}}
+.rw-c{left:50%; bottom:-3%; height:53%; opacity:0; translate:-50% 0; z-index:3; transition:opacity 1s, scale 1.2s; scale:.97}
+.rwk.s2 .rw-c{opacity:1; scale:1}
+.rwk.s2 .rw-g,.rwk.s2 .rw-b{opacity:0}
+.rw-ring{position:absolute; width:150px; height:150px; translate:-50% -50%; pointer-events:none; z-index:3; transition:opacity .4s}
+.rw-ring i{position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,230,170,.9); animation:wRing 1.8s ease-out infinite}
+.rw-ring i+i{animation-delay:.9s}
+.rwk.s1 .rw-ring{opacity:0}
+.rwk.nudge .rw-g{animation:rwNudge .5s ease}
+@keyframes rwNudge{30%{translate:0 -12px} 60%{translate:0 0} 80%{translate:0 -5px}}
+.rw-heart{position:absolute; left:50%; top:40%; width:44px; translate:-50% 0; color:#ff7aa2; opacity:0; z-index:4; filter:drop-shadow(0 0 10px rgba(255,120,160,.8))}
+.rw-heart svg{width:100%; height:auto}
+.rwk.s2 .rw-heart{animation:wHeart 1.8s cubic-bezier(.3,1.6,.5,1) forwards}
+.rw-card{position:absolute; left:50%; bottom:3%; width:min(38%, 180px); aspect-ratio:3/4; translate:-50% 0; z-index:5; opacity:0; perspective:600px}
+.rw-card-in{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px; text-align:center; border-radius:8px;
+  background:linear-gradient(145deg, #fff7e3, #f3dca6 55%, #e6c170); color:#6b2414; border:2px solid #d9b25f; box-shadow:0 0 0 5px rgba(255,247,227,.35), 0 20px 50px rgba(0,0,0,.55), 0 0 40px rgba(255,220,150,.45)}
+.rw-card-in small{font-size:9px; letter-spacing:1px; opacity:.85}
+.rw-card-in .moul,.rw-card-in b,.rw-card-in small,.rw-card-in span{background:none !important; -webkit-text-fill-color:#6b2414 !important; color:#6b2414 !important; text-shadow:none !important}
+.rw-card-in b{font-size:clamp(12px, 4.2cqw, 17px); font-weight:400; line-height:1.4}
+.rw-card-in i{font-family:var(--f-script, serif); color:#b07a1e}
+.rw-card-in span{margin-top:6px; font-size:11px; letter-spacing:2px}
+.rwk.s3 .rw-card{animation:rwCard 1s cubic-bezier(.3,1.4,.5,1) forwards, rwFloat 3s 1s ease-in-out infinite}
+@keyframes rwCard{from{opacity:0; transform:translateY(40px) rotateX(50deg) scale(.5)} to{opacity:1; transform:none}}
+@keyframes rwFloat{50%{transform:translateY(-6px) rotate(-1deg)}}
+.rwk.s4 .rw-card{animation:none; opacity:1; transform:scale(6); transition:transform 1s cubic-bezier(.6,0,.4,1)}
+.rwk.s4 .rw-c{scale:1.15; opacity:.0; transition:opacity .8s, scale 1s}
+.gate.rwk .skip{position:absolute; left:14px; right:auto; top:14px; bottom:auto; z-index:6}
+.gate.rwk .burst,.gate.rwk .w-names,.gate.rwk .w-tip{pointer-events:none; z-index:6}
+.gate.rwk .w-names{text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.rwk.s1 .w-tip{opacity:0}
 /* animated couple picture */
 .cplpage .inner{justify-content:center; gap:6px}
 .cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
@@ -2256,6 +2303,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
   // opening: the guest taps the groom; he walks over, takes the bride's hand, and the two of them walk up the carpet into the wedding tent
   function walkIn(done){
     var slides = document.getElementById("slides"); if (!slides) return done();
+    if (S.cutGroom && S.cutBride) return realWalk(done, slides);
     var gm = '<g class="bob">' +
       '<path class="w-arm a1" d="M-11 -44q-6 12-3 24"/><path class="w-arm a1" d="M11 -44q6 12 3 24"/><path class="w-arm a2" d="M11 -44q5 8 6 18"/>' +
       '<path class="w-sh" d="M-11 -47q11-6 22 0l2 28h-26z"/><path class="w-jk" d="M-11 -47q5-3 8-3l1 30h-10zM11 -47q-5-3-8-3l-1 30h10z"/>' +
@@ -2317,6 +2365,44 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       if (!go) { g.classList.remove("nudge"); void g.offsetWidth; g.classList.add("nudge"); }
     });
     timers.push(setTimeout(play, 12000));   // a guest who doesn't tap still gets the walk
+  }
+
+  // the same opening with their real photos: the groom (cut out of his photo) walks over to the bride, then the two of them stand together and the invitation opens
+  function realWalk(done, slides){
+    var petals = ""; for (var i = 0; i < 16; i++) petals += '<i style="--x:' + (Math.random() * 100).toFixed(0) + "%;--d:" + (Math.random() * 6).toFixed(2) + "s;--t:" + (6 + Math.random() * 5).toFixed(1) + "s;--s:" + (.6 + Math.random() * .8).toFixed(2) + '"></i>';
+    var g = document.createElement("div"); g.className = "gate rwk";
+    g.innerHTML = '<div class="rw-bg" style="background-image:url(\'' + src(S.walkBg || S.introPhoto || S.cover) + '\')"></div><div class="rw-shade"></div><div class="rw-rays"></div><div class="rw-pt">' + petals + "</div>" +
+      '<img class="rw-b" src="' + src(S.cutBride) + '" alt="' + esc(S.bride) + '"><img class="rw-g" src="' + src(S.cutGroom) + '" alt="' + esc(S.groom) + '">' +
+      (S.cutCouple ? '<img class="rw-c" src="' + src(S.cutCouple) + '" alt="">' : "") +
+      '<div class="rw-ring"><i></i><i></i></div><div class="rw-heart">' + I.heart + "</div>" +
+      '<div class="rw-card"><div class="rw-card-in"><small>' + esc(S.eyebrow) + '</small><b class="moul">' + esc(S.groom) + '</b><i>&amp;</i><b class="moul">' + esc(S.bride) + "</b><span>" + esc(S.dateShort) + "</span></div></div>" +
+      '<div class="w-names"><span class="moul">' + esc(S.groom) + '</span><i>&amp;</i><span class="moul">' + esc(S.bride) + "</span></div>" +
+      '<div class="w-tip">👆 ចុចលើកូនកំលោះ</div><button class="skip" type="button">រំលង ›</button><canvas class="burst" aria-hidden="true"></canvas>';
+    slides.appendChild(g);
+    var gm = g.querySelector(".rw-g"), bd = g.querySelector(".rw-b"), ring = g.querySelector(".rw-ring");
+    var place = function(){ var r = gm.getBoundingClientRect(), h = g.getBoundingClientRect(); if (!r.width) return; ring.style.left = (r.left - h.left + r.width / 2) + "px"; ring.style.top = (r.top - h.top + r.height * .45) + "px"; ring.style.width = ring.style.height = Math.max(r.width * 1.3, 120) + "px"; };
+    gm.addEventListener("load", place); bd.addEventListener("load", place); setTimeout(place, 60); setTimeout(place, 600);
+    var go = false, fin = false, timers = [];
+    var end = function(){ if (fin) return; fin = true; timers.forEach(clearTimeout); g.classList.add("out"); setTimeout(function(){ g.remove(); }, 600); done(); };
+    var play = function(){
+      if (go) return; go = true;
+      var a = gm.getBoundingClientRect(), b = bd.getBoundingClientRect();
+      gm.style.setProperty("--dx", Math.max(0, b.left + b.width * .12 - a.right) + "px");
+      g.classList.add("s1");
+      timers.push(setTimeout(function(){ g.classList.add("s2"); try { navigator.vibrate && navigator.vibrate(30); } catch(e){} }, 1800));   // side by side; the photo of them together takes over
+      timers.push(setTimeout(function(){ g.classList.add("s3"); }, 2900));                                                                    // the invitation appears in front of them
+      timers.push(setTimeout(function(){ g.classList.add("s4"); burst(g.querySelector(".burst")); }, 5600));                                 // and opens to fill the screen
+      timers.push(setTimeout(end, 6500));
+    };
+    ["pointerdown", "pointerup", "touchstart"].forEach(function(t){ g.addEventListener(t, function(e){ e.stopPropagation(); }); });
+    g.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (e.target.closest(".skip")) return end();
+      var r = gm.getBoundingClientRect();
+      if (e.target === gm || (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top)) return play();
+      if (!go) { g.classList.remove("nudge"); void g.offsetWidth; g.classList.add("nudge"); }
+    });
+    timers.push(setTimeout(play, 12000));
   }
   function curtain(done){
     var slides = document.getElementById("slides"); if (!slides) return done();
