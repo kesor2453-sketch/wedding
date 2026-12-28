@@ -269,6 +269,18 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .st-dots i.on{width:22px; border-radius:4px; background:linear-gradient(90deg, var(--gold-soft), var(--gold))}
 .st-sc{display:flex; gap:6px; align-items:center; font-size:12px; margin-top:4px}
 
+
+.st-duo{position:relative; display:flex; justify-content:center; align-items:center; gap:4%; width:100%}
+.st-duo .st-photo{max-width:46%; margin:0; padding:6px 6px 22px; position:relative}
+.st-duo .st-photo img{max-height:30vh; aspect-ratio:3/4}
+.st-duo .st-photo small{position:absolute; left:0; right:0; bottom:4px; text-align:center; font-size:10px; color:#5a3a1a}
+.st-duo .p1{transform:rotate(-6deg)} .st-duo .p2{transform:rotate(5deg)}
+.slide.on .st-duo .p1{animation:stP1 1s cubic-bezier(.2,1.3,.3,1) both}
+.slide.on .st-duo .p2{animation:stP2 1s .35s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes stP1{from{opacity:0; transform:translate(-60px,-30px) rotate(-25deg) scale(.7)}}
+@keyframes stP2{from{opacity:0; transform:translate(60px,-30px) rotate(25deg) scale(.7)}}
+.st-dh{position:absolute; left:50%; top:46%; width:34px; translate:-50% -50%; fill:#ff7aa2; opacity:0; filter:drop-shadow(0 0 8px rgba(255,120,160,.8)); z-index:2}
+.slide.on .st-dh{animation:cpPop .6s 1.4s cubic-bezier(.3,1.8,.5,1) forwards, cpBeat 1.2s 2s ease-in-out infinite}
 /* story chapters flow into one another */
 .stpage .inner{justify-content:center}
 .st-year{min-height:1.3em}
@@ -1729,7 +1741,9 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       var n = items.length, DEF = ["class", "friends", "part", "confess", "wed"];
       items.forEach(function(it, k){
         var i = S.story.indexOf(it), kind = it.scene || DEF[Math.min(i, DEF.length - 1)];
-        var vis = it.img ? '<div class="st-photo"><img src="' + src(it.img) + '" alt="" data-zoom></div>' : sceneSvg(kind, it);
+        // two photos (his and hers) sit side by side like two polaroids on a desk
+        var vis = it.img && it.img2 ? '<div class="st-duo"><div class="st-photo p1"><img src="' + src(it.img) + '" alt="" data-zoom><small>' + esc(S.groom) + '</small></div><div class="st-photo p2"><img src="' + src(it.img2) + '" alt="" data-zoom><small>' + esc(S.bride) + "</small></div>" + '<svg class="st-dh" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 8c-9-6-11-14-4-15 2 0 4 2 4 4 0-2 2-4 4-4 7 1 5 9-4 15z"/></svg>' + "</div>" :
+          it.img ? '<div class="st-photo"><img src="' + src(it.img) + '" alt="" data-zoom></div>' : sceneSvg(kind, it);
         var X0 = 14, X1 = 286, at = function(j){ return n > 1 ? X0 + (X1 - X0) * j / (n - 1) : 150; };
         var a = n > 1 ? Math.max(0, k - 1) / (n - 1) : 0, b = n > 1 ? k / (n - 1) : 1;
         var thread = '<svg class="st-thread" viewBox="0 0 300 30" aria-hidden="true"><path class="tl" d="M' + X0 + " 14H" + X1 + '"/>' +
