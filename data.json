@@ -66,15 +66,15 @@
   "cover": "photos/p3855.jpg",
   "photos": [
     "photos/p3719.jpg",
-    "photos/p3860.jpg",
-    "photos/p3704.jpg",
     "photos/p3835.jpg",
     "photos/p3854.jpg",
-    "photos/p3879.jpg",
+    "photos/p3704.jpg",
     "photos/p3859.jpg",
+    "photos/p3879.jpg",
     "photos/p3744.jpg",
     "photos/p3885.jpg",
-    "photos/p3886.jpg"
+    "photos/p3886.jpg",
+    "photos/p3860.jpg"
   ],
   "video": "",
   "videoLink": "",
@@ -142,7 +142,8 @@
   "hidden": {
     "qr": true,
     "video": true,
-    "couple": true
+    "couple": true,
+    "story": true
   },
   "openFx": "prof3d",
   "fontDisplay": "Taprom",
@@ -208,5 +209,6 @@
   "cutCouple": "photos/cut-couple2.webp",
   "walkBg": "photos/bg-temple.jpg",
   "groomJob": "សាស្ត្រាចារ្យមេកានិករថយន្ត",
-  "brideJob": "វេជ្ជបណ្ឌិត"
+  "brideJob": "វេជ្ជបណ្ឌិត",
+  "pageFx": "prof"
 }

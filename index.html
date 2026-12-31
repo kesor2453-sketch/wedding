@@ -483,6 +483,46 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .names .job{display:inline-flex; align-items:center; gap:6px; margin:2px 0 4px; padding:2px 12px; border-radius:14px; border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); background:color-mix(in srgb, var(--silk-deep) 55%, transparent); color:var(--gold-soft); font-size:clamp(11px, 3.3cqw, 14px); letter-spacing:.3px}
 .names .job[data-k="groomJob"]::before{content:"⚙"; color:var(--gold)}
 .names .job[data-k="brideJob"]::before{content:"♥"; color:#ff7aa2}
+
+/* profession page changes: gears, heartbeat, a car */
+.player[data-fx=gearfx] .slide,.player[data-fx=ecgfx] .slide,.player[data-fx=carfx] .slide{transition:none !important}
+.ov-gearfx i{width:120vmax; height:120vmax; top:50%; margin-top:-60vmax; background:radial-gradient(circle, var(--silk) 0 45%, var(--silk-deep) 70%); -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M98.0%2050.0L97.0%2060.0L86.2%2059.7L83.4%2067.0L91.6%2074.0L85.7%2082.1L76.5%2076.5L70.4%2081.4L74.0%2091.6L64.8%2095.7L59.7%2086.2L52.0%2087.4L50.0%2098.0L40.0%2097.0L40.3%2086.2L33.0%2083.4L26.0%2091.6L17.9%2085.7L23.5%2076.5L18.6%2070.4L8.4%2074.0L4.3%2064.8L13.8%2059.7L12.6%2052.0L2.0%2050.0L3.0%2040.0L13.8%2040.3L16.6%2033.0L8.4%2026.0L14.3%2017.9L23.5%2023.5L29.6%2018.6L26.0%208.4L35.2%204.3L40.3%2013.8L48.0%2012.6L50.0%202.0L60.0%203.0L59.7%2013.8L67.0%2016.6L74.0%208.4L82.1%2014.3L76.5%2023.5L81.4%2029.6L91.6%2026.0L95.7%2035.2L86.2%2040.3L87.4%2048.0Z%20M50%2030a20%2020%200%201%200%200.01%200Z%27/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M98.0%2050.0L97.0%2060.0L86.2%2059.7L83.4%2067.0L91.6%2074.0L85.7%2082.1L76.5%2076.5L70.4%2081.4L74.0%2091.6L64.8%2095.7L59.7%2086.2L52.0%2087.4L50.0%2098.0L40.0%2097.0L40.3%2086.2L33.0%2083.4L26.0%2091.6L17.9%2085.7L23.5%2076.5L18.6%2070.4L8.4%2074.0L4.3%2064.8L13.8%2059.7L12.6%2052.0L2.0%2050.0L3.0%2040.0L13.8%2040.3L16.6%2033.0L8.4%2026.0L14.3%2017.9L23.5%2023.5L29.6%2018.6L26.0%208.4L35.2%204.3L40.3%2013.8L48.0%2012.6L50.0%202.0L60.0%203.0L59.7%2013.8L67.0%2016.6L74.0%208.4L82.1%2014.3L76.5%2023.5L81.4%2029.6L91.6%2026.0L95.7%2035.2L86.2%2040.3L87.4%2048.0Z%20M50%2030a20%2020%200%201%200%200.01%200Z%27/%3E%3C/svg%3E") center/contain no-repeat; filter:drop-shadow(0 0 0 var(--gold))}
+.ov-gearfx i::after{content:""; position:absolute; inset:0; background:linear-gradient(135deg, transparent 40%, color-mix(in srgb, var(--gold) 55%, transparent) 50%, transparent 60%)}
+.ov-gearfx .gA{left:-60vmax; animation:gearA 1.25s cubic-bezier(.65,0,.35,1) both}
+.ov-gearfx .gB{right:-60vmax; animation:gearB 1.25s cubic-bezier(.65,0,.35,1) both}
+.ov-gearfx .gC{width:50vmax; height:50vmax; left:50%; margin-left:-25vmax; margin-top:-25vmax; background:var(--gold); animation:gearC 1.25s cubic-bezier(.65,0,.35,1) both}
+@keyframes gearA{0%{transform:translateX(-70vmax) rotate(-120deg)} 45%,55%{transform:translateX(20vmax) rotate(0)} 100%{transform:translateX(-70vmax) rotate(-120deg)}}
+@keyframes gearB{0%{transform:translateX(70vmax) rotate(120deg)} 45%,55%{transform:translateX(-20vmax) rotate(0)} 100%{transform:translateX(70vmax) rotate(120deg)}}
+@keyframes gearC{0%{transform:scale(0) rotate(0)} 45%,55%{transform:scale(1) rotate(90deg)} 100%{transform:scale(0) rotate(180deg)}}
+.ov-ecgfx .eV{inset:0; background:radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--silk) 90%, transparent), var(--silk-deep)); animation:eVeil 1.2s ease both}
+@keyframes eVeil{0%{opacity:0} 40%,52%{opacity:1} 100%{opacity:0}}
+.ov-ecgfx svg{position:absolute; left:0; top:50%; width:100%; height:24%; translate:0 -50%; overflow:visible}
+.ov-ecgfx path{fill:none; stroke:#7dffb0; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; stroke-dasharray:100; stroke-dashoffset:100; filter:drop-shadow(0 0 6px #7dffb0) drop-shadow(0 0 14px #7dffb0); animation:eLine 1.2s cubic-bezier(.5,0,.5,1) both}
+@keyframes eLine{0%{stroke-dashoffset:100; opacity:1} 50%{stroke-dashoffset:0; opacity:1} 100%{stroke-dashoffset:-100; opacity:0}}
+.ov-carfx .cP{top:0; bottom:0; left:0; width:100%; background:repeating-linear-gradient(90deg, transparent 0 40px, color-mix(in srgb, var(--gold) 25%, transparent) 40px 42px), linear-gradient(90deg, var(--silk-deep), var(--silk)); transform:translateX(-100%); animation:cPanel 1.2s cubic-bezier(.6,0,.4,1) both}
+@keyframes cPanel{0%{transform:translateX(-100%)} 45%,52%{transform:translateX(0)} 100%{transform:translateX(100%)}}
+.ov-carfx .cCar{position:absolute; top:56%; left:0; width:min(46vw, 220px); color:var(--gold); filter:drop-shadow(0 8px 16px rgba(0,0,0,.6)); transform:translateX(-110%); animation:cCar 1.2s cubic-bezier(.6,0,.4,1) both}
+@keyframes cCar{0%{transform:translateX(-110%)} 45%,52%{transform:translateX(calc(100vw - 100%))} 100%{transform:translateX(calc(200vw))}}
+/* schedule with gears and a heartbeat when the mechanic x doctor ornaments are on */
+body.orn-prof .sline .sl-node{position:relative; isolation:isolate}
+body.orn-prof .sline .sl-node::before{content:""; position:absolute; inset:-8px; z-index:-1; background:var(--gold); -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M98.0%2050.0L97.0%2060.0L86.2%2059.7L83.4%2067.0L91.6%2074.0L85.7%2082.1L76.5%2076.5L70.4%2081.4L74.0%2091.6L64.8%2095.7L59.7%2086.2L52.0%2087.4L50.0%2098.0L40.0%2097.0L40.3%2086.2L33.0%2083.4L26.0%2091.6L17.9%2085.7L23.5%2076.5L18.6%2070.4L8.4%2074.0L4.3%2064.8L13.8%2059.7L12.6%2052.0L2.0%2050.0L3.0%2040.0L13.8%2040.3L16.6%2033.0L8.4%2026.0L14.3%2017.9L23.5%2023.5L29.6%2018.6L26.0%208.4L35.2%204.3L40.3%2013.8L48.0%2012.6L50.0%202.0L60.0%203.0L59.7%2013.8L67.0%2016.6L74.0%208.4L82.1%2014.3L76.5%2023.5L81.4%2029.6L91.6%2026.0L95.7%2035.2L86.2%2040.3L87.4%2048.0Z%20M50%2030a20%2020%200%201%200%200.01%200Z%27/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M98.0%2050.0L97.0%2060.0L86.2%2059.7L83.4%2067.0L91.6%2074.0L85.7%2082.1L76.5%2076.5L70.4%2081.4L74.0%2091.6L64.8%2095.7L59.7%2086.2L52.0%2087.4L50.0%2098.0L40.0%2097.0L40.3%2086.2L33.0%2083.4L26.0%2091.6L17.9%2085.7L23.5%2076.5L18.6%2070.4L8.4%2074.0L4.3%2064.8L13.8%2059.7L12.6%2052.0L2.0%2050.0L3.0%2040.0L13.8%2040.3L16.6%2033.0L8.4%2026.0L14.3%2017.9L23.5%2023.5L29.6%2018.6L26.0%208.4L35.2%204.3L40.3%2013.8L48.0%2012.6L50.0%202.0L60.0%203.0L59.7%2013.8L67.0%2016.6L74.0%208.4L82.1%2014.3L76.5%2023.5L81.4%2029.6L91.6%2026.0L95.7%2035.2L86.2%2040.3L87.4%2048.0Z%20M50%2030a20%2020%200%201%200%200.01%200Z%27/%3E%3C/svg%3E") center/contain no-repeat; opacity:.85; animation:gearSpin 9s linear infinite}
+body.orn-prof .sline li:nth-child(even) .sl-node::before{animation-direction:reverse}
+body.orn-prof .sline::after{content:"♥"; position:absolute; left:15px; top:0; color:#ff7aa2; font-size:14px; line-height:1; text-shadow:0 0 8px #ff7aa2; animation:pulseDown 3.2s ease-in-out infinite}
+@keyframes pulseDown{0%{top:0; opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{top:calc(100% - 14px); opacity:0}}
+
+/* photo pages with two or three photos each */
+.page.pgrid{display:grid !important; gap:4px; padding:4px !important; background:var(--silk-deep)}
+.page.pgrid.n3{grid-template-columns:1fr 1fr; grid-template-rows:56% 1fr}
+.page.pgrid.n3 figure:first-child{grid-column:1 / 3}
+.page.pgrid.n3.alt{grid-template-columns:58% 1fr; grid-template-rows:1fr 1fr}
+.page.pgrid.n3.alt figure:first-child{grid-column:1; grid-row:1 / 3}
+.page.pgrid.n2{grid-template-rows:1fr 1fr}
+.page.pgrid.n1{grid-template-rows:1fr}
+.page.pgrid figure{margin:0; position:relative; overflow:hidden; border-radius:6px; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent)}
+.page.pgrid figure img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.slide.on .page.pgrid figure{animation:pgIn .9s calc(var(--j) * .35s) cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgIn{from{opacity:0; transform:scale(1.12); filter:blur(8px)}}
+.page.pgrid .cap{position:absolute; left:0; right:0; bottom:10px; text-align:center; z-index:2; color:var(--gold-soft); text-shadow:0 2px 8px rgba(0,0,0,.8); letter-spacing:4px; font-size:12px}
 /* animated couple picture */
 .cplpage .inner{justify-content:center; gap:6px}
 .cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
@@ -1249,7 +1289,7 @@ a.tool{text-decoration:none; display:inline-flex; align-items:center; gap:4px}
 <main id="app"><div class="loading" aria-label="កំពុងផ្ទុក"><svg width="64" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 4c-6 8-6 20 0 30 6-10 6-22 0-30Z"/><path d="M32 34C24 30 16 22 14 12c8 2 14 10 18 22Z"/><path d="M32 34c8-4 16-12 18-22-8 2-14 10-18 22Z"/><path d="M12 38h40"/></svg></div></main>
 <script id="state" type="application/json">{"eyebrow": "សិរីមង្គលអាពាហ៍ពិពាហ៍", "groom": "មឿន តុលា", "bride": "ប៊ិន លីនដា", "latin": "TOLA & LINDA", "dateShort": "06 · 03 · 2027", "parents": {"g": ["លោក សុខ សំណាង", "លោកស្រី កែវ ស្រីមុំ"], "b": ["លោក ប៊ុន ឌុក", "លោកស្រី សួន សេងលី"]}, "invite": "មានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធិពរជ័យ សិរីសួស្តី ជ័យមង្គល ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស កូនស្រី របស់យើងខ្ញុំ", "dateKh": "ថ្ងៃ សៅរ៍ ទី៦ ខែមីនា ឆ្នាំ២០២៧", "lunar": "ត្រូវនឹងថ្ងៃ សៅរ៍ ១៣ រោច ខែមាឃ ឆ្នាំមមែ ព.ស. ២៥៧០", "timeKh": "វេលាម៉ោង ០៦:៣០ ព្រឹក", "start": "2027-03-06T06:30", "end": "2027-03-06T21:00", "schedule": [{"title": "ពេលព្រឹក", "items": [{"t": "06:30", "s": "ជួបជុំភ្ញៀវកិត្តិយស ដើម្បីរៀបចំក្បួនហែជំនូន"}, {"t": "07:00", "s": "ពិធីហែជំនូន (ហែកំណត់)"}, {"t": "08:00", "s": "ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត"}, {"t": "09:00", "s": "ពិធីកាត់សក់បង្កក់សិរី"}, {"t": "10:00", "s": "ពិធីសំពះផ្ទឹម បង្វិលពពិល និងចងដៃ"}]}, {"title": "ពេលល្ងាច", "items": [{"t": "17:00", "s": "ទទួលភ្ញៀវកិត្តិយស"}, {"t": "18:00", "s": "អញ្ជើញពិសាភោជនាហារ"}]}], "venueName": "ភោជនីយដ្ឋាន មង្គលទេព", "venueAddr": "មហាវិថីព្រះនរោត្តម រាជធានីភ្នំពេញ", "map": "https://www.google.com/maps/search/?api=1&query=11.730006149380863,105.36884299974918", "cover": "", "photos": [], "video": "", "videoLink": "", "giftText": "សម្រាប់ភ្ញៀវកិត្តិយសដែលមិនអាចអញ្ជើញមកដល់ អាចផ្ញើចំណងដៃតាម QR ខាងក្រោម", "qr": "", "closing1": "វត្តមានដ៏ឧត្តុង្គឧត្តមរបស់ ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា គឺជាកិត្តិយសដ៏ខ្ពង់ខ្ពស់សម្រាប់គ្រួសារយើងខ្ញុំ។", "closing2": "សូមមេត្តាទទួលនូវសេចក្តីគោរព និងដឹងគុណដ៏ជ្រាលជ្រៅអំពីយើងខ្ញុំ។", "thanks": "សូមអរគុណ", "music": "", "sec": 6, "fb": {"apiKey": "AIzaSyBQ674XMCwDloTjq8yJY-Ls9aMWgl1eUpM", "authDomain": "wedding-invitation-688b7.firebaseapp.com", "projectId": "wedding-invitation-688b7", "storageBucket": "wedding-invitation-688b7.firebasestorage.app", "messagingSenderId": "543176480789", "appId": "1:543176480789:web:749607d717d699aedb561c"}, "mapQuery": "11.730006149380863, 105.36884299974918"}</script>
 <script>
-var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","streak"], MIXCLASSIC = ["velvet","circle","book","tiles","heart","silk","doors","ribbon","lotusfx","cube","petalfx","glow"];
+var MIXPROF = ["gearfx","ecgfx","carfx","heart","gearfx","ecgfx","carfx","stack"], MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","streak"], MIXCLASSIC = ["velvet","circle","book","tiles","heart","silk","doors","ribbon","lotusfx","cube","petalfx","glow"];
 (function(){
   var DEFAULTS = JSON.parse(document.getElementById("state").textContent), S = DEFAULTS;
   // guest name comes from a short code (?g=k7p2) looked up in the saved guest list; ?to=name still works for old links
@@ -1460,7 +1500,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     {id: "sky", n: "ខៀវស្រាលស្រស់", theme: "sky", ornament: "minimal", fontDisplay: "Kdam Thmor Pro", particles: "jasmine", guide: "dove"},
     {id: "rose", n: "ផ្កាកុលាបចាស់", theme: "rose", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "hearts"},
     // full looks: colours + ornament + fonts + falling things + how pages open and change
-    {id: "prof", n: "★ មេកានិក × វេជ្ជបណ្ឌិត", hot: 1, theme: "steel", ornament: "prof", fontDisplay: "Moul", particles: "sparks", guide: "gearheart", openFx: "prof3d", pageFx: "mix", textFx: "rise", counter: "pop"},
+    {id: "prof", n: "★ មេកានិក × វេជ្ជបណ្ឌិត", hot: 1, theme: "steel", ornament: "prof", fontDisplay: "Moul", particles: "sparks", guide: "gearheart", openFx: "prof3d", pageFx: "prof", textFx: "rise", counter: "pop"},
     {id: "starry", n: "★ រាត្រីផ្កាយមាស", hot: 1, theme: "midnight", ornament: "euro", fontDisplay: "Moulpali", particles: "stars", guide: "spark", openFx: "curtain", pageFx: "circle", textFx: "letters", counter: "pop"},
     {id: "winegold", n: "★ ស្រាក្រហម មាសផ្កាឈូក", hot: 1, theme: "wine", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "rose", openFx: "envelope", pageFx: "heart", textFx: "letters", counter: "pop"},
     {id: "emerald", n: "★ មរកតរាជវាំង", hot: 1, theme: "emerald", ornament: "khmer", fontDisplay: "Moul", particles: "goldleaf", guide: "lotus", openFx: "gate", pageFx: "doors", textFx: "rise", counter: "pop"},
@@ -1469,7 +1509,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     {id: "garden", n: "★ សួនផ្កាបៃតង", hot: 1, theme: "sage", ornament: "lotus", fontDisplay: "Moulpali", particles: "jasmine", guide: "butterfly", openFx: "bloom", pageFx: "blur", textFx: "rise", counter: "pop"},
     {id: "lavender", n: "★ សុបិនស្វាយស្រាល", hot: 1, theme: "lilac", ornament: "minimal", fontDisplay: "Kdam Thmor Pro", particles: "hearts", guide: "butterfly", openFx: "curtain", pageFx: "mix", textFx: "zoom", counter: "pop"}
   ];
-  function applyOrnament(){ var o = ORN[S.ornament] || ORN.euro; CORNERS = o.CORNERS; CREST = o.CREST; RULE = o.RULE; DIV = '<div class="divider">' + RULE + "</div>"; LOTUS = CREST; }
+  function applyOrnament(){ document.body.classList.toggle("orn-prof", S.ornament === "prof"); var o = ORN[S.ornament] || ORN.euro; CORNERS = o.CORNERS; CREST = o.CREST; RULE = o.RULE; DIV = '<div class="divider">' + RULE + "</div>"; LOTUS = CREST; }
   function svg(d, fill){ return '<svg viewBox="0 0 24 24" ' + (fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + ">" + d + "</svg>"; }
   var I = {
     prev: svg('<path d="M6 5h2v14H6zM20 5v14L9 12z"/>', 1), next: svg('<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>', 1),
@@ -1651,9 +1691,12 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     B.photos = function(){
     // 5 photos: a collage, then one scene per photo in the film; a gallery in the list view
     if (mode === "play") {
-      if (S.photos.length >= 2) P.push(page('<div class="script">Photo Gallery</div><h2>រូបភាពអនុស្សាវរីយ៍</h2><div class="collage">' + S.photos.slice(0, 3).map(function(id){ return '<img src="' + src(id) + '" alt="">'; }).join("") + "</div>", {dur: sec, tag: "photos"}));
-      S.photos.forEach(function(id, i){
-        P.push({html:'<div class="page photo"><div class="frame"><img class="bg" src="' + src(id) + '" alt="" aria-hidden="true"><img class="fg kb" src="' + src(id) + '" alt="រូបភាព ' + (i+1) + '"></div><div class="cap">' + esc(S.latin) + "</div></div>", dur: Math.max(3, sec - 1), kind:"photo", tag: (i === 0 && S.photos.length < 2) ? "photos" : ""});
+      // photos in groups of three on one page (a big one and two small), so the film stays short
+      var per = +S.photosPer || 3, groups = [];
+      for (var gi = 0; gi < S.photos.length; gi += per) groups.push(S.photos.slice(gi, gi + per));
+      groups.forEach(function(gr, k){
+        P.push({html:'<div class="page photo pgrid n' + gr.length + (k % 2 ? " alt" : "") + '">' + gr.map(function(id, j){ return '<figure style="--j:' + j + '"><img class="kb" src="' + src(id) + '" alt="រូបភាព ' + (k * per + j + 1) + '"></figure>'; }).join("") +
+          '<div class="cap">' + esc(S.latin) + "</div></div>", dur: Math.max(4, sec), kind: "photo", tag: k === 0 ? "photos" : ""});
       });
     } else if (S.photos.length || editing) {
       P.push(page('<div class="script">Photo Gallery</div><h2>រូបភាពអនុស្សាវរីយ៍</h2>' + '<div class="gallery">' + S.photos.map(function(id, i){
@@ -1815,7 +1858,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
           '<path class="tp" pathLength="1" d="M' + X0 + " 14H" + X1 + '" style="--a:' + (1 - a).toFixed(3) + ";--b:" + (1 - b).toFixed(3) + '"/>' +
           items.map(function(x, j){ return '<circle class="nd' + (j < k ? " past" : j === k ? " on" : "") + '" cx="' + at(j) + '" cy="14" r="' + (j === k ? 5 : 3.5) + '"/>'; }).join("") +
           '<g class="rider" style="--x0:' + at(Math.max(0, k - 1)) + "px;--x1:" + at(k) + 'px">' + sheart(0, 8, 5, "fillg", 0) + "</g></svg>";
-        P.push(page('<div class="script">Our Love Story</div>' +
+        P.push(page('' +
           '<div class="st-ch">ជំពូកទី ' + kn(k + 1) + " / " + kn(n) + "</div>" + thread +
           '<div class="st-year moul">' + (it.date && kind !== "wed" && kind !== "class" ? esc(it.date) : "") + "</div>" +
           '<div class="st-vis">' + vis.replace('class="scene ', 'class="scene' + (k > 0 ? " keep" : "") + " ") + "</div>" +
@@ -1902,7 +1945,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         '<label class="chk2" for="in-adm"><input id="in-adm" type="checkbox" data-act="admin-btn"' + (S.adminBtn === false ? "" : " checked") + '> បង្ហាញប៊ូតុងសោតូច 🔒 សម្រាប់ចូលកែ (ភ្ញៀវចុចក៏ចូលមិនបានដែរ)</label>' +
         '<label class="chk2" for="in-cfx"><input id="in-cfx" type="checkbox" data-act="counter-fx"' + (S.counterFx === false ? "" : " checked") + '> ពេលអស់វិនាទី មេដាយលោត ហើយរង្វង់ពន្លឺមាសបើកទំព័របន្ទាប់ (ចុចមេដាយក៏ទៅទំព័របន្ទាប់)</label>' +
         '<label class="chk2" for="in-ptm"><input id="in-ptm" type="checkbox" data-act="page-timer"' + (S.pageTimer === false ? "" : " checked") + '> រាប់វិនាទីមុនប្តូរទំព័រ</label>' +
-        '<label for="in-pfx">ចលនាពេលប្តូរទំព័រ<select id="in-pfx" data-f="pageFx">' + [["mix","ទំនើបចម្រុះ — ទំព័រនីមួយៗចលនាផ្សេងគ្នា"],["stack","◆ កាតរុញចូល (ដូច iPhone)"],["slices","◆ បំបែកជាបន្ទះធ្លាក់"],["wave","◆ រលកទឹករះឡើង"],["glass","◆ កញ្ចក់ព្រិលរំកិល"],["split","◆ បំបែកពាក់កណ្តាល ឡើង-ចុះ"],["zoomblur","◆ ពង្រីកហោះកាត់"],["parallax","◆ រុញស្រទាប់ជ្រៅ"],["streak","◆ ពន្លឺឆ្វាច់"],["mixclassic","ប្រពៃណីចម្រុះ (ក្បាច់មាស)"],["velvet","★ វាំងននក្រណាត់បិទបើក"],["book","★ បើកទំព័រដូចសៀវភៅពិត"],["tiles","★ ការ៉ូមាសបង្វិល"],["silk","★ សូត្ររំកិលឡើង"],["ribbon","★ ខ្សែបូមាសវាយឆៀង"],["lotusfx","★ រង្វង់ពន្លឺ ក្បាច់មាស"],["petalfx","★ ផ្កាហោះកាត់អេក្រង់"],["circle","រង្វង់រីកចេញ"],["doors","ទ្វារបើកពីកណ្តាល"],["heart","បេះដូងរីកធំ"],["cube","បង្វិលដូចគូប"],["diag","វាយឆៀង"],["lift","លើកទំព័រចាស់ចេញ"],["blinds","របាំងខ្សែៗ"],["glow","ពន្លឺមាសភ្លឺ"],["blur","ព្រិលទៅច្បាស់"],["fade","រលាយចូលគ្នា"],["slide","រុញពីស្តាំទៅឆ្វេង"],["zoom","ពង្រីកចូល"],["flip","បើកដូចសៀវភៅ"],["rise","ឡើងពីក្រោម"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.pageFx || "mix") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+        '<label for="in-pfx">ចលនាពេលប្តូរទំព័រ<select id="in-pfx" data-f="pageFx">' + [["prof","មេកានិក × វេជ្ជបណ្ឌិត ចម្រុះ (ស្ពៃជើង · ចង្វាក់បេះដូង · ឡាន)"],["gearfx","⚙ ស្ពៃជើងវិលបិទ-បើក"],["ecgfx","♥ ខ្សែចង្វាក់បេះដូងឆ្វាច់"],["carfx","🚗 ឡានបើកកាត់"],["mix","ទំនើបចម្រុះ — ទំព័រនីមួយៗចលនាផ្សេងគ្នា"],["stack","◆ កាតរុញចូល (ដូច iPhone)"],["slices","◆ បំបែកជាបន្ទះធ្លាក់"],["wave","◆ រលកទឹករះឡើង"],["glass","◆ កញ្ចក់ព្រិលរំកិល"],["split","◆ បំបែកពាក់កណ្តាល ឡើង-ចុះ"],["zoomblur","◆ ពង្រីកហោះកាត់"],["parallax","◆ រុញស្រទាប់ជ្រៅ"],["streak","◆ ពន្លឺឆ្វាច់"],["mixclassic","ប្រពៃណីចម្រុះ (ក្បាច់មាស)"],["velvet","★ វាំងននក្រណាត់បិទបើក"],["book","★ បើកទំព័រដូចសៀវភៅពិត"],["tiles","★ ការ៉ូមាសបង្វិល"],["silk","★ សូត្ររំកិលឡើង"],["ribbon","★ ខ្សែបូមាសវាយឆៀង"],["lotusfx","★ រង្វង់ពន្លឺ ក្បាច់មាស"],["petalfx","★ ផ្កាហោះកាត់អេក្រង់"],["circle","រង្វង់រីកចេញ"],["doors","ទ្វារបើកពីកណ្តាល"],["heart","បេះដូងរីកធំ"],["cube","បង្វិលដូចគូប"],["diag","វាយឆៀង"],["lift","លើកទំព័រចាស់ចេញ"],["blinds","របាំងខ្សែៗ"],["glow","ពន្លឺមាសភ្លឺ"],["blur","ព្រិលទៅច្បាស់"],["fade","រលាយចូលគ្នា"],["slide","រុញពីស្តាំទៅឆ្វេង"],["zoom","ពង្រីកចូល"],["flip","បើកដូចសៀវភៅ"],["rise","ឡើងពីក្រោម"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.pageFx || "mix") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<div class="themes-wrap"><span>រូបនាំផ្លូវ (ហោះកាត់អេក្រង់ពេលប្តូរពីទំព័រមួយទៅទំព័រមួយ)</span><div class="themes">' +
           [["none","គ្មាន"],["gearheart","ស្ពៃជើង + បេះដូង"],["lotus","ផ្កាឈូក"],["rings","ចិញ្ចៀន"],["hearts","បេះដូង"],["dove","សត្វព្រាប"],["butterfly","មេអំបៅ"],["swans","ហង្សគូ"],["rose","កុលាប"],["spark","ផ្កាយ"],["own","រូបខ្ញុំ"]].map(function(o){
             var ic = o[0] === "none" ? "" : o[0] === "own" ? (S.guideImg ? '<img src="' + src(S.guideImg) + '" alt="">' : "+") : GUIDES[o[0]];
@@ -2012,9 +2055,9 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
   }
 
   var outT;
-  function fxFor(i){ if (P && P[i] && P[cur] && P[i].tag === "story" && P[cur].tag === "story" && i !== cur) return "fade"; var f = S.pageFx || "mix"; return f === "mix" ? MIXFX[i % MIXFX.length] : f === "mixclassic" ? MIXCLASSIC[i % MIXCLASSIC.length] : f; }
+  function fxFor(i){ if (P && P[i] && P[cur] && P[i].tag === "story" && P[cur].tag === "story" && i !== cur) return "fade"; var f = S.pageFx || "mix"; return f === "mix" ? MIXFX[i % MIXFX.length] : f === "mixclassic" ? MIXCLASSIC[i % MIXCLASSIC.length] : f === "prof" ? MIXPROF[i % MIXPROF.length] : f; }
   // styled page changes that play a decorated layer over the page: it covers the old page, the page changes underneath, then it opens on the new one
-  var OVFX = {velvet: 1, silk: 1, tiles: 1, ribbon: 1, lotusfx: 1, petalfx: 1, glass: 1, streak: 1}, CLONEFX = {slices: 1, split: 1}, ovPending = null;
+  var OVFX = {velvet: 1, silk: 1, tiles: 1, ribbon: 1, lotusfx: 1, petalfx: 1, glass: 1, streak: 1, gearfx: 1, ecgfx: 1, carfx: 1}, CLONEFX = {slices: 1, split: 1}, ovPending = null;
   function overlay(fx){
     var host = document.getElementById("slides"); if (!host) return 0;
     var o = document.createElement("div"), h = "", k;
@@ -2025,11 +2068,14 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     else if (fx === "lotusfx") h = '<i class="lc"></i><b class="vc">' + CREST + "</b>";
     else if (fx === "tiles") { for (var r = 0; r < 11; r++) for (var c = 0; c < 6; c++) h += '<i style="--d:' + ((r + c) * 22) + 'ms"></i>'; }
     else if (fx === "glass") h = '<i class="gl"></i>';
+    else if (fx === "gearfx") h = '<i class="gA"></i><i class="gB"></i><i class="gC"></i>';
+    else if (fx === "ecgfx") h = '<i class="eV"></i><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path pathLength="100" d="M0 50H120l10-22 14 50 14-64 14 58 10-22H220l6-8 6 8H400"/></svg>';
+    else if (fx === "carfx") h = '<i class="cP"></i><svg class="cCar" viewBox="0 0 120 48"><path d="M8 34c0-6 4-8 10-9l14-11c4-3 8-4 14-4h26c6 0 10 2 14 6l10 9c8 1 16 3 16 9v4H8z" fill="currentColor"/><path d="M36 15h18v10H24zM58 15h16l8 10H58z" fill="#0a1017" opacity=".75"/><circle cx="30" cy="38" r="8" fill="#111"/><circle cx="30" cy="38" r="3.5" fill="currentColor"/><circle cx="92" cy="38" r="8" fill="#111"/><circle cx="92" cy="38" r="3.5" fill="currentColor"/><path d="M114 30h6" stroke="#fff6c8" stroke-width="3"/></svg>';
     else if (fx === "streak") h = '<i class="sl"></i><i class="sf"></i>';
     else if (fx === "petalfx") { h = '<i class="veil"></i>'; for (k = 0; k < 30; k++) h += '<i class="pt" style="--y:' + (Math.random() * 110 - 5).toFixed(1) + "%;--d:" + Math.round(Math.random() * 420) + "ms;--r:" + Math.round(Math.random() * 720 - 360) + "deg;--s:" + (.6 + Math.random() * .9).toFixed(2) + ";--c:" + (k % 3 ? "#f6b3c4" : "#f0d79a") + '"></i>'; }
     o.innerHTML = h; host.appendChild(o);
     setTimeout(function(){ o.remove(); }, 1500);
-    return fx === "tiles" ? 640 : fx === "petalfx" ? 560 : fx === "glass" ? 500 : fx === "streak" ? 460 : 540;
+    return fx === "tiles" ? 640 : fx === "petalfx" ? 560 : fx === "glass" ? 500 : fx === "streak" ? 460 : fx === "gearfx" ? 620 : fx === "ecgfx" ? 600 : fx === "carfx" ? 560 : 540;
   }
   // modern: the old page is copied into pieces (slices or two halves) that fly away and uncover the new page underneath
   function shatter(fx){
