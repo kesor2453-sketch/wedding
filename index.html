@@ -479,6 +479,10 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 .pcount.hold .pc-ecg .el{opacity:0}
 .pcount.pop .pc-big,.pcount.pop .pc-unit{position:relative; z-index:1}
 .pcount.pop:has(.pc-ecg) .pc-big{margin-top:-8px}
+
+.names .job{display:inline-flex; align-items:center; gap:6px; margin:2px 0 4px; padding:2px 12px; border-radius:14px; border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); background:color-mix(in srgb, var(--silk-deep) 55%, transparent); color:var(--gold-soft); font-size:clamp(11px, 3.3cqw, 14px); letter-spacing:.3px}
+.names .job[data-k="groomJob"]::before{content:"⚙"; color:var(--gold)}
+.names .job[data-k="brideJob"]::before{content:"♥"; color:#ff7aa2}
 /* animated couple picture */
 .cplpage .inner{justify-content:center; gap:6px}
 .cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
@@ -1282,6 +1286,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     blush: {n: "ផ្កាឈូកស្រាល", light: 1, silk: "#fbeef0", deep: "#ecd0d6", glow: "#fff7f8", gold: "#a8742f", soft: "#7a4a1e", ivory: "#4a2530", inks: "#6d4651"},
     sky:   {n: "ខៀវស្រាល",     light: 1, silk: "#eef3f8", deep: "#cfdceb", glow: "#f8fbff", gold: "#9c7a35", soft: "#6a4f1c", ivory: "#1f2f45", inks: "#4a5a70"},
     sand:  {n: "ក្រែមមាស",     light: 1, silk: "#f4ead8", deep: "#e0cfae", glow: "#fbf5ea", gold: "#9a6f25", soft: "#6b4813", ivory: "#3d2a14", inks: "#65503a"},
+    steel: {n: "ខៀវដែកថែប មាស (មេកានិក × វេជ្ជបណ្ឌិត)", silk: "#17222f", deep: "#0a1017", glow: "#2b4058", gold: "#e2bc66", soft: "#f6dea0", ivory: "#f5f1e8", inks: "#c8d0da"},
     wine:  {n: "ក្រហមស្រាទំពាំងបាយជូរ", silk: "#4d0f22", deep: "#2a0611", glow: "#7c1d3a", gold: "#e8b4a0", soft: "#f6d6c8", ivory: "#fff1ea", inks: "#f1cdbf"},
     emerald: {n: "បៃតងត្បូងមរកត", silk: "#0b3b2e", deep: "#04201a", glow: "#13604b", gold: "#e6c260", soft: "#f5dc8f"},
     midnight: {n: "ខៀវរាត្រីផ្កាយ", silk: "#111a3a", deep: "#060a1c", glow: "#23336b", gold: "#d9c58f", soft: "#f2e6bd", ivory: "#f4f1ff", inks: "#c9cbe8"},
@@ -1429,7 +1434,19 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
   var LCREST='<svg class="lotus crest" viewBox="-110 0 220 46" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LOTUS_F(0,30,1.6)+'<path d="M-24 37H-100M24 37H100"/><path d="M-30 32C-44 26-58 30-66 37M30 32C44 26 58 30 66 37" opacity=".7"/>'+LOTUS_F(-70,34,.55)+LOTUS_F(70,34,.55)+'<circle cx="-104" cy="37" r="2" fill="currentColor" stroke="none"/><circle cx="104" cy="37" r="2" fill="currentColor" stroke="none"/></svg>';
   var LRULE='<svg class="rule" viewBox="-120 -14 240 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-112 3H-18M18 3H112"/>'+LOTUS_F(0,3,.8)+'<circle cx="-116" cy="3" r="1.6" fill="currentColor" stroke="none"/><circle cx="116" cy="3" r="1.6" fill="currentColor" stroke="none"/></svg>';
   function cornerSet(pth){ return ["tl","tr","bl","br"].map(function(c){ return '<svg class="corner c-' + c + '" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + pth + "</svg>"; }).join(""); }
-  var ORN = {euro: {CORNERS: CORNERS, CREST: CREST, RULE: RULE}, khmer: {CORNERS: cornerSet(KCORNER), CREST: KCREST, RULE: KRULE}, minimal: {CORNERS: cornerSet(MCORNER), CREST: MCREST, RULE: MRULE}, lotus: {CORNERS: cornerSet(LCORNER), CREST: LCREST, RULE: LRULE}};
+  // ornaments for a mechanic and a doctor: gears in the corners, a heartbeat line for the rules, gear + rings + heart as the crest
+  var PCORNER = '<path d="' + gearPath(18, 18, 11, 9) + '" fill="currentColor" fill-opacity=".22"/><circle cx="18" cy="18" r="3.6"/>' +
+    '<path d="M6 74V36M36 6H74" /><path d="M12 68V40M40 12H68" opacity=".45"/>' +
+    '<path d="M34 6h6l3-5 4 10 3-8 2 3h6" stroke-width="1.6"/><path d="M6 34v6l-5 3 10 4-8 3 3 2v6" stroke-width="1.6"/>' +
+    '<circle cx="74" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="6" cy="74" r="2" fill="currentColor" stroke="none"/>';
+  var PCREST = '<svg class="lotus crest" viewBox="-110 0 220 46" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M-104 23H-60l4-7 5 14 4-17 4 14 3-4H-40M40 23h3l3-4 4 14 4-17 5 14 4-7H104"/>' +
+    '<path d="' + gearPath(-25, 23, 13, 10) + '" fill="currentColor" fill-opacity=".25"/><circle cx="-25" cy="23" r="4"/>' +
+    '<circle cx="-5" cy="23" r="6.5"/><circle cx="5" cy="23" r="6.5"/>' +
+    '<path d="M25 34c-10-6-14-12-9-17 3-3 7-2 9 2 2-4 6-5 9-2 5 5 1 11-9 17z" fill="currentColor" fill-opacity=".35"/><path d="M25 21v7M21.5 24.5h7" stroke-width="1.6"/></svg>';
+  var PRULE = '<svg class="rule" viewBox="-120 -14 240 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M-112 2H-22l4-7 5 14 4-16 4 12 3-3H112"/><path d="M8 0c-5-3-7-6-4.5-8.5 1.5-1.5 3.5-1 4.5 1 1-2 3-2.5 4.5-1C15-6 13-3 8 0z" fill="currentColor" stroke="none" transform="translate(-8 4)"/></svg>';
+  var ORN = {prof: {CORNERS: cornerSet(PCORNER), CREST: PCREST, RULE: PRULE}, euro: {CORNERS: CORNERS, CREST: CREST, RULE: RULE}, khmer: {CORNERS: cornerSet(KCORNER), CREST: KCREST, RULE: KRULE}, minimal: {CORNERS: cornerSet(MCORNER), CREST: MCREST, RULE: MRULE}, lotus: {CORNERS: cornerSet(LCORNER), CREST: LCREST, RULE: LRULE}};
   // ready-made looks: one tap sets colour, ornaments, heading font, falling flowers and the guide picture together
   var PRESETS = [
     {id: "royal", n: "ក្រហមមាសប្រពៃណី", theme: "silk", ornament: "khmer", fontDisplay: "Moul", particles: "petals", guide: "lotus"},
@@ -1443,6 +1460,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     {id: "sky", n: "ខៀវស្រាលស្រស់", theme: "sky", ornament: "minimal", fontDisplay: "Kdam Thmor Pro", particles: "jasmine", guide: "dove"},
     {id: "rose", n: "ផ្កាកុលាបចាស់", theme: "rose", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "hearts"},
     // full looks: colours + ornament + fonts + falling things + how pages open and change
+    {id: "prof", n: "★ មេកានិក × វេជ្ជបណ្ឌិត", hot: 1, theme: "steel", ornament: "prof", fontDisplay: "Moul", particles: "sparks", guide: "gearheart", openFx: "prof3d", pageFx: "mix", textFx: "rise", counter: "pop"},
     {id: "starry", n: "★ រាត្រីផ្កាយមាស", hot: 1, theme: "midnight", ornament: "euro", fontDisplay: "Moulpali", particles: "stars", guide: "spark", openFx: "curtain", pageFx: "circle", textFx: "letters", counter: "pop"},
     {id: "winegold", n: "★ ស្រាក្រហម មាសផ្កាឈូក", hot: 1, theme: "wine", ornament: "lotus", fontDisplay: "Moul", particles: "petals", guide: "rose", openFx: "envelope", pageFx: "heart", textFx: "letters", counter: "pop"},
     {id: "emerald", n: "★ មរកតរាជវាំង", hot: 1, theme: "emerald", ornament: "khmer", fontDisplay: "Moul", particles: "goldleaf", guide: "lotus", openFx: "gate", pageFx: "doors", textFx: "rise", counter: "pop"},
@@ -1562,7 +1580,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     }
     // 1 cover
     var cov = S.cover ? '<div class="cover-photo"><img class="kb" src="' + src(S.cover) + '" alt="រូបភាពកូនកំលោះ និងកូនក្រមុំ"></div>' + X("del-cover","ដករូបគម្របចេញ") : "";
-    P.push(page((editing && !S.cover ? '<button class="tool" data-act="pick" data-target="cover">+ ដាក់រូបគម្រប</button>' : "") + (S.cover ? "" : LOTUS) + T("div","eyebrow","eyebrow") + '<div class="cart">' + EAR + '<div class="names">' + T("h1","groom") + '<span class="amp">&amp;</span>' + T("h1","bride") + "</div>" + EAR.replace('class="ear"', 'class="ear r"') + "</div>" + T("div","latin","latin") + DIV + T("div","dateShort","date-big") + (GUEST && !editing ? '<div class="guest"><span>សូមគោរពអញ្ជើញ</span><b>' + esc(GUEST) + "</b></div>" : ""), {cls: S.cover ? "has-cover" : "", pre: cov, dur: sec, tag: "cover"}));
+    P.push(page((editing && !S.cover ? '<button class="tool" data-act="pick" data-target="cover">+ ដាក់រូបគម្រប</button>' : "") + (S.cover ? "" : LOTUS) + T("div","eyebrow","eyebrow") + '<div class="cart">' + EAR + '<div class="names">' + T("h1","groom") + ((S.groomJob || editing) && S.showJobs !== false ? T("div","groomJob","job") : "") + '<span class="amp">&amp;</span>' + T("h1","bride") + ((S.brideJob || editing) && S.showJobs !== false ? T("div","brideJob","job") : "") + "</div>" + EAR.replace('class="ear"', 'class="ear r"') + "</div>" + T("div","latin","latin") + DIV + T("div","dateShort","date-big") + (GUEST && !editing ? '<div class="guest"><span>សូមគោរពអញ្ជើញ</span><b>' + esc(GUEST) + "</b></div>" : ""), {cls: S.cover ? "has-cover" : "", pre: cov, dur: sec, tag: "cover"}));
     var B = {};
     var cdBg = S.cdPhoto || S.photos[0] || S.cover;
     var CD = '<div><div class="countdown" data-cd><div><b>--</b><small>ថ្ងៃ</small></div><div><b>--</b><small>ម៉ោង</small></div><div><b>--</b><small>នាទី</small></div><div><b>--</b><small>វិនាទី</small></div></div><p class="lunar" data-cd-done hidden>សូមអរគុណដែលបានចូលរួមក្នុងថ្ងៃដ៏មានន័យនេះ</p></div>';
@@ -1873,7 +1891,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       P.push(page("<h2>ចលនា និងរូបនាំផ្លូវ</h2>" +
         '<label for="in-tfx">ចលនាអក្សរពេលលេចឡើង<select id="in-tfx" data-f="textFx">' + [["letters","អក្សរផុសម្តងមួយៗ (ទាក់ទាញបំផុត)"],["rise","រះឡើងទន់ៗ"],["blur","ព្រិលទៅច្បាស់"],["bounce","ធ្លាក់ពីលើ លោតបន្តិច"],["zoom","ពង្រីកចេញពីកណ្តាល"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.textFx || "letters") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label for="in-ptc">អ្វីធ្លាក់/អណ្តែតនៅផ្ទៃខាងក្រោយ<select id="in-ptc" data-f="particles">' + [["petals","ផ្កាកុលាប/ផ្កាឈូក ធ្លាក់"],["jasmine","ផ្កាម្លិះស ធ្លាក់"],["hearts","បេះដូងធ្លាក់"],["sparks","ពន្លឺមាសអណ្តែត"],["stars","ផ្កាយភ្លឹបភ្លែត"],["goldleaf","ស្លឹកមាសធ្លាក់"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.particles || "petals") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
-        '<label for="in-orn">ក្បាច់លម្អ<select id="in-orn" data-f="ornament">' + [["euro","ក្បាច់វល្លិ៍មាស (វីនធីជ)"],["khmer","ក្បាច់ភ្ញី (បែបខ្មែរ)"],["lotus","ផ្កាឈូក"],["minimal","ខ្សែស្តើងទំនើប"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.ornament || "euro") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+        '<label for="in-orn">ក្បាច់លម្អ<select id="in-orn" data-f="ornament">' + [["prof","ស្ពៃជើង + ចង្វាក់បេះដូង (មេកានិក × វេជ្ជបណ្ឌិត)"],["euro","ក្បាច់វល្លិ៍មាស (វីនធីជ)"],["khmer","ក្បាច់ភ្ញី (បែបខ្មែរ)"],["lotus","ផ្កាឈូក"],["minimal","ខ្សែស្តើងទំនើប"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.ornament || "euro") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label class="chk2" for="in-plx"><input id="in-plx" type="checkbox" data-act="parallax"' + (S.parallax === false ? "" : " checked") + '> ធៀប 3D ផ្អៀងតាមទូរស័ព្ទ</label>' +
         '<label class="chk2" for="in-cecg"><input id="in-cecg" type="checkbox" data-act="counter-ecg"' + (S.counterEcg === false ? "" : " checked") + '> ខ្សែចង្វាក់បេះដូងលោតក្នុងមេដាយរាប់វិនាទី</label>' +
         '<label class="chk2" for="in-pdc"><input id="in-pdc" type="checkbox" data-act="prof-deco"' + (S.profDeco === false ? "" : " checked") + '> ក្បាច់ស្ពៃជើង + ខ្សែចង្វាក់បេះដូង (មេកានិក + វេជ្ជបណ្ឌិត) គ្រប់ទំព័រ</label>' +
@@ -1886,7 +1904,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         '<label class="chk2" for="in-ptm"><input id="in-ptm" type="checkbox" data-act="page-timer"' + (S.pageTimer === false ? "" : " checked") + '> រាប់វិនាទីមុនប្តូរទំព័រ</label>' +
         '<label for="in-pfx">ចលនាពេលប្តូរទំព័រ<select id="in-pfx" data-f="pageFx">' + [["mix","ទំនើបចម្រុះ — ទំព័រនីមួយៗចលនាផ្សេងគ្នា"],["stack","◆ កាតរុញចូល (ដូច iPhone)"],["slices","◆ បំបែកជាបន្ទះធ្លាក់"],["wave","◆ រលកទឹករះឡើង"],["glass","◆ កញ្ចក់ព្រិលរំកិល"],["split","◆ បំបែកពាក់កណ្តាល ឡើង-ចុះ"],["zoomblur","◆ ពង្រីកហោះកាត់"],["parallax","◆ រុញស្រទាប់ជ្រៅ"],["streak","◆ ពន្លឺឆ្វាច់"],["mixclassic","ប្រពៃណីចម្រុះ (ក្បាច់មាស)"],["velvet","★ វាំងននក្រណាត់បិទបើក"],["book","★ បើកទំព័រដូចសៀវភៅពិត"],["tiles","★ ការ៉ូមាសបង្វិល"],["silk","★ សូត្ររំកិលឡើង"],["ribbon","★ ខ្សែបូមាសវាយឆៀង"],["lotusfx","★ រង្វង់ពន្លឺ ក្បាច់មាស"],["petalfx","★ ផ្កាហោះកាត់អេក្រង់"],["circle","រង្វង់រីកចេញ"],["doors","ទ្វារបើកពីកណ្តាល"],["heart","បេះដូងរីកធំ"],["cube","បង្វិលដូចគូប"],["diag","វាយឆៀង"],["lift","លើកទំព័រចាស់ចេញ"],["blinds","របាំងខ្សែៗ"],["glow","ពន្លឺមាសភ្លឺ"],["blur","ព្រិលទៅច្បាស់"],["fade","រលាយចូលគ្នា"],["slide","រុញពីស្តាំទៅឆ្វេង"],["zoom","ពង្រីកចូល"],["flip","បើកដូចសៀវភៅ"],["rise","ឡើងពីក្រោម"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.pageFx || "mix") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<div class="themes-wrap"><span>រូបនាំផ្លូវ (ហោះកាត់អេក្រង់ពេលប្តូរពីទំព័រមួយទៅទំព័រមួយ)</span><div class="themes">' +
-          [["none","គ្មាន"],["lotus","ផ្កាឈូក"],["rings","ចិញ្ចៀន"],["hearts","បេះដូង"],["dove","សត្វព្រាប"],["butterfly","មេអំបៅ"],["swans","ហង្សគូ"],["rose","កុលាប"],["spark","ផ្កាយ"],["own","រូបខ្ញុំ"]].map(function(o){
+          [["none","គ្មាន"],["gearheart","ស្ពៃជើង + បេះដូង"],["lotus","ផ្កាឈូក"],["rings","ចិញ្ចៀន"],["hearts","បេះដូង"],["dove","សត្វព្រាប"],["butterfly","មេអំបៅ"],["swans","ហង្សគូ"],["rose","កុលាប"],["spark","ផ្កាយ"],["own","រូបខ្ញុំ"]].map(function(o){
             var ic = o[0] === "none" ? "" : o[0] === "own" ? (S.guideImg ? '<img src="' + src(S.guideImg) + '" alt="">' : "+") : GUIDES[o[0]];
             return '<button type="button" class="sw g' + (gsel === o[0] ? " on" : "") + '" data-act="guide" data-g="' + o[0] + '"><i class="gi">' + ic + "</i><small>" + o[1] + "</small></button>"; }).join("") +
         "</div></div>" + (gsel === "own" ? '<div class="row"><button class="tool" data-act="pick" data-target="guideImg">' + (S.guideImg ? "ប្តូររូប" : "+ ដាក់រូប (PNG ផ្ទៃថ្លា ល្អបំផុត)") + "</button></div>" : ""), {cls:"settings"}));
@@ -2068,6 +2086,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
   }
   // a picture that sweeps across the screen as the invitation moves from one page to the next
   var GUIDES = {
+    gearheart: '<svg viewBox="0 0 72 52" fill="currentColor"><path d="' + gearPath(22, 26, 17, 10) + '" fill-rule="evenodd" opacity=".9"/><circle cx="22" cy="26" r="6" fill="#0a1017"/><path d="M50 44c-14-8-19-16-13-22 4-4 10-3 13 2 3-5 9-6 13-2 6 6 1 14-13 22z" fill="#e8456f"/><path d="M50 26v9M45.5 30.5h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
     butterfly: '<svg viewBox="0 0 64 52" fill="currentColor"><path d="M31 26C26 12 16 4 7 6 1 8 2 18 8 23c4 3 10 4 16 3-7 2-13 6-14 12-1 6 6 9 12 5 4-3 7-9 9-17Z" opacity=".9"/><path d="M33 26c5-14 15-22 24-20 6 2 5 12-1 17-4 3-10 4-16 3 7 2 13 6 14 12 1 6-6 9-12 5-4-3-7-9-9-17Z" opacity=".75"/><path d="M32 18v24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M32 18c-2-6-5-9-8-10M32 18c2-6 5-9 8-10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
     swans: '<svg viewBox="0 0 72 52" fill="currentColor"><path d="M34 44C22 44 12 38 10 30c6 4 14 5 20 3-4-4-6-10-5-16 1-6 6-10 11-9-4 2-6 6-6 10 0 7 6 12 6 18 0 4-1 6-2 8Z" opacity=".9"/><path d="M38 44c12 0 22-6 24-14-6 4-14 5-20 3 4-4 6-10 5-16-1-6-6-10-11-9 4 2 6 6 6 10 0 7-6 12-6 18 0 4 1 6 2 8Z" opacity=".7"/><path d="M36 12c-2-3-2-6 0-8 2 2 2 5 0 8Z"/></svg>',
     rose: '<svg viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M28 30c-8 0-12-6-10-12 2-5 8-8 14-6 7 2 9 9 6 14-2 3-6 4-10 4Z" fill="currentColor" fill-opacity=".85" stroke="none"/><path d="M24 20c4-2 9-1 10 3M22 24c3 2 8 3 11 0" stroke="#fff" stroke-opacity=".25"/><path d="M28 30v30M28 44c-6-2-11-1-14 3 5 2 10 1 14-3ZM28 50c6-3 11-2 14 1-5 3-10 2-14-1Z"/></svg>',

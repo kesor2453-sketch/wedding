@@ -99,7 +99,7 @@
   "introVideo": "",
   "qrLogo": "",
   "guideImg": "",
-  "theme": "plum",
+  "theme": "steel",
   "story": [
     {
       "date": "២០១៣ – ២០១៤",
@@ -174,8 +174,8 @@
     "08": "លោក ឈន ចំរឿន",
     "09": "លោក អ៊ុង គីមឡេង"
   },
-  "guide": "hearts",
-  "ornament": "khmer",
+  "guide": "gearheart",
+  "ornament": "prof",
   "textFx": "blur",
   "nav": [
     {
@@ -200,9 +200,9 @@
     }
   ],
   "schedStyle": "line",
-  "particles": "hearts",
+  "particles": "sparks",
   "shimmer": false,
-  "preset": "plum",
+  "preset": "prof",
   "cutGroom": "photos/cut-groom.webp",
   "cutBride": "photos/cut-bride.webp",
   "cutCouple": "photos/cut-couple2.webp",
