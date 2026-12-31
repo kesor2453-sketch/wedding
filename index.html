@@ -466,6 +466,19 @@ video{width:100%; max-width:100%; max-height:60vh; border:1px solid var(--gold);
 @keyframes gearSpin{to{transform:rotate(360deg)}}
 .prof-deco .hb{fill:#e8456f; transform-box:fill-box; transform-origin:center; animation:cpBeat 1.1s ease-in-out infinite}
 .settings .prof-deco,.list .prof-deco{display:none}
+
+/* heartbeat line inside the seconds medallion */
+.pc-ecg{position:absolute; left:16%; right:16%; top:78%; height:26%; translate:0 -50%; overflow:visible; pointer-events:none; z-index:0}
+.pc-ecg path{fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.pc-ecg .eb{stroke:color-mix(in srgb, #7dffb0 40%, transparent); stroke-width:1}
+.pc-ecg .el{stroke:#7dffb0; stroke-width:2.2; stroke-dasharray:45 100; stroke-dashoffset:45; opacity:0; filter:drop-shadow(0 0 3px #7dffb0)}
+.pcount.ecgb .pc-ecg .el{animation:pcEcg .95s linear}
+@keyframes pcEcg{0%{stroke-dashoffset:45; opacity:1} 85%{opacity:1} 100%{stroke-dashoffset:-100; opacity:0}}
+.pcount.urgent .pc-ecg .el{stroke:#ff6b8b; filter:drop-shadow(0 0 4px #ff6b8b)}
+.pcount.urgent.ecgb .pc-ecg .el{animation-duration:.6s}
+.pcount.hold .pc-ecg .el{opacity:0}
+.pcount.pop .pc-big,.pcount.pop .pc-unit{position:relative; z-index:1}
+.pcount.pop:has(.pc-ecg) .pc-big{margin-top:-8px}
 /* animated couple picture */
 .cplpage .inner{justify-content:center; gap:6px}
 .cplbox{width:min(90%, 47vh, 390px); color:var(--gold); position:relative}
@@ -1862,6 +1875,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
         '<label for="in-ptc">អ្វីធ្លាក់/អណ្តែតនៅផ្ទៃខាងក្រោយ<select id="in-ptc" data-f="particles">' + [["petals","ផ្កាកុលាប/ផ្កាឈូក ធ្លាក់"],["jasmine","ផ្កាម្លិះស ធ្លាក់"],["hearts","បេះដូងធ្លាក់"],["sparks","ពន្លឺមាសអណ្តែត"],["stars","ផ្កាយភ្លឹបភ្លែត"],["goldleaf","ស្លឹកមាសធ្លាក់"],["none","គ្មាន"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.particles || "petals") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label for="in-orn">ក្បាច់លម្អ<select id="in-orn" data-f="ornament">' + [["euro","ក្បាច់វល្លិ៍មាស (វីនធីជ)"],["khmer","ក្បាច់ភ្ញី (បែបខ្មែរ)"],["lotus","ផ្កាឈូក"],["minimal","ខ្សែស្តើងទំនើប"]].map(function(o){ return '<option value="' + o[0] + '"' + ((S.ornament || "euro") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label class="chk2" for="in-plx"><input id="in-plx" type="checkbox" data-act="parallax"' + (S.parallax === false ? "" : " checked") + '> ធៀប 3D ផ្អៀងតាមទូរស័ព្ទ</label>' +
+        '<label class="chk2" for="in-cecg"><input id="in-cecg" type="checkbox" data-act="counter-ecg"' + (S.counterEcg === false ? "" : " checked") + '> ខ្សែចង្វាក់បេះដូងលោតក្នុងមេដាយរាប់វិនាទី</label>' +
         '<label class="chk2" for="in-pdc"><input id="in-pdc" type="checkbox" data-act="prof-deco"' + (S.profDeco === false ? "" : " checked") + '> ក្បាច់ស្ពៃជើង + ខ្សែចង្វាក់បេះដូង (មេកានិក + វេជ្ជបណ្ឌិត) គ្រប់ទំព័រ</label>' +
         '<label class="chk2" for="in-scr"><input id="in-scr" type="checkbox" data-act="scratch"' + (S.scratch === false ? "" : " checked") + '> កោសបង្ហាញថ្ងៃការ (ទំព័រថ្ងៃខែ)</label>' +
         '<label class="chk2" for="in-bt"><input id="in-bt" type="checkbox" data-act="beat"' + (S.beat === false ? "" : " checked") + '> ចលនាលោតតាមចង្វាក់ភ្លេង</label>' +
@@ -2084,6 +2098,8 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       // a gold medallion whose big number counts down the seconds and springs on every tick
       return '<div class="pcount pop" id="pcount" role="status" aria-label="ទំព័រ">' + ring +
         '<svg class="pc-prog" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="276.46" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg>' +
+        // a heartbeat line runs across the medallion once every second, like a monitor
+        (S.counterEcg !== false ? '<svg class="pc-ecg" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="eb" d="M0 22H100"/><path class="el" pathLength="100" d="M0 22H30l4-8 5 18 6-26 6 24 4-8h5l3-4 3 4H100"/></svg>' : "") +
         '<b id="pc-big" class="pc-big">' + kn(Math.round(P[cur] ? P[cur].dur : S.sec)) + '</b><span class="pc-unit">វិនាទី</span>' +
         '<small class="pc-page" id="pc-n2">ទំព័រ ' + kn(cur + 1) + " / " + kn(P.length) + "</small></div>";
     }
@@ -2152,7 +2168,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
       var bt = holdForVideo ? "▶" : !playing ? "❚❚" : kn(left);
       if (bt !== big.textContent) {
         big.textContent = bt;
-        big.classList.remove("tick"); void big.offsetWidth; big.classList.add("tick");
+        big.classList.remove("tick"); box.classList.remove("ecgb"); void big.offsetWidth; big.classList.add("tick"); if (playing && !holdForVideo) box.classList.add("ecgb");
         box.classList.toggle("urgent", playing && !holdForVideo && left <= 3);
       }
     }
@@ -2721,6 +2737,7 @@ var MIXFX = ["stack","slices","wave","glass","split","zoomblur","parallax","stre
     else if (act === "map-show") { S.mapShow = b.checked; }
     else if (act === "scratch") { S.scratch = b.checked; }
     else if (act === "prof-deco") { S.profDeco = b.checked; }
+    else if (act === "counter-ecg") { S.counterEcg = b.checked; }
     else if (act === "beat") { S.beat = b.checked; }
     else if (act === "parallax") { S.parallax = b.checked; markDirty(); return; }
     else if (act === "shimmer") { S.shimmer = b.checked; applyTextFx(); markDirty(); return; }
