@@ -144,7 +144,7 @@
     "video": true,
     "couple": true
   },
-  "openFx": "walk",
+  "openFx": "prof3d",
   "fontDisplay": "Taprom",
   "fontBody": "Battambang",
   "titleScale": 100,
@@ -206,5 +206,7 @@
   "cutGroom": "photos/cut-groom.webp",
   "cutBride": "photos/cut-bride.webp",
   "cutCouple": "photos/cut-couple2.webp",
-  "walkBg": "photos/bg-temple.jpg"
+  "walkBg": "photos/bg-temple.jpg",
+  "groomJob": "សាស្ត្រាចារ្យមេកានិករថយន្ត",
+  "brideJob": "វេជ្ជបណ្ឌិត"
 }
